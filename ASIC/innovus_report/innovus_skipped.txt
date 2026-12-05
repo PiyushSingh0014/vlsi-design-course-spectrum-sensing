@@ -1,0 +1,7 @@
+set_db opt_post_place_hold_effort high
+    
+set_db opt_hold_fix_cells DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4
+    
+set_db opt_post_cts_hold_effort high
+    

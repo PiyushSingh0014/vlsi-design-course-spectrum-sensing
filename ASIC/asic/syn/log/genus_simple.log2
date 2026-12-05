@@ -1,0 +1,658 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[17:02:01.411481] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/run_genus_simple.tcl -log asic/syn/log/genus_simple 
+Date:    Fri Sep 11 17:02:01 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976312KB)
+PID:     21940
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[17:02:01.024560] Periodic Lic check successful
+[17:02:01.024570] Feature usage summary:
+[17:02:01.024571] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (7 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/run_genus_simple.tcl
+#@ Begin verbose source ./asic/syn/run_genus_simple.tcl
+@file(run_genus_simple.tcl) 24: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Fri Sep 11 17:02:08 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 110: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 111: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 112: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 113: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 123: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 125: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 130: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 135: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 136: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 137: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 140: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 141: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 142: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 144: set M_MIN       Metal1
+@file(lib_setup.tcl) 145: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 146: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 147: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 164: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 165: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 166: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 167: set CLK_PORT    clk
+@file(lib_setup.tcl) 169: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 170: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 171: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 174: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 175: set MAX_CAP     0.15
+@file(lib_setup.tcl) 176: set MAX_FANOUT  32
+@file(lib_setup.tcl) 185: puts ""
+
+@file(lib_setup.tcl) 186: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 187: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 188: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 189: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 190: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 2.5 ns (400 MHz)   site CoreSite
+@file(lib_setup.tcl) 191: puts ""
+
+@file(lib_setup.tcl) 193: set _missing {}
+@file(lib_setup.tcl) 194: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 206: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 216: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    --   SRAM macros            none yet -- run the memory manifest first
+@file(lib_setup.tcl) 222: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 230: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 235: puts ""
+
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(run_genus_simple.tcl) 25: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Fri Sep 11 17:02:08 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 55: proc gx_read_hdl ...
+@file(genus_compat.tcl) 62: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(run_genus_simple.tcl) 27: file mkdir asic/syn/out asic/syn/rpt asic/syn/log
+@file(run_genus_simple.tcl) 29: gx_set information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(run_genus_simple.tcl) 30: gx_search_paths [list $GSCLIB] {./rtl ./asic/rtl ./asic/patches}
+  Setting attribute of root '/': 'init_lib_search_path' = /home/vlsi11/524EC0014/cadence_files
+  Setting attribute of root '/': 'init_hdl_search_path' = ./rtl ./asic/rtl ./asic/patches
+@file(run_genus_simple.tcl) 34: gx_read_libs [list $LIB_SLOW]
+
+Threads Configured:3
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'Y' for the cell 'HOLDX1'. (File /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib, Line 67517)
+
+  Message Summary for Library slow_vdd1v0_basicCells.lib:
+  *******************************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************************
+ 
+            Reading file '/home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib'
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'HOLDX1/Y' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+@file(run_genus_simple.tcl) 35: puts "  library: [file tail $LIB_SLOW]  (0.9 V, 125 C -- the setup corner)"
+  library: slow_vdd1v0_basicCells.lib  (0.9 V, 125 C -- the setup corner)
+@file(run_genus_simple.tcl) 38: set ASIC_FILES {
+    asic/rtl/sram_1r1w.v
+    asic/rtl/xilinx_simple_dual_port_2_clock_ram.v
+    asic/rtl/von_mises_rom.v
+    asic/rtl/reset_sync.v
+    asic/patches/vector_accumulator.v
+    asic/patches/phase_diff_engine.v
+    asic/rtl/cwss_m2_asic_top.v
+}
+@file(run_genus_simple.tcl) 47: set SHADOWED {xilinx_simple_dual_port_2_clock_ram.v von_mises_rom.v
+              vector_accumulator.v phase_diff_engine.v adc_replay.v}
+@file(run_genus_simple.tcl) 49: set CORE_FILES {}
+@file(run_genus_simple.tcl) 50: foreach f [lsort [glob rtl/*.v]] {
+    if {[lsearch -exact $SHADOWED [file tail $f]] < 0} { lappend CORE_FILES $f }
+}
+@file(run_genus_simple.tcl) 53: puts "  reading [llength $ASIC_FILES] ASIC + [llength $CORE_FILES] core files"
+  reading 7 ASIC + 29 core files
+@file(run_genus_simple.tcl) 54: gx_read_hdl [concat $ASIC_FILES $CORE_FILES]
+            Reading Verilog file './asic/rtl/sram_1r1w.v'
+            Reading Verilog file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'
+            Reading Verilog file './asic/rtl/von_mises_rom.v'
+            Reading Verilog file './asic/rtl/reset_sync.v'
+    (* dont_touch = "true" *) reg [STAGES-1:0] sync_q;
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file './asic/rtl/reset_sync.v' on line 30, column 8.
+            Reading Verilog file './asic/patches/vector_accumulator.v'
+            Reading Verilog file './asic/patches/phase_diff_engine.v'
+            Reading Verilog file './asic/rtl/cwss_m2_asic_top.v'
+            Reading Verilog file './rtl/bf2i.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/bf2ii.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/cordic.v'
+	initial begin
+	      |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic.v' on line 19, column 8.
+        : For example, the following constructs will be ignored:
+    - initial block
+    - final block
+    - program block
+    - property block
+    - sequence block
+    - covergroup
+    - checker block
+    - gate drive strength
+    - system task enable
+    - reg declaration with initial value
+    - specify block.
+            Reading Verilog file './rtl/cordic_rotation.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_rotation.v' on line 74, column 11.
+            Reading Verilog file './rtl/cordic_vectoring.v'
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring.v' on line 20, column 11.
+            Reading Verilog file './rtl/cordic_vectoring_two.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring_two.v' on line 79, column 11.
+            Reading Verilog file './rtl/crt_disambiguation_unit.v'
+            Reading Verilog file './rtl/cwss_frontend.v'
+            Reading Verilog file './rtl/cwss_m2_system_top.v'
+            Reading Verilog file './rtl/cwss_node_top.v'
+        (* use_dsp = "no" *) wire [14:0] h85_c = phi3_k[15:8] * 8'd85;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 587, column 12.
+        (* use_dsp = "no" *) wire [8:0] tq_c = t_s0 / 9'd3;   // 9-bit, tiny
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 598, column 12.
+        (* use_dsp = "no" *) wire [8:0] tr_c = t_s0 % 9'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 599, column 12.
+        (* use_dsp = "no" *) wire [15:0] q_c = phi3_k / 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 609, column 12.
+        (* use_dsp = "no" *) wire [15:0] r_c = phi3_k % 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 610, column 12.
+            Reading Verilog file './rtl/dynamic_coset_fsm.v'
+            Reading Verilog file './rtl/final_decision_unit.v'
+    (* use_dsp = "no" *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/final_decision_unit.v' on line 107, column 8.
+            Reading Verilog file './rtl/median_estimator_m2.v'
+            Reading Verilog file './rtl/median_unit_batcher.v'
+            Reading Verilog file './rtl/mult_r22sdf.v'
+            Reading Verilog file './rtl/noise_floor_tracker.v'
+        localparam MCW = 5;                       // counter width, RECIP_W = 17
+                       |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/noise_floor_tracker.v' on line 153, column 24.
+        : The design must be read in with 'read_hdl -sv'.
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/noise_floor_tracker.v' on line 166, column 12.
+            Reading Verilog file './rtl/phase_zone_ladder.v'
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/phase_zone_ladder.v' on line 56, column 12.
+        localparam signed [WB_W+2:0] ZONE_MAX  = LM - 1;
+                                               |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/phase_zone_ladder.v' on line 73, column 48.
+        localparam signed [WB_W+2:0] ZONE_ZERO = 0;
+                                               |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/phase_zone_ladder.v' on line 74, column 48.
+            Reading Verilog file './rtl/polar_converter.v'
+            Reading Verilog file './rtl/psd_accumulator.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/psd_accumulator.v' on line 233, column 11.
+        (* ram_style = "block" *) reg [ACCUM_W-1:0] ram [0:DEPTH-1];
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/psd_accumulator.v' on line 293, column 12.
+        initial for (ii = 0; ii < DEPTH; ii = ii + 1) ram[ii] = {ACCUM_W{1'b0}};
+              |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/psd_accumulator.v' on line 296, column 15.
+            Reading Verilog file './rtl/psd_energy.v'
+            Reading Verilog file './rtl/pu_detection_unit.v'
+            Reading Verilog file './rtl/r22sdf_4096pt.v'
+            Reading Verilog file './rtl/r22sdf_4pt.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/r22sdf_8192pt.v'
+            Reading Verilog file './rtl/r22sdf_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/recip_rom.v'
+            Reading Verilog file './rtl/reporting_channel.v'
+    (* ram_style = "distributed" *) reg [FREQ_W-1:0]  mem_f [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 44, column 8.
+    (* ram_style = "distributed" *) reg [WB_W-1:0]    mem_w [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 45, column 8.
+    (* ram_style = "distributed" *) reg [CWSS_NB-1:0] mem_p [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 46, column 8.
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/reporting_channel.v' on line 49, column 11.
+            Reading Verilog file './rtl/twiddle_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/twiddle_rom.v'
+    initial begin : FILL
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/twiddle_rom.v' on line 110, column 11.
+            initial for (ki = 0; ki < PRE; ki = ki + 1) begin
+                  |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/twiddle_rom.v' on line 166, column 19.
+    reg [33:0] tab_q = 34'd0;
+                            |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './rtl/twiddle_rom.v' on line 209, column 29.
+    reg [33:0] tab_qq = 34'd0;
+                             |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './rtl/twiddle_rom.v' on line 213, column 30.
+  (read_hdl -v2001 rejected: 1 -- retrying without -v2001)
+            Reading Verilog file './asic/rtl/sram_1r1w.v'
+module sram_1r1w #(
+               |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'sram_1r1w' with Verilog module in file './asic/rtl/sram_1r1w.v' on line 43, column 16.
+        : A Verilog description is replaced when a new description of the same name and same library is read again.
+    Verilog descriptions are:
+       module
+       macromodule
+       configuration
+    SystemVerilog adds the following descriptions:
+       interface
+       program
+       package.
+            Reading Verilog file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'
+module xilinx_simple_dual_port_2_clock_ram #(
+                                         |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'xilinx_simple_dual_port_2_clock_ram' with Verilog module in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 32, column 42.
+            Reading Verilog file './asic/rtl/von_mises_rom.v'
+module von_mises_rom#(
+                   |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'von_mises_rom' with Verilog module in file './asic/rtl/von_mises_rom.v' on line 30, column 20.
+            Reading Verilog file './asic/rtl/reset_sync.v'
+module reset_sync #(
+                |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'reset_sync' with Verilog module in file './asic/rtl/reset_sync.v' on line 23, column 17.
+    (* dont_touch = "true" *) reg [STAGES-1:0] sync_q;
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file './asic/rtl/reset_sync.v' on line 30, column 8.
+            Reading Verilog file './asic/patches/vector_accumulator.v'
+module vector_accumulator#(
+                        |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'vector_accumulator' with Verilog module in file './asic/patches/vector_accumulator.v' on line 35, column 25.
+            Reading Verilog file './asic/patches/phase_diff_engine.v'
+module phase_diff_engine#(
+                       |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'phase_diff_engine' with Verilog module in file './asic/patches/phase_diff_engine.v' on line 20, column 24.
+            Reading Verilog file './asic/rtl/cwss_m2_asic_top.v'
+module cwss_m2_asic_top #(
+                      |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cwss_m2_asic_top' with Verilog module in file './asic/rtl/cwss_m2_asic_top.v' on line 45, column 23.
+            Reading Verilog file './rtl/bf2i.v'
+module bf2i#(
+          |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'bf2i' with Verilog module in file './rtl/bf2i.v' on line 2, column 11.
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/bf2ii.v'
+module bf2ii#(
+           |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'bf2ii' with Verilog module in file './rtl/bf2ii.v' on line 2, column 12.
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/cordic.v'
+module cordic#(
+            |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cordic' with Verilog module in file './rtl/cordic.v' on line 4, column 13.
+	initial begin
+	      |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic.v' on line 19, column 8.
+            Reading Verilog file './rtl/cordic_rotation.v'
+module cordic_rotation#(
+                     |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cordic_rotation' with Verilog module in file './rtl/cordic_rotation.v' on line 36, column 22.
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_rotation.v' on line 74, column 11.
+            Reading Verilog file './rtl/cordic_vectoring.v'
+module cordic_vectoring#(
+                      |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cordic_vectoring' with Verilog module in file './rtl/cordic_vectoring.v' on line 7, column 23.
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring.v' on line 20, column 11.
+            Reading Verilog file './rtl/cordic_vectoring_two.v'
+module cordic_vectoring_two#(
+                          |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cordic_vectoring_two' with Verilog module in file './rtl/cordic_vectoring_two.v' on line 39, column 27.
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring_two.v' on line 79, column 11.
+            Reading Verilog file './rtl/crt_disambiguation_unit.v'
+module crt_disambiguation_unit#(
+                             |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'crt_disambiguation_unit' with Verilog module in file './rtl/crt_disambiguation_unit.v' on line 24, column 30.
+            Reading Verilog file './rtl/cwss_frontend.v'
+module cwss_frontend#(
+                   |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cwss_frontend' with Verilog module in file './rtl/cwss_frontend.v' on line 43, column 20.
+            Reading Verilog file './rtl/cwss_m2_system_top.v'
+module cwss_m2_system_top#(
+                        |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cwss_m2_system_top' with Verilog module in file './rtl/cwss_m2_system_top.v' on line 19, column 25.
+            Reading Verilog file './rtl/cwss_node_top.v'
+module cwss_node_top#(
+                   |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'cwss_node_top' with Verilog module in file './rtl/cwss_node_top.v' on line 24, column 20.
+        (* use_dsp = "no" *) wire [14:0] h85_c = phi3_k[15:8] * 8'd85;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 587, column 12.
+        (* use_dsp = "no" *) wire [8:0] tq_c = t_s0 / 9'd3;   // 9-bit, tiny
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 598, column 12.
+        (* use_dsp = "no" *) wire [8:0] tr_c = t_s0 % 9'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 599, column 12.
+        (* use_dsp = "no" *) wire [15:0] q_c = phi3_k / 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 609, column 12.
+        (* use_dsp = "no" *) wire [15:0] r_c = phi3_k % 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 610, column 12.
+            Reading Verilog file './rtl/dynamic_coset_fsm.v'
+module dynamic_coset_fsm #(
+                       |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'dynamic_coset_fsm' with Verilog module in file './rtl/dynamic_coset_fsm.v' on line 30, column 24.
+            Reading Verilog file './rtl/final_decision_unit.v'
+module final_decision_unit#(
+                         |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'final_decision_unit' with Verilog module in file './rtl/final_decision_unit.v' on line 31, column 26.
+    (* use_dsp = "no" *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/final_decision_unit.v' on line 107, column 8.
+            Reading Verilog file './rtl/median_estimator_m2.v'
+module median_estimator_m2#(
+                         |
+Warning : Replacing previously read Verilog description. [VLOGPT-6]
+        : Replacing Verilog description 'median_estimator_m2' with Verilog module in file './rtl/median_estimator_m2.v' on line 24, column 26.
+            Reading Verilog file './rtl/median_unit_batcher.v'
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'VLOGPT-6'.
+            Reading Verilog file './rtl/mult_r22sdf.v'
+            Reading Verilog file './rtl/noise_floor_tracker.v'
+        localparam MCW = 5;                       // counter width, RECIP_W = 17
+                       |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/noise_floor_tracker.v' on line 153, column 24.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'VLOGPT-506'.
+            Reading Verilog file './rtl/phase_zone_ladder.v'
+        localparam signed [WB_W+2:0] ZONE_MAX  = LM - 1;
+                                               |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/phase_zone_ladder.v' on line 73, column 48.
+        localparam signed [WB_W+2:0] ZONE_ZERO = 0;
+                                               |
+Error   : SystemVerilog feature. [VLOGPT-9] [read_hdl]
+        : Invalid parameter declaration inside generate scope in file './rtl/phase_zone_ladder.v' on line 74, column 48.
+            Reading Verilog file './rtl/polar_converter.v'
+            Reading Verilog file './rtl/psd_accumulator.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/psd_accumulator.v' on line 233, column 11.
+        initial for (ii = 0; ii < DEPTH; ii = ii + 1) ram[ii] = {ACCUM_W{1'b0}};
+              |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/psd_accumulator.v' on line 296, column 15.
+            Reading Verilog file './rtl/psd_energy.v'
+            Reading Verilog file './rtl/pu_detection_unit.v'
+            Reading Verilog file './rtl/r22sdf_4096pt.v'
+            Reading Verilog file './rtl/r22sdf_4pt.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/r22sdf_8192pt.v'
+            Reading Verilog file './rtl/r22sdf_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/recip_rom.v'
+            Reading Verilog file './rtl/reporting_channel.v'
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/reporting_channel.v' on line 49, column 11.
+            Reading Verilog file './rtl/twiddle_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/twiddle_rom.v'
+    initial begin : FILL
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/twiddle_rom.v' on line 110, column 11.
+            initial for (ki = 0; ki < PRE; ki = ki + 1) begin
+                  |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/twiddle_rom.v' on line 166, column 19.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'VLOGPT-37'.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'sram_1r1w' in library 'default' with newly read Verilog module 'sram_1r1w' in the same library in file './asic/rtl/sram_1r1w.v' on line 43.
+        : A newly read VHDL entity replaces any previously read Verilog module or VHDL entity in the same library if its name matches (case-insensitively) the existing module or entity.
+    For instance:
+        VHDL 'foo'                  replaces  VHDL {'FOO' or 'foo' or 'Foo' or ...} in the same library
+        VHDL 'foo' (in any library) replaces  Verilog {'FOO' or 'foo' or 'Foo' or ...} in the same library
+ 
+A newly read Verilog module replaces any previously read Verilog module if its name matches (case-sensitively) that module.  Further, it replaces any previously read VHDL entity in the same library if its name matches (case -insensitively) that entity.
+    For instance:
+        Verilog 'foo' replaces    VHDL {'FOO' or 'foo' or 'Foo' or ...} in the same library
+        Verilog 'foo' replaces    Verilog 'foo' only
+    In addition:
+        Verilog 'foo' does not replace Verilog 'FOO' and the two remain as distinct modules.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'xilinx_simple_dual_port_2_clock_ram' in library 'default' with newly read Verilog module 'xilinx_simple_dual_port_2_clock_ram' in the same library in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 32.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'von_mises_rom' in library 'default' with newly read Verilog module 'von_mises_rom' in the same library in file './asic/rtl/von_mises_rom.v' on line 30.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'reset_sync' in library 'default' with newly read Verilog module 'reset_sync' in the same library in file './asic/rtl/reset_sync.v' on line 23.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'vector_accumulator' in library 'default' with newly read Verilog module 'vector_accumulator' in the same library in file './asic/patches/vector_accumulator.v' on line 35.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'phase_diff_engine' in library 'default' with newly read Verilog module 'phase_diff_engine' in the same library in file './asic/patches/phase_diff_engine.v' on line 20.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cwss_m2_asic_top' in library 'default' with newly read Verilog module 'cwss_m2_asic_top' in the same library in file './asic/rtl/cwss_m2_asic_top.v' on line 45.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'bf2i' in library 'default' with newly read Verilog module 'bf2i' in the same library in file './rtl/bf2i.v' on line 2.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'bf2ii' in library 'default' with newly read Verilog module 'bf2ii' in the same library in file './rtl/bf2ii.v' on line 2.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cordic' in library 'default' with newly read Verilog module 'cordic' in the same library in file './rtl/cordic.v' on line 4.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cordic_rotation' in library 'default' with newly read Verilog module 'cordic_rotation' in the same library in file './rtl/cordic_rotation.v' on line 36.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cordic_vectoring' in library 'default' with newly read Verilog module 'cordic_vectoring' in the same library in file './rtl/cordic_vectoring.v' on line 7.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cordic_vectoring_two' in library 'default' with newly read Verilog module 'cordic_vectoring_two' in the same library in file './rtl/cordic_vectoring_two.v' on line 39.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'crt_disambiguation_unit' in library 'default' with newly read Verilog module 'crt_disambiguation_unit' in the same library in file './rtl/crt_disambiguation_unit.v' on line 24.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cwss_frontend' in library 'default' with newly read Verilog module 'cwss_frontend' in the same library in file './rtl/cwss_frontend.v' on line 43.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cwss_m2_system_top' in library 'default' with newly read Verilog module 'cwss_m2_system_top' in the same library in file './rtl/cwss_m2_system_top.v' on line 19.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'cwss_node_top' in library 'default' with newly read Verilog module 'cwss_node_top' in the same library in file './rtl/cwss_node_top.v' on line 24.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'dynamic_coset_fsm' in library 'default' with newly read Verilog module 'dynamic_coset_fsm' in the same library in file './rtl/dynamic_coset_fsm.v' on line 30.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'final_decision_unit' in library 'default' with newly read Verilog module 'final_decision_unit' in the same library in file './rtl/final_decision_unit.v' on line 31.
+Warning : Replacing previously read Verilog module or VHDL entity. [HPT-76]
+        : Replacing Verilog module 'median_estimator_m2' in library 'default' with newly read Verilog module 'median_estimator_m2' in the same library in file './rtl/median_estimator_m2.v' on line 24.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'HPT-76'.
+#@ End verbose source ./asic/syn/run_genus_simple.tcl
+1
+Encountered problems processing file: asic/syn/run_genus_simple.tcl
+WARNING: This version of the tool is 1541 days old.
+@genus:root: 2> 
+@genus:root: 2> 
+@genus:root: 2> On Fri, Sep 11, 2026 at PM 524EC0014 PIYUSH SINGH <524ec0014@iiitk.ac.in> wrote:4:58
+invalid command name "On"
+@genus:root: 3> 
+@genus:root: 3> 
+@genus:root: 3> 
+@genus:root: 3> On Fri, Sep 11, 2026 at PM 524EC0014 PIYUSH SINGH <524ec0014@iiitk.ac.in> wrote:4:58
+invalid command name "On"
+@genus:root: 4> 
+@genus:root: 4> 
+@genus:root: 4> 
+@genus:root: 4> On Fri, Sep 11, 2026 at PM 524EC0014 PIYUSH SINGH <524ec0014@iiitk.ac.in> wrote:4:58
+invalid command name "On"
+@genus:root: 5> 

@@ -1,0 +1,1381 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[16:57:35.411609] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/run_genus.tcl -log asic/syn/log/genus 
+Date:    Sat Sep 12 16:57:35 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976316KB)
+PID:     76694
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[16:57:35.196850] Periodic Lic check successful
+[16:57:35.196856] Feature usage summary:
+[16:57:35.196857] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (7 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/run_genus.tcl
+#@ Begin verbose source ./asic/syn/run_genus.tcl
+@file(run_genus.tcl) 18: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Sat Sep 12 16:57:42 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(run_genus.tcl) 19: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Sat Sep 12 16:57:42 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 74: proc gx_read_hdl ...
+@file(genus_compat.tcl) 141: proc gx_preserve ...
+@file(genus_compat.tcl) 164: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(run_genus.tcl) 21: file mkdir asic/syn/out
+@file(run_genus.tcl) 22: file mkdir asic/syn/rpt
+@file(run_genus.tcl) 23: file mkdir asic/syn/log
+@file(run_genus.tcl) 25: set_db information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(run_genus.tcl) 32: set_db max_cpus_per_server 4
+  Setting attribute of root '/': 'max_cpus_per_server' = 4
+@file(run_genus.tcl) 33: set_db super_thread_servers "localhost"
+  Setting attribute of root '/': 'super_thread_servers' = localhost
+@file(run_genus.tcl) 60: gx_set lp_insert_clock_gating true
+  Setting attribute of root '/': 'lp_insert_clock_gating' = true
+@file(run_genus.tcl) 61: gx_set lp_clock_gating_prefix CG_
+  Setting attribute of root '/': 'lp_clock_gating_prefix' = CG_
+@file(run_genus.tcl) 62: if {[llength $CLKGATE_CELLS]} {
+    gx_set lp_clock_gating_cell $CLKGATE_CELLS
+}
+Error   : <Start> word is not recognized. [TUI-182] [set_db]
+        : 'lp_clock_gating_cell' is not a recognized object/attribute. Type 'help root:' to get a list of all supported objects and attributes.
+        : Check if the given <Start> word is a valid object_type, object or attribute.
+  (gx_set: set_db lp_clock_gating_cell failed -- 1)
+@file(run_genus.tcl) 67: set _cg ""
+@file(run_genus.tcl) 68: catch {set _cg [get_db lp_insert_clock_gating]}
+@file(run_genus.tcl) 69: if {$_cg ne "true" && $_cg ne "1"} {
+    puts ""
+    puts "  *** lp_insert_clock_gating reads back '$_cg', not true."
+    puts "  *** No integrated clock-gating cells would be inserted, Dynamic"
+    puts "  *** Coset Scaling would not exist in the netlist, and the power"
+    puts "  *** figure would describe a different design.  Stopping."
+    puts ""
+    error "clock gating attribute did not take"
+}
+@file(run_genus.tcl) 78: puts "  lp_insert_clock_gating: true (set before read_mmmc)"
+  lp_insert_clock_gating: true (set before read_mmmc)
+@file(run_genus.tcl) 79: unset -nocomplain _cg
+@file(run_genus.tcl) 82: read_mmmc asic/syn/mmmc_syn.tcl
+  Setting attribute of root '/': 'is_read_mmmc_flow' = true
+Sourcing './asic/syn/mmmc_syn.tcl' (Sat Sep 12 16:57:42 IST 2026)...
+#@ Begin verbose source ./asic/syn/mmmc_syn.tcl
+@file(mmmc_syn.tcl) 23: source [file join [file dirname [info script]] .. setup lib_setup.tcl]
+Sourcing './asic/syn/../setup/lib_setup.tcl' (Sat Sep 12 16:57:42 IST 2026)...
+#@ Begin verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(mmmc_syn.tcl) 25: create_library_set -name LS_slow -timing [concat [list $LIB_SLOW] $SRAM_LIB_SLOW]
+@file(mmmc_syn.tcl) 26: create_library_set -name LS_fast -timing [concat [list $LIB_FAST] $SRAM_LIB_FAST]
+@file(mmmc_syn.tcl) 44: proc gx_try ...
+@file(mmmc_syn.tcl) 61: proc gx_rc_corner ...
+@file(mmmc_syn.tcl) 82: proc gx_delay_corner ...
+@file(mmmc_syn.tcl) 112: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    puts "  RC: cap table $CAP_TABLE"
+    gx_rc_corner RC_worst 125 $CAP_TABLE
+    gx_rc_corner RC_best    0 $CAP_TABLE
+    set ::RC_QUALIFIED 1
+} elseif {$QRC_TECH ne "" && [file exists $QRC_TECH]} {
+    puts "  RC: QRC tech file $QRC_TECH"
+    gx_rc_corner RC_worst 125 "" $QRC_TECH
+    gx_rc_corner RC_best    0 "" $QRC_TECH
+    set ::RC_QUALIFIED 1
+} else {
+    puts "  *** RC: NO extraction file.  LEF-geometry estimation only."
+    puts "  *** Post-route timing from this run is UNQUALIFIED -- see"
+    puts "  *** asic/docs/PDK_FINDINGS.md before quoting any of it."
+    gx_rc_corner RC_worst 125
+    gx_rc_corner RC_best    0
+    set ::RC_QUALIFIED 0
+}
+  *** RC: NO extraction file.  LEF-geometry estimation only.
+  *** Post-route timing from this run is UNQUALIFIED -- see
+  *** asic/docs/PDK_FINDINGS.md before quoting any of it.
+@file(mmmc_syn.tcl) 133: foreach _rc {RC_worst RC_best} {
+    if {[catch {set _o [get_db rc_corners -if ".name == $_rc"]}] || ![llength $_o]} {
+        error "rc_corner $_rc was not created -- the RC block above did not run"
+    }
+}
+@file(mmmc_syn.tcl) 138: unset -nocomplain _rc _o
+@file(mmmc_syn.tcl) 139: puts "  rc corners: RC_worst, RC_best"
+  rc corners: RC_worst, RC_best
+@file(mmmc_syn.tcl) 141: gx_delay_corner DC_slow LS_slow RC_worst
+@file(mmmc_syn.tcl) 142: gx_delay_corner DC_fast LS_fast RC_best
+@file(mmmc_syn.tcl) 144: create_constraint_mode -name CM_func -sdc_files [list $ASIC/syn/constraints.sdc]
+            Reading file '/home/vlsi11/524EC0014/asic/syn/constraints.sdc'
+@file(mmmc_syn.tcl) 146: create_analysis_view -name AV_slow -constraint_mode CM_func -delay_corner DC_slow
+@file(mmmc_syn.tcl) 147: create_analysis_view -name AV_fast -constraint_mode CM_func -delay_corner DC_fast
+@file(mmmc_syn.tcl) 149: set_analysis_view -setup {AV_slow} -hold {AV_fast}
+
+Threads Configured:4
+
+  Message Summary for Library both libraries:
+  *******************************************
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'Y' for the cell 'HOLDX1'. (File /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib, Line 67517)
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************
+ 
+            Reading file '/home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib'
+            Reading file '/home/vlsi11/524EC0014/sram_macros/lib/sram_macros_slow.lib'
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'sram_macros_slow.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[0]' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[1]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[2]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[3]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[4]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[5]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[6]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[7]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[8]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[9]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[10]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[11]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[12]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[13]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[14]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[15]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[16]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[17]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[18]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[19]' has no function.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-41'.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+Info    : Set default library domain. [LBR-109]
+        : The default library domain is 'library_domain:TC_DC_slow'.
+#@ End verbose source ./asic/syn/mmmc_syn.tcl
+@file(run_genus.tcl) 83: read_physical -lef [concat [list $TECH_LEF $STD_LEF] $SRAM_LEF]
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HV' has no resistance value.
+        : If this is the expected behavior, this message can be ignored.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_NH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_SH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_VV' has no resistance value.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-129'.
+
+  According to lef_library, there are total 11 routing layers [ V(5) / H(6) ]
+
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+        : The 'timing_sense' attribute will be respected.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX1'.
+        : Setting the 'timing_sense' to non_unate.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX2'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX2'.
+Info    : Setting the maximum print count of this message to 10 if information_level is less than 9. [LBR-161]
+        : To print all the warning messages, set the information_level to 9.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX4'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-162'.
+  Libraries have 324 usable logic and 128 usable sequential lib-cells.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX1 cannot be found in library.
+        : Ensure that the proper library files are available and have been imported.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL16 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL32 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL4 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL64 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL8 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWNX1 cannot be found in library.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-279'.
+@file(run_genus.tcl) 95: gx_set interconnect_mode ple
+  Setting attribute of root '/': 'interconnect_mode' = ple
+@file(run_genus.tcl) 96: set _im ""
+@file(run_genus.tcl) 97: catch {set _im [get_db interconnect_mode]}
+@file(run_genus.tcl) 98: if {$_im ne "ple"} {
+    puts ""
+    puts "  *** interconnect_mode is '$_im', not 'ple'."
+    puts "  *** Genus would estimate wire delay from a wireload model instead of"
+    puts "  *** from the LEF.  For a ~4 mm2 die with 40 SRAM macros in it that is"
+    puts "  *** not a small error, and the WNS this run reports would not mean"
+    puts "  *** what the report says it means.  Stopping."
+    puts ""
+    error "interconnect_mode did not take"
+}
+@file(run_genus.tcl) 108: puts "  interconnect_mode: ple (LEF-based estimation)"
+  interconnect_mode: ple (LEF-based estimation)
+@file(run_genus.tcl) 109: unset -nocomplain _im
+@file(run_genus.tcl) 127: gx_search_paths [list $GSCLIB] {./rtl ./asic/rtl ./asic/patches}
+  Setting attribute of root '/': 'init_lib_search_path' = /home/vlsi11/524EC0014/cadence_files
+  Setting attribute of root '/': 'init_hdl_search_path' = ./rtl ./asic/rtl ./asic/patches
+@file(run_genus.tcl) 128: gx_set hdl_error_on_blackbox      true
+  Setting attribute of root '/': 'hdl_error_on_blackbox' = true
+@file(run_genus.tcl) 129: gx_set hdl_track_filename_row_col true
+Info   : Enabled hdl_track_filename_row_col attribute.
+       : Setting this attribute to 'true' can have an impact on the run time. Use this attribute only when filename, line number, and column information are needed in reports.
+  Setting attribute of root '/': 'hdl_track_filename_row_col' = true
+@file(run_genus.tcl) 131: set ASIC_FILES {
+    asic/rtl/sram_1r1w.v
+    asic/rtl/xilinx_simple_dual_port_2_clock_ram.v
+    asic/rtl/von_mises_rom.v
+    asic/rtl/reset_sync.v
+    asic/patches/vector_accumulator.v
+    asic/patches/phase_diff_engine.v
+    asic/patches/psd_accumulator.v
+    asic/patches/cordic.v
+    asic/patches/cordic_vectoring.v
+    asic/patches/twiddle_rom.v
+    asic/rtl/cwss_m2_asic_top.v
+}
+@file(run_genus.tcl) 149: set SHADOWED {xilinx_simple_dual_port_2_clock_ram.v von_mises_rom.v
+              vector_accumulator.v phase_diff_engine.v psd_accumulator.v
+              cordic.v cordic_vectoring.v twiddle_rom.v
+              adc_replay.v}
+@file(run_genus.tcl) 154: set CORE_FILES {}
+@file(run_genus.tcl) 155: foreach f [lsort [glob rtl/*.v]] {
+    if {[lsearch -exact $SHADOWED [file tail $f]] < 0} { lappend CORE_FILES $f }
+}
+@file(run_genus.tcl) 159: puts "\n  reading [llength $ASIC_FILES] ASIC files + [llength $CORE_FILES] core files"
+
+  reading 11 ASIC files + 25 core files
+@file(run_genus.tcl) 173: set SRAM_OK 1
+@file(run_genus.tcl) 174: foreach {_what _list} [list "slow .lib" $SRAM_LIB_SLOW \
+                            "fast .lib" $SRAM_LIB_FAST \
+                            "LEF"       $SRAM_LEF] {
+    if {![llength $_list]} {
+        puts "  *** missing SRAM $_what under $SRAM_HOME"
+        set SRAM_OK 0
+    }
+}
+@file(run_genus.tcl) 182: if {!$SRAM_OK} {
+    puts ""
+    puts "  ============================================================"
+    puts "   NO SRAM MACROS.  Stopping before synthesis, not after it."
+    puts ""
+    puts "   Generate them:"
+    puts "     python3 asic/scripts/gen_sram_macros.py \\"
+    puts "             --out sram_macros --min-bits 4096 --period $CLK_PERIOD"
+    puts ""
+    puts "   Or, to measure the LOGIC only with the memories black-boxed:"
+    puts "     genus -f asic/syn/run_genus_logic.tcl"
+    puts "  ============================================================"
+    puts ""
+    exit 1
+}
+@file(run_genus.tcl) 200: gx_read_hdl [concat $ASIC_FILES $CORE_FILES] SRAM_MACRO
+  read_hdl defines: SRAM_MACRO
+            Reading Verilog file './asic/rtl/sram_1r1w.v'
+            Reading Verilog file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'
+            Reading Verilog file './asic/rtl/von_mises_rom.v'
+            Reading Verilog file './asic/rtl/reset_sync.v'
+    (* dont_touch = "true" *) reg [STAGES-1:0] sync_q;
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file './asic/rtl/reset_sync.v' on line 30, column 8.
+            Reading Verilog file './asic/patches/vector_accumulator.v'
+            Reading Verilog file './asic/patches/phase_diff_engine.v'
+            Reading Verilog file './asic/patches/psd_accumulator.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/psd_accumulator.v' on line 233, column 11.
+        : For example, the following constructs will be ignored:
+    - initial block
+    - final block
+    - program block
+    - property block
+    - sequence block
+    - covergroup
+    - checker block
+    - gate drive strength
+    - system task enable
+    - reg declaration with initial value
+    - specify block.
+        (* ram_style = "block" *) reg [ACCUM_W-1:0] ram [0:DEPTH-1];
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './asic/patches/psd_accumulator.v' on line 302, column 12.
+        initial for (ii = 0; ii < DEPTH; ii = ii + 1) ram[ii] = {ACCUM_W{1'b0}};
+              |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/psd_accumulator.v' on line 305, column 15.
+            Reading Verilog file './asic/patches/cordic.v'
+            Reading Verilog file './asic/patches/cordic_vectoring.v'
+            Reading Verilog file './asic/patches/twiddle_rom.v'
+            initial for (ki = 0; ki < PRE; ki = ki + 1) begin
+                  |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/twiddle_rom.v' on line 219, column 19.
+    reg [33:0] tab_q = 34'd0;
+                            |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './asic/patches/twiddle_rom.v' on line 262, column 29.
+    reg [33:0] tab_qq = 34'd0;
+                             |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './asic/patches/twiddle_rom.v' on line 266, column 30.
+            Reading Verilog file './asic/rtl/cwss_m2_asic_top.v'
+            Reading Verilog file './rtl/bf2i.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/bf2ii.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/cordic_rotation.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_rotation.v' on line 74, column 11.
+            Reading Verilog file './rtl/cordic_vectoring_two.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring_two.v' on line 79, column 11.
+            Reading Verilog file './rtl/crt_disambiguation_unit.v'
+            Reading Verilog file './rtl/cwss_frontend.v'
+            Reading Verilog file './rtl/cwss_m2_system_top.v'
+            Reading Verilog file './rtl/cwss_node_top.v'
+        (* use_dsp = "no" *) wire [14:0] h85_c = phi3_k[15:8] * 8'd85;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 587, column 12.
+        (* use_dsp = "no" *) wire [8:0] tq_c = t_s0 / 9'd3;   // 9-bit, tiny
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 598, column 12.
+        (* use_dsp = "no" *) wire [8:0] tr_c = t_s0 % 9'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 599, column 12.
+        (* use_dsp = "no" *) wire [15:0] q_c = phi3_k / 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 609, column 12.
+        (* use_dsp = "no" *) wire [15:0] r_c = phi3_k % 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 610, column 12.
+            Reading Verilog file './rtl/dynamic_coset_fsm.v'
+            Reading Verilog file './rtl/final_decision_unit.v'
+    (* use_dsp = "no" *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/final_decision_unit.v' on line 107, column 8.
+            Reading Verilog file './rtl/median_estimator_m2.v'
+            Reading Verilog file './rtl/median_unit_batcher.v'
+            Reading Verilog file './rtl/mult_r22sdf.v'
+            Reading Verilog file './rtl/noise_floor_tracker.v'
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/noise_floor_tracker.v' on line 166, column 12.
+            Reading Verilog file './rtl/phase_zone_ladder.v'
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/phase_zone_ladder.v' on line 56, column 12.
+            Reading Verilog file './rtl/polar_converter.v'
+            Reading Verilog file './rtl/psd_energy.v'
+            Reading Verilog file './rtl/pu_detection_unit.v'
+            Reading Verilog file './rtl/r22sdf_4096pt.v'
+            Reading Verilog file './rtl/r22sdf_4pt.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/r22sdf_8192pt.v'
+            Reading Verilog file './rtl/r22sdf_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/recip_rom.v'
+            Reading Verilog file './rtl/reporting_channel.v'
+    (* ram_style = "distributed" *) reg [FREQ_W-1:0]  mem_f [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 44, column 8.
+    (* ram_style = "distributed" *) reg [WB_W-1:0]    mem_w [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 45, column 8.
+    (* ram_style = "distributed" *) reg [CWSS_NB-1:0] mem_p [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 46, column 8.
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/reporting_channel.v' on line 49, column 11.
+            Reading Verilog file './rtl/twiddle_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+@file(run_genus.tcl) 202: elaborate $DESIGN
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'cwss_m2_asic_top' from file './asic/rtl/cwss_m2_asic_top.v'.
+Warning : Using default parameter value for module elaboration. [CDFG-818]
+        : Elaborating block 'cwss_m2_asic_top' with default parameters value.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'reset_sync_STAGES3' from file './asic/rtl/reset_sync.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_m2_system_top_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' from file './rtl/cwss_m2_system_top.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' from file './rtl/cwss_node_top.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'lag_pipe' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 318.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'phi_k_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mag_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 632.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bin_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 633.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'val_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 634.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_frontend_ADC_RES8_GUARD_BITS13_FFT_RES21_CWSS_NB24_PHASE_RES16_CONJ_TRICK0_TW_ITER12_POLAR_ITER12_FRONT_PIPE3_TW_ROM0_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1' from file './rtl/cwss_frontend.v'.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'fft_in_i' and signed right hand side in file './rtl/cwss_frontend.v' on line 147.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_8192pt_data_resolution21_bram_thresh128_cmult31_cmult3_front1_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_FRONT_PIPE3_TW_ROM0' from file './rtl/r22sdf_8192pt.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2i_data_resolution21_bram_thresh128_delay_num4096_ff_in_en0_ff_out_en0' from file './rtl/bf2i.v'.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 81.
+        : Review and make sure the mismatch is unintentional. Genus can possibly issue bitwidth mismatch warning for explicit assignments present in RTL as-well-as for implicit assignments inferred by the tool. For example, in case of enum declaration without value, the tool will implicitly assign value to the enum variables. It also issues the warning for any bitwidth mismatch that appears in this implicit assignment.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 82.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 85.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 87.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 90.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 92.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH4095_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH4095_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+        : (In port definition within the module, the input port is not used in any assignment statements or conditional expressions for decision statements.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'diff_r' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 136.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'diff_i' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 137.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'sum_r' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 138.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'sum_i' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 139.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cordic_pipeline12' from file './asic/patches/cordic.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'rot' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 42.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'x' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 65.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'y' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 66.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'z' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 67.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'quadrant' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 68.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 131.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-372'.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'sin' and signed right hand side in file './asic/patches/cordic.v' on line 154.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'cos' and signed right hand side in file './asic/patches/cordic.v' on line 155.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'eps' and signed right hand side in file './asic/patches/cordic.v' on line 156.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-738'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-739'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_8192' of module 'cordic_pipeline12' inside module 'r22sdf_8192pt_data_resolution21_bram_thresh128_cmult31_cmult3_front1_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_FRONT_PIPE3_TW_ROM0' in file './rtl/r22sdf_8192pt.v' on line 148.
+        : Please check the reported scenario of unconnected instance port to ensure that it matches the design intent.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'mult_r22sdf_data_resolution21_pipeline_num3_CMULT31' from file './rtl/mult_r22sdf.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/r22sdf_4096pt.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bus_r' in module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 23.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bus_i' in module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 24.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_mod_data_resolution21_bram_thresh128_cmult31_fft_length4096_mod_stage5_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/r22sdf_mod.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_4pt_data_resolution21_bram_thresh128_delay_tick0_delay_stage5_ff_in_en1_ff_out_en1_dsp_ff_num3' from file './rtl/r22sdf_4pt.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2i_data_resolution21_bram_thresh128_delay_num2048_ff_in_en1_ff_out_en1' from file './rtl/bf2i.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH2047_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH2047_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2ii_data_resolution21_bram_thresh128_delay_num1024_ff_in_en1_ff_out_en1' from file './rtl/bf2ii.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH1023_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH1023_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2ii.v' on line 147.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2ii.v' on line 148.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2ii.v' on line 149.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2ii.v' on line 150.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'twiddle_mod_division4096_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/twiddle_mod.v'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division4096_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'ELAB-2'.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH511_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH255_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-373'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division1024_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 250.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 118.
+        : Genus removes the flip-flop or latch inferred for an unused signal or variable. To preserve the flip-flop or latch, set the hdl_preserve_unused_registers attribute to true or use a pragma in the RTL.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 273.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH127_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_r' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num64_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 54.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_i' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num64_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 55.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division256_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_r' in module 'bf2i_data_resolution21_bram_thresh128_delay_num32_ff_in_en1_ff_out_en1' in file './rtl/bf2i.v' on line 54.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_i' in module 'bf2i_data_resolution21_bram_thresh128_delay_num32_ff_in_en1_ff_out_en1' in file './rtl/bf2i.v' on line 55.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_r' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num16_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 54.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_i' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num16_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 55.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division64_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_r' in module 'bf2i_data_resolution21_bram_thresh128_delay_num8_ff_in_en1_ff_out_en1' in file './rtl/bf2i.v' on line 54.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-250'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division16_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'sys_en' is not used in module 'r22sdf_mod_data_resolution21_bram_thresh128_cmult31_fft_length4096_mod_stage0_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_mod.v' on line 17.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 57.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'psd_energy_IN_WIDTH21_OUT_WIDTH24_TRUNC_SHIFT6' in file './rtl/psd_energy.v' on line 62.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'psd_energy_IN_WIDTH21_OUT_WIDTH24_TRUNC_SHIFT6' in file './rtl/psd_energy.v' on line 58.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'x[11]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 49.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'x[12]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 49.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'y[12]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 50.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'dynamic_coset_fsm_CWSS_NB24_NM_LOG213_PM13_R_MIN5_ETOT_W41_PHASE_W16_THS_W28_ALIGN_SKIP0_DRAIN_CYC64' in file './rtl/dynamic_coset_fsm.v' on line 147.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'recip_rom_RECIP_W17' in file './rtl/recip_rom.v' on line 20.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH28_RAM_DEPTH8192_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'ro_v_p0' in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 163.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'ro_v_p1' in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 163.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'ro_valid' is not used in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 129.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'ro_addr' is not used in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 130.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_valid' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_bin' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_out' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'oreg_en' is not used in module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 90.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 95.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 101.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L3' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 107.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'z[11]' in module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' in file './rtl/cordic_rotation.v' on line 56.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 294, column 58.
+        : The prefix expression of a replication generally must evaluate to a positive constant.  The value of a replication with a non-positive prefix depends on the setting of the attribute 'hdl_zero_replicate_is_null'.  If true, the replication is treated as a zero-width expression.  If false, the replication evaluates to 1'b0.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 301, column 58.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'valid_out' of instance 'cordic_L2' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 299.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'bin_idx_out' of instance 'cordic_L2' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 299.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 308, column 58.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'valid_out' of instance 'cordic_L3' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 306.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'bin_idx_out' of instance 'cordic_L3' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 306.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_x1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 153.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_y1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 159.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_x2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 165.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_y2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 171.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'ELABUTL-132'.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'y[11]' in module 'cordic_vectoring_two_DATA_W16_PHASE_W16_ITER11' in file './rtl/cordic_vectoring_two.v' on line 60.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 394, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 401, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 407, column 61.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'noise_floor_tracker_CWSS_NB24_ETOT_W41_SIGMA_W24_NM_LOG213_ALPHA_SH4_SIGMA_INIT24h001000_UPDATE_DELAY64_NOISE_SERIAL1' in file './rtl/noise_floor_tracker.v' on line 261.
+Warning : Unreachable statements for case item. [CDFG-472]
+        : Case item 'default' in module 'von_mises_rom_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578' in file './asic/rtl/von_mises_rom.v' on line 48.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'von_mises_rom_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578' in file './asic/rtl/von_mises_rom.v' on line 48.
+Warning : Unreachable statements for case item. [CDFG-472]
+        : Case item 'default' in module 'pu_detection_unit_NM_LOG213_MAG_W18_PHASE_W16_MAG_THRESHOLD16h0000_PM13_LMAX3_GAMMA_SERIAL1' in file './rtl/pu_detection_unit.v' on line 86.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'pu_detection_unit_NM_LOG213_MAG_W18_PHASE_W16_MAG_THRESHOLD16h0000_PM13_LMAX3_GAMMA_SERIAL1' in file './rtl/pu_detection_unit.v' on line 86.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'crt_k_true' is not used in module 'final_decision_unit_CWSS_NB24_NM_LOG213_PHASE_W16_LM21_WB_W18_PSD_THRESHOLD0_MERGE_TOL16h0010_LU_LAT5' in file './rtl/final_decision_unit.v' on line 53.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[4]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[3]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'r' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'div_3_uns' for the call to synthetic operator 'DIV_UNS_IEEE_OP' (pin widths: A=9 B=9 QUOTIENT=9) at line 598 in the file './rtl/cwss_node_top.v' is unused.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'm' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'div_3_uns' for the call to synthetic operator 'DIV_UNS_IEEE_OP' (pin widths: A=9 B=9 QUOTIENT=9) at line 598 in the file './rtl/cwss_node_top.v' is unused.
+            Reading Verilog file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v'
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=9, rWidth=0, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'q' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'rem_3_uns' for the call to synthetic operator 'REM_UNS_IEEE_OP' (pin widths: A=9 B=9 REMAINDER=9) at line 599 in the file './rtl/cwss_node_top.v' is unused.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'm' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'rem_3_uns' for the call to synthetic operator 'REM_UNS_IEEE_OP' (pin widths: A=9 B=9 REMAINDER=9) at line 599 in the file './rtl/cwss_node_top.v' is unused.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=0, rWidth=9, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 294, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 301, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 308, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 394, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 401, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 407, column 61.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'crt_k_true' is not used in module 'final_decision_unit_CWSS_NB24_NM_LOG213_PHASE_W16_LM23_WB_W18_PSD_THRESHOLD0_MERGE_TOL16h0010_LU_LAT5' in file './rtl/final_decision_unit.v' on line 53.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[4]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM23_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[3]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM23_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=9, rWidth=0, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The netlist for implementation was already built. [CWD-29]
+        : The implementation 'hdl_implementation:CW/CW_div_k/arch_3' for the specified parameter set '{xWidth 9} {qWidth 9} {rWidth 0} {mWidth 0} {TC 0} {k 3} ' will not be built.
+        : The netlist for the implementation was previously built from its synthesis model for the specified set of parameter values.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=0, rWidth=9, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The netlist for implementation was already built. [CWD-29]
+        : The implementation 'hdl_implementation:CW/CW_div_k/arch_3' for the specified parameter set '{xWidth 9} {qWidth 0} {rWidth 9} {mWidth 0} {TC 0} {k 3} ' will not be built.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'median_estimator_m2_FREQ_W16_WB_W18_CWSS_NB24_LIST_LOG26_MATCH_TOL16h0018' in file './rtl/median_estimator_m2.v' on line 147.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'cwss_m2_asic_top'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+--------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (ms) | 
+--------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |         1.00 | 
+--------------------------------------------------------
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: cwss_m2_asic_top, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.003s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: cwss_m2_asic_top, recur: true)
+Completed clip the non-user hierarchies (accepts: 1, rejects: 0, runtime: 0.011s)
+
+Stage: post_elab
+---------------------------------------------------------
+| Transform          | Accepts | Rejects | Runtime (ms) | 
+---------------------------------------------------------
+| hlo_clip_mux_input |       0 |       0 |         3.00 | 
+| hlo_clip           |       1 |       0 |        11.00 | 
+---------------------------------------------------------
+        Computing net loads.
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(run_genus.tcl) 208: puts "\n  elaborated $DESIGN"
+
+  elaborated cwss_m2_asic_top
+@file(run_genus.tcl) 216: set _chk asic/syn/rpt/00_check_design.rpt
+@file(run_genus.tcl) 217: check_design -unresolved -multiply_driven -unloaded > $_chk
+Error   : An invalid option was specified. [TUI-204] [parse_options]
+        : An option named '-multiply_driven' could not be found.
+        : Run 'command_name -help' to check all valid options. To correct the option and rerun the command.
+  check_design: reports information on design state 
+
+Usage: check_design [-undriven] [-unloaded] [-unloaded_comb] [-multiple_driver]
+           [-unresolved] [-constant] [-through_tie_cell] [-feedthrough]
+           [-assigns] [-all] [-preserved] [-physical_only] [-logical_only]
+           [-lib_lef_consistency] [-report_scan_pins] [-skip_scan_pins]
+           [-skip_async_pins] [-vname] [-threshold_fanout <integer>]
+           [-only_user_hierarchy] [-long_module_name] [-combo_loops] [-status]
+           [<design>] [> file]
+
+    [-undriven]:
+        reports undriven ports and pins 
+    [-unloaded]:
+        reports the unloaded ports and sequential elements (flops and latches) 
+    [-unloaded_comb]:
+        reports the unloaded comb elements 
+    [-multiple_driver]:
+        reports multidriven ports and pins 
+    [-unresolved]:
+        reports the unresolved references and empty modules 
+    [-constant]:
+        reports the constant pins, ports in the design 
+    [-through_tie_cell]:
+        reports the constant pins, ports in the design through tie cell 
+    [-feedthrough]:
+        reports feedthrough modules in the design 
+    [-assigns]:
+        reports assign statements from the design 
+    [-all]:
+        report all information 
+    [-preserved]:
+        reports all preserved instances in the design 
+    [-physical_only]:
+        report all instances linked to physical only libcells 
+    [-logical_only]:
+        report all instances linked to logical only libcells 
+    [-lib_lef_consistency]:
+        reports all the lib-lef inconsistencies 
+    [-report_scan_pins]:
+        reports all the scan pins also during checks 
+    [-skip_scan_pins]:
+        skips the scan pins during checks 
+    [-skip_async_pins]:
+        skips the async pins during checks 
+    [-vname]:
+        reports only 'vnames of objects' 
+    [-threshold_fanout <integer>]:
+        reports only the undriven and constant pins with fanout value equal to 
+        and above the specified threshold 
+    [-only_user_hierarchy]:
+        report only user created hierarchies 
+    [-long_module_name]:
+        report the subdesigns whose name is greater than 1.5k 
+    [-combo_loops]:
+        returns 1 if combinational cycle detected, 0 by default 
+    [-status]:
+        returns the status, 1 for any reported instances, 0 by default 
+    [<design>]:
+        specify the design name for which the check netlist is to be performed 
+#@ End verbose source ./asic/syn/run_genus.tcl
+
+Encountered problems processing file: asic/syn/run_genus.tcl
+WARNING: This version of the tool is 1542 days old.

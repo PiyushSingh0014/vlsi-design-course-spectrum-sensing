@@ -1,0 +1,1501 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[22:28:19.411585] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/post_reports.tcl -log asic/syn/log/post_reports 
+Date:    Sat Sep 12 22:28:19 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976316KB)
+PID:     109873
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[22:28:19.000400] Periodic Lic check successful
+[22:28:19.000410] Feature usage summary:
+[22:28:19.000411] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (7 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/post_reports.tcl
+#@ Begin verbose source ./asic/syn/post_reports.tcl
+@file(post_reports.tcl) 33: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Sat Sep 12 22:28:26 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(post_reports.tcl) 34: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Sat Sep 12 22:28:26 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 74: proc gx_read_hdl ...
+@file(genus_compat.tcl) 141: proc gx_preserve ...
+@file(genus_compat.tcl) 164: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+@file(genus_compat.tcl) 194: proc gx_write_sdc ...
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(post_reports.tcl) 36: file mkdir asic/syn/rpt
+@file(post_reports.tcl) 37: file mkdir asic/syn/log
+@file(post_reports.tcl) 39: set_db information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(post_reports.tcl) 40: set_db max_cpus_per_server 4
+  Setting attribute of root '/': 'max_cpus_per_server' = 4
+@file(post_reports.tcl) 41: set_db super_thread_servers "localhost"
+  Setting attribute of root '/': 'super_thread_servers' = localhost
+@file(post_reports.tcl) 47: if {![info exists PR_NETLIST]} {
+    set PR_NETLIST asic/syn/out/${DESIGN}_syn.v
+}
+@file(post_reports.tcl) 53: if {![info exists PR_STAGE]}  { set PR_STAGE  syn }
+@file(post_reports.tcl) 55: if {![file exists $PR_NETLIST]} {
+    puts ""
+    puts "  ============================================================"
+    puts "   NETLIST NOT FOUND: $PR_NETLIST"
+    puts ""
+    puts "   This script reports on a netlist that already exists.  It does"
+    puts "   not synthesise.  If synthesis has not run yet:"
+    puts "       genus -f asic/syn/run_genus.tcl"
+    puts "  ============================================================"
+    puts ""
+    exit 1
+}
+@file(post_reports.tcl) 67: if {[file size $PR_NETLIST] < 1000} {
+    puts ""
+    puts "  *** $PR_NETLIST is [file size $PR_NETLIST] bytes.  That is not a"
+    puts "  *** netlist for a 241k-instance design -- it is a truncated write."
+    puts "  *** Re-run synthesis rather than reporting on a fragment."
+    puts ""
+    exit 1
+}
+@file(post_reports.tcl) 75: puts ""
+
+@file(post_reports.tcl) 76: puts "  post_reports: [file size $PR_NETLIST] bytes  $PR_NETLIST"
+  post_reports: 56768633 bytes  asic/syn/out/cwss_m2_asic_top_syn.v
+@file(post_reports.tcl) 83: gx_set lp_insert_clock_gating true
+  Setting attribute of root '/': 'lp_insert_clock_gating' = true
+@file(post_reports.tcl) 85: read_mmmc asic/syn/mmmc_syn.tcl
+  Setting attribute of root '/': 'is_read_mmmc_flow' = true
+Sourcing './asic/syn/mmmc_syn.tcl' (Sat Sep 12 22:28:26 IST 2026)...
+#@ Begin verbose source ./asic/syn/mmmc_syn.tcl
+@file(mmmc_syn.tcl) 23: source [file join [file dirname [info script]] .. setup lib_setup.tcl]
+Sourcing './asic/syn/../setup/lib_setup.tcl' (Sat Sep 12 22:28:26 IST 2026)...
+#@ Begin verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(mmmc_syn.tcl) 25: create_library_set -name LS_slow -timing [concat [list $LIB_SLOW] $SRAM_LIB_SLOW]
+@file(mmmc_syn.tcl) 26: create_library_set -name LS_fast -timing [concat [list $LIB_FAST] $SRAM_LIB_FAST]
+@file(mmmc_syn.tcl) 44: proc gx_try ...
+@file(mmmc_syn.tcl) 61: proc gx_rc_corner ...
+@file(mmmc_syn.tcl) 82: proc gx_delay_corner ...
+@file(mmmc_syn.tcl) 112: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    puts "  RC: cap table $CAP_TABLE"
+    gx_rc_corner RC_worst 125 $CAP_TABLE
+    gx_rc_corner RC_best    0 $CAP_TABLE
+    set ::RC_QUALIFIED 1
+} elseif {$QRC_TECH ne "" && [file exists $QRC_TECH]} {
+    puts "  RC: QRC tech file $QRC_TECH"
+    gx_rc_corner RC_worst 125 "" $QRC_TECH
+    gx_rc_corner RC_best    0 "" $QRC_TECH
+    set ::RC_QUALIFIED 1
+} else {
+    puts "  *** RC: NO extraction file.  LEF-geometry estimation only."
+    puts "  *** Post-route timing from this run is UNQUALIFIED -- see"
+    puts "  *** asic/docs/PDK_FINDINGS.md before quoting any of it."
+    gx_rc_corner RC_worst 125
+    gx_rc_corner RC_best    0
+    set ::RC_QUALIFIED 0
+}
+  *** RC: NO extraction file.  LEF-geometry estimation only.
+  *** Post-route timing from this run is UNQUALIFIED -- see
+  *** asic/docs/PDK_FINDINGS.md before quoting any of it.
+@file(mmmc_syn.tcl) 133: foreach _rc {RC_worst RC_best} {
+    if {[catch {set _o [get_db rc_corners -if ".name == $_rc"]}] || ![llength $_o]} {
+        error "rc_corner $_rc was not created -- the RC block above did not run"
+    }
+}
+@file(mmmc_syn.tcl) 138: unset -nocomplain _rc _o
+@file(mmmc_syn.tcl) 139: puts "  rc corners: RC_worst, RC_best"
+  rc corners: RC_worst, RC_best
+@file(mmmc_syn.tcl) 141: gx_delay_corner DC_slow LS_slow RC_worst
+@file(mmmc_syn.tcl) 142: gx_delay_corner DC_fast LS_fast RC_best
+@file(mmmc_syn.tcl) 144: create_constraint_mode -name CM_func -sdc_files [list $ASIC/syn/constraints.sdc]
+            Reading file '/home/vlsi11/524EC0014/asic/syn/constraints.sdc'
+@file(mmmc_syn.tcl) 146: create_analysis_view -name AV_slow -constraint_mode CM_func -delay_corner DC_slow
+@file(mmmc_syn.tcl) 147: create_analysis_view -name AV_fast -constraint_mode CM_func -delay_corner DC_fast
+@file(mmmc_syn.tcl) 149: set_analysis_view -setup {AV_slow} -hold {AV_fast}
+
+Threads Configured:4
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'Y' for the cell 'HOLDX1'. (File /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib, Line 67517)
+
+  Message Summary for Library both libraries:
+  *******************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************
+ 
+            Reading file '/home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib'
+            Reading file '/home/vlsi11/524EC0014/sram_macros/lib/sram_macros_slow.lib'
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'sram_macros_slow.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[0]' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[1]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[2]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[3]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[4]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[5]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[6]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[7]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[8]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[9]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[10]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[11]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[12]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[13]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[14]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[15]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[16]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[17]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[18]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[19]' has no function.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-41'.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+Info    : Set default library domain. [LBR-109]
+        : The default library domain is 'library_domain:TC_DC_slow'.
+#@ End verbose source ./asic/syn/mmmc_syn.tcl
+@file(post_reports.tcl) 86: read_physical -lef [concat [list $TECH_LEF $STD_LEF] $SRAM_LEF]
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HV' has no resistance value.
+        : If this is the expected behavior, this message can be ignored.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_NH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_SH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_VV' has no resistance value.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-129'.
+
+  According to lef_library, there are total 11 routing layers [ V(5) / H(6) ]
+
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+        : The 'timing_sense' attribute will be respected.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX1'.
+        : Setting the 'timing_sense' to non_unate.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX2'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX2'.
+Info    : Setting the maximum print count of this message to 10 if information_level is less than 9. [LBR-161]
+        : To print all the warning messages, set the information_level to 9.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX4'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-162'.
+  Libraries have 324 usable logic and 128 usable sequential lib-cells.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX1 cannot be found in library.
+        : Ensure that the proper library files are available and have been imported.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL16 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL32 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL4 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL64 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL8 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWNX1 cannot be found in library.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-279'.
+@file(post_reports.tcl) 88: gx_set interconnect_mode ple
+  Setting attribute of root '/': 'interconnect_mode' = ple
+@file(post_reports.tcl) 89: set _im ""
+@file(post_reports.tcl) 90: catch {set _im [get_db interconnect_mode]}
+@file(post_reports.tcl) 91: if {$_im ne "ple"} {
+    puts ""
+    puts "  *** interconnect_mode is '$_im', not 'ple'.  The timing you are"
+    puts "  *** about to report would rest on a wireload model, which is not"
+    puts "  *** what the synthesis run used.  The two would not be comparable."
+    puts ""
+    error "interconnect_mode did not take"
+}
+@file(post_reports.tcl) 99: puts "  interconnect_mode: ple"
+  interconnect_mode: ple
+@file(post_reports.tcl) 100: unset -nocomplain _im
+@file(post_reports.tcl) 109: proc pr_try ...
+@file(post_reports.tcl) 126: if {![pr_try "read netlist" \
+        "read_netlist $PR_NETLIST" \
+        "read_hdl -netlist $PR_NETLIST" \
+        "read_hdl -v2001 $PR_NETLIST"]} {
+    puts "  Every spelling of 'read this netlist back' was rejected.  Run"
+    puts "      genus"
+    puts "      help read_netlist"
+    puts "  interactively, send me the usage text, and I will pin the exact"
+    puts "  spelling rather than guessing at a fourth one."
+    exit 1
+}
+            Reading Verilog file 'asic/syn/out/cwss_m2_asic_top_syn.v'
+            Reading Verilog file 'asic/syn/out/cwss_m2_asic_top_syn.v' in line mode
+  Done reading and elaborating the structural design 'cwss_m2_asic_top'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+  read netlist: read_netlist asic/syn/out/cwss_m2_asic_top_syn.v
+@file(post_reports.tcl) 138: if {![pr_try "link design" \
+        "init_design -top $DESIGN" \
+        "init_design" \
+        "elaborate $DESIGN"]} {
+    exit 1
+}
+Started checking and loading power intent for design cwss_m2_asic_top...
+========================================================================
+No power intent for design 'cwss_m2_asic_top'.
+Completed checking and loading power intent for design cwss_m2_asic_top (runtime:0.00s memory_usage:0.00M peak_memory:0.00M).
+=============================================================================================================================
+#
+# Reading SDC /home/vlsi11/524EC0014/asic/syn/constraints.sdc for view:AV_slow (constraint_mode:CM_func)
+#
+Statistics for commands executed by read_sdc:
+ "all_inputs"               - successful      2 , failed      0 (runtime  0.00)
+ "all_outputs"              - successful      1 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.00)
+ "current_design"           - successful      4 , failed      0 (runtime  0.00)
+ "get_clocks"               - successful      3 , failed      0 (runtime  0.00)
+ "get_pins"                 - successful      1 , failed      0 (runtime  0.06)
+ "get_ports"                - successful     11 , failed      0 (runtime  0.00)
+ "group_path"               - successful      3 , failed      0 (runtime  0.00)
+ "set_clock_gating_check"   - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_latency"        - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      1 , failed      0 (runtime  0.00)
+ "set_driving_cell"         - successful      1 , failed      0 (runtime  0.00)
+ "set_false_path"           - successful      6 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      2 , failed      0 (runtime  0.00)
+ "set_input_transition"     - successful      1 , failed      0 (runtime  0.00)
+ "set_load"                 - successful      1 , failed      0 (runtime  0.00)
+ "set_max_capacitance"      - successful      1 , failed      0 (runtime  0.00)
+ "set_max_fanout"           - successful      1 , failed      0 (runtime  0.00)
+ "set_max_transition"       - successful      1 , failed      0 (runtime  0.00)
+ "set_output_delay"         - successful      4 , failed      0 (runtime  0.00)
+      Compressed 10 timing exceptions down to 5.
+read_sdc completed in 00:00:00 (hh:mm:ss)
+  Setting attribute of root '/': 'read_qrc_tech_file_rc_corner' = true
+  link design: init_design -top cwss_m2_asic_top
+@file(post_reports.tcl) 149: set _nmacro 0
+@file(post_reports.tcl) 150: catch { set _nmacro [llength [get_db insts -if {.base_cell.name == SRAM2P_*}]] }
+@file(post_reports.tcl) 151: if {$_nmacro == 0} {
+    puts ""
+    puts "  *** NO SRAM2P_* instances found after linking."
+    puts "  *** Either this netlist is the logic-only build, or the macro"
+    puts "  *** .libs are missing from the library set in mmmc_syn.tcl.  The"
+    puts "  *** area and timing below would be describing a different chip."
+    puts ""
+    error "SRAM macros did not link"
+}
+@file(post_reports.tcl) 160: puts "  linked: $_nmacro SRAM macro instance(s)"
+  linked: 40 SRAM macro instance(s)
+@file(post_reports.tcl) 161: unset -nocomplain _nmacro
+@file(post_reports.tcl) 172: if {[info exists PR_PERIOD]} {
+    puts ""
+    puts "  RETARGET: re-reporting the SAME netlist at $PR_PERIOD ns"
+    puts "            (was $CLK_PERIOD ns).  No gates change."
+    #  Redefine, do not -add.  `-add` on a port that already carries a clock
+    #  of the same name is a duplicate-definition error, and a second clock on
+    #  the same port with a different name would give you two clock domains and
+    #  a timing report that is nonsense rather than retargeted.
+    if {[pr_try "retarget clock" \
+            "create_clock -name $CLK_NAME -period $PR_PERIOD \[get_ports $CLK_PORT\]" \
+            "update_clock -period $PR_PERIOD \[get_clocks $CLK_NAME\]" \
+            "set_db \[get_clocks $CLK_NAME\] .period $PR_PERIOD"]} {
+        set CLK_PERIOD $PR_PERIOD
+    } else {
+        puts "  *** retarget did not take -- reporting against constraints.sdc"
+        puts "  *** at $CLK_PERIOD ns instead.  Do not read the summary as if"
+        puts "  *** it were the retargeted number."
+    }
+    puts ""
+}
+@file(post_reports.tcl) 196: gx_write_sdc asic/syn/out/${DESIGN}_syn
+Info    : Multimode clock gating check is disabled. [TIM-1000]
+Finished SDC export (command execution time mm:ss (real) = 00:02).
+  sdc      : asic/syn/out/cwss_m2_asic_top_syn_AV_slow.sdc
+Finished SDC export (command execution time mm:ss (real) = 00:00).
+  sdc      : asic/syn/out/cwss_m2_asic_top_syn_AV_fast.sdc
+  sdc      : asic/syn/out/cwss_m2_asic_top_syn.sdc   <- copy of the AV_slow (setup) view
+@file(post_reports.tcl) 201: source asic/scripts/report_all.tcl
+Sourcing './asic/scripts/report_all.tcl' (Sat Sep 12 22:28:34 IST 2026)...
+#@ Begin verbose source ./asic/scripts/report_all.tcl
+@file(report_all.tcl) 50: if {![info exists ::RPT_FAILED]} { set ::RPT_FAILED {} }
+@file(report_all.tcl) 52: proc in_innovus ...
+@file(report_all.tcl) 65: proc rpt_try ...
+@file(report_all.tcl) 106: proc report_stage ...
+@file(report_all.tcl) 220: proc report_memories ...
+@file(report_all.tcl) 283: proc rpt_scrape_slack ...
+@file(report_all.tcl) 310: proc write_stage_summary ...
+#@ End verbose source ./asic/scripts/report_all.tcl
+@file(post_reports.tcl) 202: report_stage $PR_STAGE asic/syn/rpt
+
+  ---- reports: syn -> asic/syn/rpt ----
+        Computing net loads.
+        Levelizing the circuit.
+        Computing delays.
+        Computing arrivals and requireds.
+Warning : Timing problems have been detected in this design. [TIM-11]
+        : The design is 'cwss_m2_asic_top'.
+        : Use 'check_timing_intent' or 'report timing -lint' to report more information.
+Error   : An invalid option was specified. [TUI-204] [report_timing]
+        : An option named '-early' could not be found.
+        : Run 'command_name -help' to check all valid options. To correct the option and rerun the command.
+  report_timing: print a timing report 
+
+Usage: report_timing [-fields <string>] [-output_format <string>] [-path_type <string>] [-split_delay] [-stage_delay] [-hpins] [-nets] [-exception_data] [-unconstrained] [-physical] [-user_derate]
+           [-user_mean_derate] [-user_sigma_derate] [-incr_derate] [-gui] [-max_paths <integer>] [-nworst <integer>] [-logic_levels <integer>] [-skip_buf] [-skip_inv] [-logic_levels_tcl_list]
+           [-max_slack <float>] [-min_slack <float>] [-paths <string>] [-domain <clock_domain>] [-views <analysis_view>+] [-collection]
+           [ -from <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -through <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_fall <inst|hinst|hnet|port|pin|hpin>+ ]+
+           [ -not_through <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_fall <inst|hinst|hnet|port|pin|hpin>+ ]
+           [ -to <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -capture_clock_pins <pin|hpin>+ |
+             -capture_clock_pins_rise_clock <pin|hpin>+ |
+             -capture_clock_pins_fall_clock <pin|hpin>+ |
+             -capture_clock_pins_rise_pin <pin|hpin>+ |
+             -capture_clock_pins_fall_pin <pin|hpin>+ ]
+           [-exceptions <exception>+] [-group <cost_group>+] [-timing_bin <timing_bin>] [-timing_path <timing_bin_path>] [<timing_path>+] [> file]
+
+    [-fields <string>]:
+        fields 
+    [-output_format <string>]:
+        supported output format types are <gtd|text> 
+    [-path_type <string>]:
+        supported path types are <full|summary|full_clock|endpoint> 
+    [-split_delay]:
+        displays both drivers and loads in the data path 
+    [-stage_delay]:
+        displays only drivers in the data path 
+    [-hpins]:
+        displays hierarchical pins in the data path 
+    [-nets]:
+        displays nets in the data path 
+    [-exception_data]:
+        displays the exception cross-linking information 
+    [-unconstrained]:
+        displays the unconstrained paths 
+    [-physical]:
+        include physical information in report 
+    [-user_derate]:
+        show 'user_derate' column in timing reports 
+    [-user_mean_derate]:
+        show 'user_mean_derate' column in timing reports 
+    [-user_sigma_derate]:
+        show 'user_sigma_derate' column in timing reports 
+    [-incr_derate]:
+        show 'incr_derate' column in timing reports 
+    [-gui]:
+        invoke GUI timing report dialog 
+    [-max_paths <integer>]:
+        number of paths 
+    [-nworst <integer>]:
+        number of worst paths to each endpoint (inapplicable to path_type endpoint) 
+    [-logic_levels <integer>]:
+        number of paths to report in the output 
+    [-skip_buf]:
+        skip buffers when computing logic levels 
+    [-skip_inv]:
+        skip inverters when computing logic levels 
+    [-logic_levels_tcl_list]:
+        list output 
+    [-max_slack <float>]:
+        only paths with less than this slack 
+    [-min_slack <float>]:
+        only paths with greater than this slack 
+    [-paths <string>]:
+        a path identifier result from the specify_paths command 
+    [-domain <clock_domain>]:
+        a clock domain the paths should be restricted to 
+    [-views <analysis_view>+]:
+        a view the paths should be restricted to 
+    [-collection]:
+        return a collection of timing paths 
+    -from <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of startpoints for the paths 
+    -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a rise transition at the pin itself 
+    -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a fall transition at the pin itself 
+    -through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that pass through these pins or instances. This option can be repeated indicating that the path must go through at least one element of each through list (in the order the options were 
+        specified). Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a rise transition in one of these objects and it can be repeated and can be combined with -through and/or -through_fall_pin 
+    -through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a fall transition in one of these objects and it can be repeated and can be combined with -through and/or -through_rise_pin 
+    -not_through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that do not pass through these pins or instances. Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -not_through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a rise transition in one of these objects 
+    -not_through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a fall transition in one of these objects 
+    -to <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of endpoints for the paths 
+    -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a rise transition at the pin itself 
+    -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a fall transition at the pin itself 
+    -capture_clock_pins <pin|hpin>+:
+        sequential clock pins at the path endpoint 
+    -capture_clock_pins_rise_clock <pin|hpin>+:
+        pins that capture with rising clock edge 
+    -capture_clock_pins_fall_clock <pin|hpin>+:
+        pins that capture with falling clock edge 
+    -capture_clock_pins_rise_pin <pin|hpin>+:
+        pins that capture with rise transition at the pin itself 
+    -capture_clock_pins_fall_pin <pin|hpin>+:
+        pins that capture with fall transition at the pin itself 
+    [-exceptions <exception>+]:
+        report paths for exceptions 
+    [-group <cost_group>+]:
+        report paths for the specified cost groups/path groups 
+    [-timing_bin <timing_bin>]:
+        timing bin to report 
+    [-timing_path <timing_bin_path>]:
+        timing path to report 
+    [<timing_path>+]:
+        path_collection 
+Fields presented are controlled by the '-fields' switch or the attribute
+'timing_report_fields' and 'timing_report_endpoint_fields'
+Valid full report fields are:
+  - timing_point:        names of pins
+  - flags:               flags associated with the column timing_point
+  - arc:                 timing arc for which timing information was applied
+  - edge:                rising/falling edge
+  - cell:                cell type, exception type, etc.
+  - fanout:              fanout of leaf cells
+  - load:                load of leaf cells
+  - transition:          slew of leaf cell outputs
+  - transition_mean:     mean slew of leaf cell outputs
+  - transition_sigma:    sigma slew of leaf cell outputs
+  - delay:               delay through a leaf cell
+  - delay_mean:          mean delay through a leaf cell
+  - delay_sigma:         sigma delay through a leaf cell
+  - arrival:             arrival time at a leaf cell
+  - arrival_mean:        mean arrival time at a leaf cell
+  - arrival_sigma:       sigma arrival time at a leaf cell
+  - lib_set:             display the library set of the cell
+  - user_derate:         derating information
+  - user_mean_derate:    mean derating information
+  - user_sigma_derate:   derating information
+  - total_derate:        total derating information
+  - incr_derate:        incr derating information
+  - aocv_derate:         aocv derating information
+  - socv_derate:         socv spatial derating information
+  - stage_count:         aocv stage depth
+  - power_domain:        power domain associated with the object
+  - wire_length:         wire length
+  - instance_location:       instance location
+  - pin_location:        pin location
+  - module:              name of the subdesign
+  - frc:                 file row column information
+  - voltage:             voltage information
+Error   : An invalid option was specified. [TUI-204] [report_timing]
+        : An option named '-early' could not be found.
+  report_timing: print a timing report 
+
+Usage: report_timing [-fields <string>] [-output_format <string>] [-path_type <string>] [-split_delay] [-stage_delay] [-hpins] [-nets] [-exception_data] [-unconstrained] [-physical] [-user_derate]
+           [-user_mean_derate] [-user_sigma_derate] [-incr_derate] [-gui] [-max_paths <integer>] [-nworst <integer>] [-logic_levels <integer>] [-skip_buf] [-skip_inv] [-logic_levels_tcl_list]
+           [-max_slack <float>] [-min_slack <float>] [-paths <string>] [-domain <clock_domain>] [-views <analysis_view>+] [-collection]
+           [ -from <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -through <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_fall <inst|hinst|hnet|port|pin|hpin>+ ]+
+           [ -not_through <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_fall <inst|hinst|hnet|port|pin|hpin>+ ]
+           [ -to <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -capture_clock_pins <pin|hpin>+ |
+             -capture_clock_pins_rise_clock <pin|hpin>+ |
+             -capture_clock_pins_fall_clock <pin|hpin>+ |
+             -capture_clock_pins_rise_pin <pin|hpin>+ |
+             -capture_clock_pins_fall_pin <pin|hpin>+ ]
+           [-exceptions <exception>+] [-group <cost_group>+] [-timing_bin <timing_bin>] [-timing_path <timing_bin_path>] [<timing_path>+] [> file]
+
+    [-fields <string>]:
+        fields 
+    [-output_format <string>]:
+        supported output format types are <gtd|text> 
+    [-path_type <string>]:
+        supported path types are <full|summary|full_clock|endpoint> 
+    [-split_delay]:
+        displays both drivers and loads in the data path 
+    [-stage_delay]:
+        displays only drivers in the data path 
+    [-hpins]:
+        displays hierarchical pins in the data path 
+    [-nets]:
+        displays nets in the data path 
+    [-exception_data]:
+        displays the exception cross-linking information 
+    [-unconstrained]:
+        displays the unconstrained paths 
+    [-physical]:
+        include physical information in report 
+    [-user_derate]:
+        show 'user_derate' column in timing reports 
+    [-user_mean_derate]:
+        show 'user_mean_derate' column in timing reports 
+    [-user_sigma_derate]:
+        show 'user_sigma_derate' column in timing reports 
+    [-incr_derate]:
+        show 'incr_derate' column in timing reports 
+    [-gui]:
+        invoke GUI timing report dialog 
+    [-max_paths <integer>]:
+        number of paths 
+    [-nworst <integer>]:
+        number of worst paths to each endpoint (inapplicable to path_type endpoint) 
+    [-logic_levels <integer>]:
+        number of paths to report in the output 
+    [-skip_buf]:
+        skip buffers when computing logic levels 
+    [-skip_inv]:
+        skip inverters when computing logic levels 
+    [-logic_levels_tcl_list]:
+        list output 
+    [-max_slack <float>]:
+        only paths with less than this slack 
+    [-min_slack <float>]:
+        only paths with greater than this slack 
+    [-paths <string>]:
+        a path identifier result from the specify_paths command 
+    [-domain <clock_domain>]:
+        a clock domain the paths should be restricted to 
+    [-views <analysis_view>+]:
+        a view the paths should be restricted to 
+    [-collection]:
+        return a collection of timing paths 
+    -from <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of startpoints for the paths 
+    -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a rise transition at the pin itself 
+    -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a fall transition at the pin itself 
+    -through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that pass through these pins or instances. This option can be repeated indicating that the path must go through at least one element of each through list (in the order the options were 
+        specified). Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a rise transition in one of these objects and it can be repeated and can be combined with -through and/or -through_fall_pin 
+    -through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a fall transition in one of these objects and it can be repeated and can be combined with -through and/or -through_rise_pin 
+    -not_through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that do not pass through these pins or instances. Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -not_through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a rise transition in one of these objects 
+    -not_through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a fall transition in one of these objects 
+    -to <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of endpoints for the paths 
+    -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a rise transition at the pin itself 
+    -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a fall transition at the pin itself 
+    -capture_clock_pins <pin|hpin>+:
+        sequential clock pins at the path endpoint 
+    -capture_clock_pins_rise_clock <pin|hpin>+:
+        pins that capture with rising clock edge 
+    -capture_clock_pins_fall_clock <pin|hpin>+:
+        pins that capture with falling clock edge 
+    -capture_clock_pins_rise_pin <pin|hpin>+:
+        pins that capture with rise transition at the pin itself 
+    -capture_clock_pins_fall_pin <pin|hpin>+:
+        pins that capture with fall transition at the pin itself 
+    [-exceptions <exception>+]:
+        report paths for exceptions 
+    [-group <cost_group>+]:
+        report paths for the specified cost groups/path groups 
+    [-timing_bin <timing_bin>]:
+        timing bin to report 
+    [-timing_path <timing_bin_path>]:
+        timing path to report 
+    [<timing_path>+]:
+        path_collection 
+Fields presented are controlled by the '-fields' switch or the attribute
+'timing_report_fields' and 'timing_report_endpoint_fields'
+Valid full report fields are:
+  - timing_point:        names of pins
+  - flags:               flags associated with the column timing_point
+  - arc:                 timing arc for which timing information was applied
+  - edge:                rising/falling edge
+  - cell:                cell type, exception type, etc.
+  - fanout:              fanout of leaf cells
+  - load:                load of leaf cells
+  - transition:          slew of leaf cell outputs
+  - transition_mean:     mean slew of leaf cell outputs
+  - transition_sigma:    sigma slew of leaf cell outputs
+  - delay:               delay through a leaf cell
+  - delay_mean:          mean delay through a leaf cell
+  - delay_sigma:         sigma delay through a leaf cell
+  - arrival:             arrival time at a leaf cell
+  - arrival_mean:        mean arrival time at a leaf cell
+  - arrival_sigma:       sigma arrival time at a leaf cell
+  - lib_set:             display the library set of the cell
+  - user_derate:         derating information
+  - user_mean_derate:    mean derating information
+  - user_sigma_derate:   derating information
+  - total_derate:        total derating information
+  - incr_derate:        incr derating information
+  - aocv_derate:         aocv derating information
+  - socv_derate:         socv spatial derating information
+  - stage_count:         aocv stage depth
+  - power_domain:        power domain associated with the object
+  - wire_length:         wire length
+  - instance_location:       instance location
+  - pin_location:        pin location
+  - module:              name of the subdesign
+  - frc:                 file row column information
+  - voltage:             voltage information
+Error   : An invalid option was specified. [TUI-204] [report_timing]
+        : An option named '-check_type' could not be found.
+  report_timing: print a timing report 
+
+Usage: report_timing [-fields <string>] [-output_format <string>] [-path_type <string>] [-split_delay] [-stage_delay] [-hpins] [-nets] [-exception_data] [-unconstrained] [-physical] [-user_derate]
+           [-user_mean_derate] [-user_sigma_derate] [-incr_derate] [-gui] [-max_paths <integer>] [-nworst <integer>] [-logic_levels <integer>] [-skip_buf] [-skip_inv] [-logic_levels_tcl_list]
+           [-max_slack <float>] [-min_slack <float>] [-paths <string>] [-domain <clock_domain>] [-views <analysis_view>+] [-collection]
+           [ -from <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -through <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_fall <inst|hinst|hnet|port|pin|hpin>+ ]+
+           [ -not_through <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_fall <inst|hinst|hnet|port|pin|hpin>+ ]
+           [ -to <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -capture_clock_pins <pin|hpin>+ |
+             -capture_clock_pins_rise_clock <pin|hpin>+ |
+             -capture_clock_pins_fall_clock <pin|hpin>+ |
+             -capture_clock_pins_rise_pin <pin|hpin>+ |
+             -capture_clock_pins_fall_pin <pin|hpin>+ ]
+           [-exceptions <exception>+] [-group <cost_group>+] [-timing_bin <timing_bin>] [-timing_path <timing_bin_path>] [<timing_path>+] [> file]
+
+    [-fields <string>]:
+        fields 
+    [-output_format <string>]:
+        supported output format types are <gtd|text> 
+    [-path_type <string>]:
+        supported path types are <full|summary|full_clock|endpoint> 
+    [-split_delay]:
+        displays both drivers and loads in the data path 
+    [-stage_delay]:
+        displays only drivers in the data path 
+    [-hpins]:
+        displays hierarchical pins in the data path 
+    [-nets]:
+        displays nets in the data path 
+    [-exception_data]:
+        displays the exception cross-linking information 
+    [-unconstrained]:
+        displays the unconstrained paths 
+    [-physical]:
+        include physical information in report 
+    [-user_derate]:
+        show 'user_derate' column in timing reports 
+    [-user_mean_derate]:
+        show 'user_mean_derate' column in timing reports 
+    [-user_sigma_derate]:
+        show 'user_sigma_derate' column in timing reports 
+    [-incr_derate]:
+        show 'incr_derate' column in timing reports 
+    [-gui]:
+        invoke GUI timing report dialog 
+    [-max_paths <integer>]:
+        number of paths 
+    [-nworst <integer>]:
+        number of worst paths to each endpoint (inapplicable to path_type endpoint) 
+    [-logic_levels <integer>]:
+        number of paths to report in the output 
+    [-skip_buf]:
+        skip buffers when computing logic levels 
+    [-skip_inv]:
+        skip inverters when computing logic levels 
+    [-logic_levels_tcl_list]:
+        list output 
+    [-max_slack <float>]:
+        only paths with less than this slack 
+    [-min_slack <float>]:
+        only paths with greater than this slack 
+    [-paths <string>]:
+        a path identifier result from the specify_paths command 
+    [-domain <clock_domain>]:
+        a clock domain the paths should be restricted to 
+    [-views <analysis_view>+]:
+        a view the paths should be restricted to 
+    [-collection]:
+        return a collection of timing paths 
+    -from <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of startpoints for the paths 
+    -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a rise transition at the pin itself 
+    -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a fall transition at the pin itself 
+    -through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that pass through these pins or instances. This option can be repeated indicating that the path must go through at least one element of each through list (in the order the options were 
+        specified). Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a rise transition in one of these objects and it can be repeated and can be combined with -through and/or -through_fall_pin 
+    -through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a fall transition in one of these objects and it can be repeated and can be combined with -through and/or -through_rise_pin 
+    -not_through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that do not pass through these pins or instances. Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -not_through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a rise transition in one of these objects 
+    -not_through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a fall transition in one of these objects 
+    -to <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of endpoints for the paths 
+    -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a rise transition at the pin itself 
+    -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a fall transition at the pin itself 
+    -capture_clock_pins <pin|hpin>+:
+        sequential clock pins at the path endpoint 
+    -capture_clock_pins_rise_clock <pin|hpin>+:
+        pins that capture with rising clock edge 
+    -capture_clock_pins_fall_clock <pin|hpin>+:
+        pins that capture with falling clock edge 
+    -capture_clock_pins_rise_pin <pin|hpin>+:
+        pins that capture with rise transition at the pin itself 
+    -capture_clock_pins_fall_pin <pin|hpin>+:
+        pins that capture with fall transition at the pin itself 
+    [-exceptions <exception>+]:
+        report paths for exceptions 
+    [-group <cost_group>+]:
+        report paths for the specified cost groups/path groups 
+    [-timing_bin <timing_bin>]:
+        timing bin to report 
+    [-timing_path <timing_bin_path>]:
+        timing path to report 
+    [<timing_path>+]:
+        path_collection 
+Fields presented are controlled by the '-fields' switch or the attribute
+'timing_report_fields' and 'timing_report_endpoint_fields'
+Valid full report fields are:
+  - timing_point:        names of pins
+  - flags:               flags associated with the column timing_point
+  - arc:                 timing arc for which timing information was applied
+  - edge:                rising/falling edge
+  - cell:                cell type, exception type, etc.
+  - fanout:              fanout of leaf cells
+  - load:                load of leaf cells
+  - transition:          slew of leaf cell outputs
+  - transition_mean:     mean slew of leaf cell outputs
+  - transition_sigma:    sigma slew of leaf cell outputs
+  - delay:               delay through a leaf cell
+  - delay_mean:          mean delay through a leaf cell
+  - delay_sigma:         sigma delay through a leaf cell
+  - arrival:             arrival time at a leaf cell
+  - arrival_mean:        mean arrival time at a leaf cell
+  - arrival_sigma:       sigma arrival time at a leaf cell
+  - lib_set:             display the library set of the cell
+  - user_derate:         derating information
+  - user_mean_derate:    mean derating information
+  - user_sigma_derate:   derating information
+  - total_derate:        total derating information
+  - incr_derate:        incr derating information
+  - aocv_derate:         aocv derating information
+  - socv_derate:         socv spatial derating information
+  - stage_count:         aocv stage depth
+  - power_domain:        power domain associated with the object
+  - wire_length:         wire length
+  - instance_location:       instance location
+  - pin_location:        pin location
+  - module:              name of the subdesign
+  - frc:                 file row column information
+  - voltage:             voltage information
+Error   : An invalid option was specified. [TUI-204] [report_timing]
+        : An option named '-early' could not be found.
+  report_timing: print a timing report 
+
+Usage: report_timing [-fields <string>] [-output_format <string>] [-path_type <string>] [-split_delay] [-stage_delay] [-hpins] [-nets] [-exception_data] [-unconstrained] [-physical] [-user_derate]
+           [-user_mean_derate] [-user_sigma_derate] [-incr_derate] [-gui] [-max_paths <integer>] [-nworst <integer>] [-logic_levels <integer>] [-skip_buf] [-skip_inv] [-logic_levels_tcl_list]
+           [-max_slack <float>] [-min_slack <float>] [-paths <string>] [-domain <clock_domain>] [-views <analysis_view>+] [-collection]
+           [ -from <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -through <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -through_fall <inst|hinst|hnet|port|pin|hpin>+ ]+
+           [ -not_through <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_rise <inst|hinst|hnet|port|pin|hpin>+ |
+             -not_through_fall <inst|hinst|hnet|port|pin|hpin>+ ]
+           [ -to <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+ |
+             -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+ ]
+           [ -capture_clock_pins <pin|hpin>+ |
+             -capture_clock_pins_rise_clock <pin|hpin>+ |
+             -capture_clock_pins_fall_clock <pin|hpin>+ |
+             -capture_clock_pins_rise_pin <pin|hpin>+ |
+             -capture_clock_pins_fall_pin <pin|hpin>+ ]
+           [-exceptions <exception>+] [-group <cost_group>+] [-timing_bin <timing_bin>] [-timing_path <timing_bin_path>] [<timing_path>+] [> file]
+
+    [-fields <string>]:
+        fields 
+    [-output_format <string>]:
+        supported output format types are <gtd|text> 
+    [-path_type <string>]:
+        supported path types are <full|summary|full_clock|endpoint> 
+    [-split_delay]:
+        displays both drivers and loads in the data path 
+    [-stage_delay]:
+        displays only drivers in the data path 
+    [-hpins]:
+        displays hierarchical pins in the data path 
+    [-nets]:
+        displays nets in the data path 
+    [-exception_data]:
+        displays the exception cross-linking information 
+    [-unconstrained]:
+        displays the unconstrained paths 
+    [-physical]:
+        include physical information in report 
+    [-user_derate]:
+        show 'user_derate' column in timing reports 
+    [-user_mean_derate]:
+        show 'user_mean_derate' column in timing reports 
+    [-user_sigma_derate]:
+        show 'user_sigma_derate' column in timing reports 
+    [-incr_derate]:
+        show 'incr_derate' column in timing reports 
+    [-gui]:
+        invoke GUI timing report dialog 
+    [-max_paths <integer>]:
+        number of paths 
+    [-nworst <integer>]:
+        number of worst paths to each endpoint (inapplicable to path_type endpoint) 
+    [-logic_levels <integer>]:
+        number of paths to report in the output 
+    [-skip_buf]:
+        skip buffers when computing logic levels 
+    [-skip_inv]:
+        skip inverters when computing logic levels 
+    [-logic_levels_tcl_list]:
+        list output 
+    [-max_slack <float>]:
+        only paths with less than this slack 
+    [-min_slack <float>]:
+        only paths with greater than this slack 
+    [-paths <string>]:
+        a path identifier result from the specify_paths command 
+    [-domain <clock_domain>]:
+        a clock domain the paths should be restricted to 
+    [-views <analysis_view>+]:
+        a view the paths should be restricted to 
+    [-collection]:
+        return a collection of timing paths 
+    -from <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of startpoints for the paths 
+    -from_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a rise transition at the pin itself 
+    -from_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        startpoints with a fall transition at the pin itself 
+    -through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that pass through these pins or instances. This option can be repeated indicating that the path must go through at least one element of each through list (in the order the options were 
+        specified). Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a rise transition in one of these objects and it can be repeated and can be combined with -through and/or -through_fall_pin 
+    -through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that contain a fall transition in one of these objects and it can be repeated and can be combined with -through and/or -through_rise_pin 
+    -not_through <inst|hinst|hnet|port|pin|hpin>+:
+        specifies paths that do not pass through these pins or instances. Objects must be ports, hierarchical pins, pins on sequential/mapped combinational cells, or sequential/mapped combinational instances 
+    -not_through_rise <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a rise transition in one of these objects 
+    -not_through_fall <inst|hinst|hnet|port|pin|hpin>+:
+        this option specifies paths that does not contain a fall transition in one of these objects 
+    -to <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        a set of endpoints for the paths 
+    -to_rise <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a rise transition at the pin itself 
+    -to_fall <inst|hinst|external_delay|clock|port|pin|hpin>+:
+        endpoints with a fall transition at the pin itself 
+    -capture_clock_pins <pin|hpin>+:
+        sequential clock pins at the path endpoint 
+    -capture_clock_pins_rise_clock <pin|hpin>+:
+        pins that capture with rising clock edge 
+    -capture_clock_pins_fall_clock <pin|hpin>+:
+        pins that capture with falling clock edge 
+    -capture_clock_pins_rise_pin <pin|hpin>+:
+        pins that capture with rise transition at the pin itself 
+    -capture_clock_pins_fall_pin <pin|hpin>+:
+        pins that capture with fall transition at the pin itself 
+    [-exceptions <exception>+]:
+        report paths for exceptions 
+    [-group <cost_group>+]:
+        report paths for the specified cost groups/path groups 
+    [-timing_bin <timing_bin>]:
+        timing bin to report 
+    [-timing_path <timing_bin_path>]:
+        timing path to report 
+    [<timing_path>+]:
+        path_collection 
+Fields presented are controlled by the '-fields' switch or the attribute
+'timing_report_fields' and 'timing_report_endpoint_fields'
+Valid full report fields are:
+  - timing_point:        names of pins
+  - flags:               flags associated with the column timing_point
+  - arc:                 timing arc for which timing information was applied
+  - edge:                rising/falling edge
+  - cell:                cell type, exception type, etc.
+  - fanout:              fanout of leaf cells
+  - load:                load of leaf cells
+  - transition:          slew of leaf cell outputs
+  - transition_mean:     mean slew of leaf cell outputs
+  - transition_sigma:    sigma slew of leaf cell outputs
+  - delay:               delay through a leaf cell
+  - delay_mean:          mean delay through a leaf cell
+  - delay_sigma:         sigma delay through a leaf cell
+  - arrival:             arrival time at a leaf cell
+  - arrival_mean:        mean arrival time at a leaf cell
+  - arrival_sigma:       sigma arrival time at a leaf cell
+  - lib_set:             display the library set of the cell
+  - user_derate:         derating information
+  - user_mean_derate:    mean derating information
+  - user_sigma_derate:   derating information
+  - total_derate:        total derating information
+  - incr_derate:        incr derating information
+  - aocv_derate:         aocv derating information
+  - socv_derate:         socv spatial derating information
+  - stage_count:         aocv stage depth
+  - power_domain:        power domain associated with the object
+  - wire_length:         wire length
+  - instance_location:       instance location
+  - pin_location:        pin location
+  - module:              name of the subdesign
+  - frc:                 file row column information
+  - voltage:             voltage information
+    (skipped) timing hold -- 1
+Info    : Timing analysis will be done for this view. [TUI-744]
+        : View is 'analysis_view:cwss_m2_asic_top/AV_slow'.
+        : Worst paths will be shown in this view.
+Warning : Option '-physical' is going to be obsoleted. [PHYS-56]
+        : The reported area is computed using LEF cell area. Without '-physical' option, 'report area' command reports area computed using LEF cell area if the physical library has been loaded, otherwise, it reports area computed using LIB cell area.
+============================================================
+  Reported area based on physical library (LEF)
+
+Info    : Joules engine is used. [RPT-16]
+        : Joules engine is being used for the command report_power.
+Info   : ACTP-0001 [ACTPInfo] Activity propagation started for stim#0 netlist
+       : cwss_m2_asic_top
+Info   : ACTP-0009 [ACTPInfo] Activity Propagation Progress Report :   0%   1%   2%   3%   4%   5%   6%   7%   8%   9%  10%  11%  12%  13%  14%  15%  16%  17%  18%  19%  20%  21%  22%  23%  24%  25%  26%  27%  28%  29%  30%  31%  32%  33%  34%  35%  36%  37%  38%  39%  40%  41%  42%  43%  44%  45%  46%  47%  48%  49%  50%  51%  52%  53%  54%  55%  56%  57%  58%  59%  60%  61%  62%  63%  64%  65%  66%  67%  68%  69%  70%  71%  72%  73%  74%  75%  76%  77%  78%  79%  80%  81%  82%  83%  84%  85%  86%  87%  88%  89%  90%  91%  92%  93%  94%  95%  96%  97%  98%  99% 100%
+Info   : ACTP-0001 Activity propagation ended for stim#0
+Info   : PWRA-0001 [PwrInfo] compute_power effective options 
+       : -mode : vectorless
+       : -skip_propagation : 1
+       : -frequency_scaling_factor : 1.0
+       : -use_clock_freq : stim
+       : -stim :/stim#0
+       : -fromGenus : 1
+Info   : ACTP-0001 Timing initialization started
+Info   : ACTP-0001 Timing initialization ended
+Info   : PWRA-0002 [PwrInfo] Skipping activity propagation due to -skip_ap
+       : option....
+Warning: PWRA-0302 [PwrWarn] Frequency scaling is not applicable for vectorless
+       : flow. Ignoring frequency scaling.
+Warning: PWRA-0304 [PwrWarn] -stim option is not applicable with vectorless mode
+       : of power analysis, ignored this option.
+Info   : PWRA-0002 Started 'vectorless' power computation.
+Info   : PWRA-0009 [PwrInfo] Power Computation Progress Report :   5%  10%  15%  20%  25%  30%  35%  40%  45%  50%  55%  60%  65%  70%  75%  80%  85%  90%  95% 100%
+Info   : PWRA-0002 Finished power computation.
+Info   : PWRA-0007 [PwrInfo] Completed successfully.
+       : Info=6, Warn=2, Error=0, Fatal=0
+Output file: asic/syn/rpt/syn_30_power_slow_0p9V_125C.rpt
+
+
+Error: report_power is missing an argument for option -clock_gating.
+Unrecognized option of report_power: -clock_gating -1
+Error   : Unrecognized attribute. [TUI-183] [get_db]
+        : 'whs' is not a recognized attribute for object 'design'.
+        : To see the usage/description for this attribute, type 'help * <attr_name> -detail'.
+Error   : Unrecognized attribute. [TUI-183] [get_db]
+        : 'core_density' is not a recognized attribute for object 'design'.
+  wrote asic/syn/rpt/syn_00_SUMMARY.txt
+
+  1 report(s) not produced at stage 'syn':
+      timing hold              1
+  Each one left a file saying so.  The rest of the set is real.
+
+@file(post_reports.tcl) 204: puts "\n================================================================"
+
+================================================================
+@file(post_reports.tcl) 205: puts " REPORTS REBUILT from $PR_NETLIST"
+ REPORTS REBUILT from asic/syn/out/cwss_m2_asic_top_syn.v
+@file(post_reports.tcl) 206: puts "   asic/syn/rpt/${PR_STAGE}_00_SUMMARY.txt    <- read this one first"
+   asic/syn/rpt/syn_00_SUMMARY.txt    <- read this one first
+@file(post_reports.tcl) 207: puts "   asic/syn/out/${DESIGN}_syn.sdc             <- setup-view constraints"
+   asic/syn/out/cwss_m2_asic_top_syn.sdc             <- setup-view constraints
+@file(post_reports.tcl) 208: puts ""
+
+@file(post_reports.tcl) 209: puts " Nothing was re-synthesised.  The netlist is untouched."
+ Nothing was re-synthesised.  The netlist is untouched.
+@file(post_reports.tcl) 210: puts "================================================================\n"
+================================================================
+
+@file(post_reports.tcl) 211: exit
+
+Lic Summary:
+[22:29:23.121514] Cdslmd servers:5280@172.16.16.28
+[22:29:23.121529] Feature usage summary:
+[22:29:23.121530] Genus_Synthesis
+
+Normal exit.

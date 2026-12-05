@@ -1,0 +1,125 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[16:45:49.411625] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/run_genus_simple.tcl -log asic/syn/log/genus_simple 
+Date:    Fri Sep 11 16:45:49 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976312KB)
+PID:     20308
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[16:45:49.006857] Periodic Lic check successful
+[16:45:49.006859] Feature usage summary:
+[16:45:49.006859] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (6 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/run_genus_simple.tcl
+#@ Begin verbose source ./asic/syn/run_genus_simple.tcl
+@file(run_genus_simple.tcl) 24: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Fri Sep 11 16:45:56 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 29: set PDK_HOME    /home/basari/gate_testt/library      ;# from your script 3.tcl
+@file(lib_setup.tcl) 30: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 31: set SRAM_HOME   /opt/cadence/sram45                  ;# your memory compiler out
+@file(lib_setup.tcl) 33: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 34: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 35: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 43: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 44: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 45: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 48: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 49: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 52: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 53: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 54: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 55: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 58: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 59: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 86: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 87: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 93: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 94: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 95: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 96: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 106: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 108: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 113: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 118: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 119: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 120: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 123: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 124: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 125: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 127: set M_MIN       Metal1
+@file(lib_setup.tcl) 128: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 129: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 130: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 147: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 148: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 149: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 150: set CLK_PORT    clk
+@file(lib_setup.tcl) 152: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 153: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 154: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 157: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 158: set MAX_CAP     0.15
+@file(lib_setup.tcl) 159: set MAX_FANOUT  32
+@file(lib_setup.tcl) 161: puts "  lib_setup.tcl : $DESIGN   period $CLK_PERIOD ns   site $SITE_NAME"
+  lib_setup.tcl : cwss_m2_asic_top   period 2.5 ns   site CoreSite
+@file(lib_setup.tcl) 162: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "  *** NO RC EXTRACTION FILE SET -- post-route timing will be UNQUALIFIED."
+    puts "  *** The supplied cln28hpl capTbl is TSMC 28 nm and must not be used."
+}
+  *** NO RC EXTRACTION FILE SET -- post-route timing will be UNQUALIFIED.
+  *** The supplied cln28hpl capTbl is TSMC 28 nm and must not be used.
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(run_genus_simple.tcl) 25: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Fri Sep 11 16:45:56 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 55: proc gx_read_hdl ...
+@file(genus_compat.tcl) 62: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(run_genus_simple.tcl) 27: file mkdir asic/syn/out asic/syn/rpt asic/syn/log
+@file(run_genus_simple.tcl) 29: gx_set information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(run_genus_simple.tcl) 30: gx_search_paths [list $GSCLIB] {./rtl ./asic/rtl ./asic/patches}
+  Setting attribute of root '/': 'init_lib_search_path' = /home/basari/gate_testt/library
+  Setting attribute of root '/': 'init_hdl_search_path' = ./rtl ./asic/rtl ./asic/patches
+@file(run_genus_simple.tcl) 34: gx_read_libs [list $LIB_SLOW]
+Error   : File error. [FILE-100] [::legacy::set_attribute]
+        : Cannot open file '/home/basari/gate_testt/library/slow_vdd1v0_basicCells.lib'. File not found.
+        : Make sure that the file is a readable regular file and has the specified name.
+Error   : A library file does not exist. [LBR-68] [::legacy::set_attribute]
+        : File '/home/basari/gate_testt/library/slow_vdd1v0_basicCells.lib' could not be found. File '<none>' was the last file that was successfully read in.
+        : Make sure that the library file exists or check for a typo in the file name.
+Error   : The data value for this attribute is invalid. [TUI-24] [::legacy::set_attribute]
+        : The value '  { /home/basari/gate_testt/library/slow_vdd1v0_basicCells.lib } ' cannot be set for attribute 'library'.
+        : To see the usage/description for this attribute, type '::legacy::set_attribute -h <attr_name> *' (in legacy UI mode) or 'help * <attr_name> -detail' (in CUI mode).
+#@ End verbose source ./asic/syn/run_genus_simple.tcl
+1
+Encountered problems processing file: asic/syn/run_genus_simple.tcl
+WARNING: This version of the tool is 1541 days old.

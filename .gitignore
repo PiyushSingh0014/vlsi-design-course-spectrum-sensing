@@ -1,0 +1,17 @@
+﻿*.log
+*.cmd
+*.jou
+*.vcd
+*.fsdb
+*.wdb
+*.trn
+*.dsn
+xsim.dir/
+fv/
+.Xil/
+
+# Large Cadence synthesis netlists and SDF outputs
+ASIC/asic/syn/out/
+ASIC/asic/syn/out_*/
+*.sdf
+*.g

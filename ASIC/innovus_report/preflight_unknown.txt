@@ -1,0 +1,14 @@
+BUFX2                              asic/setup/lib_setup.tcl:235
+TLATNCAX8                          asic/setup/lib_setup.tcl:230
+TLATNTSCAX8                        asic/setup/lib_setup.tcl:228
+add_tie_cells                      asic/pnr/run_innovus.tcl:305
+else                               asic/setup/lib_setup.tcl:282
+elseif                             asic/pnr/run_innovus.tcl:184
+pnr_snapshot                       asic/pnr/run_innovus.tcl:253
+report_stage                       asic/pnr/run_innovus.tcl:252
+rpt_try                            asic/scripts/report_all.tcl:125
+timing_analysis_cppr               asic/pnr/run_innovus.tcl:88
+timing_analysis_type               asic/pnr/run_innovus.tcl:87
+verify_connectivity                asic/pnr/run_innovus.tcl:319
+verify_drc                         asic/pnr/run_innovus.tcl:318
+verify_process_antenna             asic/pnr/run_innovus.tcl:325

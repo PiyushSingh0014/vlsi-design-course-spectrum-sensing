@@ -1,0 +1,1321 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[22:18:39.411593] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/run_genus_simple.tcl -log asic/syn/log/genus_simple 
+Date:    Fri Sep 11 22:18:40 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976312KB)
+PID:     37566
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[22:18:40.047971] Periodic Lic check successful
+[22:18:40.047977] Feature usage summary:
+[22:18:40.047978] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (8 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/run_genus_simple.tcl
+#@ Begin verbose source ./asic/syn/run_genus_simple.tcl
+@file(run_genus_simple.tcl) 24: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Fri Sep 11 22:18:48 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 110: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 111: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 112: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 113: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 123: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 125: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 130: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 135: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 136: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 137: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 140: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 141: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 142: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 144: set M_MIN       Metal1
+@file(lib_setup.tcl) 145: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 146: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 147: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 164: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 165: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 166: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 167: set CLK_PORT    clk
+@file(lib_setup.tcl) 169: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 170: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 171: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 174: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 175: set MAX_CAP     0.15
+@file(lib_setup.tcl) 176: set MAX_FANOUT  32
+@file(lib_setup.tcl) 185: puts ""
+
+@file(lib_setup.tcl) 186: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 187: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 188: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 189: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 190: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 2.5 ns (400 MHz)   site CoreSite
+@file(lib_setup.tcl) 191: puts ""
+
+@file(lib_setup.tcl) 193: set _missing {}
+@file(lib_setup.tcl) 194: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 206: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 216: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    --   SRAM macros            none yet -- run the memory manifest first
+@file(lib_setup.tcl) 222: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 230: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 235: puts ""
+
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(run_genus_simple.tcl) 25: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Fri Sep 11 22:18:48 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 74: proc gx_read_hdl ...
+@file(genus_compat.tcl) 107: proc gx_preserve ...
+@file(genus_compat.tcl) 130: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(run_genus_simple.tcl) 27: file mkdir asic/syn/out asic/syn/rpt asic/syn/log
+@file(run_genus_simple.tcl) 29: gx_set information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(run_genus_simple.tcl) 30: gx_search_paths [list $GSCLIB] {./rtl ./asic/rtl ./asic/patches}
+  Setting attribute of root '/': 'init_lib_search_path' = /home/vlsi11/524EC0014/cadence_files
+  Setting attribute of root '/': 'init_hdl_search_path' = ./rtl ./asic/rtl ./asic/patches
+@file(run_genus_simple.tcl) 34: gx_read_libs [list $LIB_SLOW]
+
+Threads Configured:3
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'Y' for the cell 'HOLDX1'. (File /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib, Line 67517)
+
+  Message Summary for Library slow_vdd1v0_basicCells.lib:
+  *******************************************************
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************************
+ 
+            Reading file '/home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib'
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'HOLDX1/Y' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+@file(run_genus_simple.tcl) 35: puts "  library: [file tail $LIB_SLOW]  (0.9 V, 125 C -- the setup corner)"
+  library: slow_vdd1v0_basicCells.lib  (0.9 V, 125 C -- the setup corner)
+@file(run_genus_simple.tcl) 56: set ASIC_FILES {
+    asic/rtl/sram_1r1w.v
+    asic/rtl/xilinx_simple_dual_port_2_clock_ram.v
+    asic/rtl/von_mises_rom.v
+    asic/rtl/reset_sync.v
+    asic/patches/vector_accumulator.v
+    asic/patches/phase_diff_engine.v
+    asic/patches/psd_accumulator.v
+    asic/patches/cordic.v
+    asic/patches/cordic_vectoring.v
+    asic/patches/twiddle_rom.v
+    asic/rtl/cwss_m2_asic_top.v
+}
+@file(run_genus_simple.tcl) 77: set SHADOWED {xilinx_simple_dual_port_2_clock_ram.v von_mises_rom.v
+              vector_accumulator.v phase_diff_engine.v psd_accumulator.v
+              cordic.v cordic_vectoring.v twiddle_rom.v
+              adc_replay.v}
+@file(run_genus_simple.tcl) 81: set CORE_FILES {}
+@file(run_genus_simple.tcl) 82: foreach f [lsort [glob rtl/*.v]] {
+    if {[lsearch -exact $SHADOWED [file tail $f]] < 0} { lappend CORE_FILES $f }
+}
+@file(run_genus_simple.tcl) 85: puts "  reading [llength $ASIC_FILES] ASIC + [llength $CORE_FILES] core files"
+  reading 11 ASIC + 25 core files
+@file(run_genus_simple.tcl) 86: gx_read_hdl [concat $ASIC_FILES $CORE_FILES]
+            Reading Verilog file './asic/rtl/sram_1r1w.v'
+            Reading Verilog file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'
+            Reading Verilog file './asic/rtl/von_mises_rom.v'
+            Reading Verilog file './asic/rtl/reset_sync.v'
+    (* dont_touch = "true" *) reg [STAGES-1:0] sync_q;
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'dont_touch' in file './asic/rtl/reset_sync.v' on line 30, column 8.
+            Reading Verilog file './asic/patches/vector_accumulator.v'
+            Reading Verilog file './asic/patches/phase_diff_engine.v'
+            Reading Verilog file './asic/patches/psd_accumulator.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/psd_accumulator.v' on line 233, column 11.
+        : For example, the following constructs will be ignored:
+    - initial block
+    - final block
+    - program block
+    - property block
+    - sequence block
+    - covergroup
+    - checker block
+    - gate drive strength
+    - system task enable
+    - reg declaration with initial value
+    - specify block.
+        (* ram_style = "block" *) reg [ACCUM_W-1:0] ram [0:DEPTH-1];
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './asic/patches/psd_accumulator.v' on line 302, column 12.
+        initial for (ii = 0; ii < DEPTH; ii = ii + 1) ram[ii] = {ACCUM_W{1'b0}};
+              |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/psd_accumulator.v' on line 305, column 15.
+            Reading Verilog file './asic/patches/cordic.v'
+            Reading Verilog file './asic/patches/cordic_vectoring.v'
+            Reading Verilog file './asic/patches/twiddle_rom.v'
+            initial for (ki = 0; ki < PRE; ki = ki + 1) begin
+                  |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './asic/patches/twiddle_rom.v' on line 219, column 19.
+    reg [33:0] tab_q = 34'd0;
+                            |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './asic/patches/twiddle_rom.v' on line 262, column 29.
+    reg [33:0] tab_qq = 34'd0;
+                             |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial value assignment to reg in file './asic/patches/twiddle_rom.v' on line 266, column 30.
+            Reading Verilog file './asic/rtl/cwss_m2_asic_top.v'
+            Reading Verilog file './rtl/bf2i.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/bf2ii.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/cordic_rotation.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_rotation.v' on line 74, column 11.
+            Reading Verilog file './rtl/cordic_vectoring_two.v'
+    initial begin : POWER_UP
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/cordic_vectoring_two.v' on line 79, column 11.
+            Reading Verilog file './rtl/crt_disambiguation_unit.v'
+            Reading Verilog file './rtl/cwss_frontend.v'
+            Reading Verilog file './rtl/cwss_m2_system_top.v'
+            Reading Verilog file './rtl/cwss_node_top.v'
+        (* use_dsp = "no" *) wire [14:0] h85_c = phi3_k[15:8] * 8'd85;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 587, column 12.
+        (* use_dsp = "no" *) wire [8:0] tq_c = t_s0 / 9'd3;   // 9-bit, tiny
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 598, column 12.
+        (* use_dsp = "no" *) wire [8:0] tr_c = t_s0 % 9'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 599, column 12.
+        (* use_dsp = "no" *) wire [15:0] q_c = phi3_k / 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 609, column 12.
+        (* use_dsp = "no" *) wire [15:0] r_c = phi3_k % 16'd3;
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/cwss_node_top.v' on line 610, column 12.
+            Reading Verilog file './rtl/dynamic_coset_fsm.v'
+            Reading Verilog file './rtl/final_decision_unit.v'
+    (* use_dsp = "no" *)
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/final_decision_unit.v' on line 107, column 8.
+            Reading Verilog file './rtl/median_estimator_m2.v'
+            Reading Verilog file './rtl/median_unit_batcher.v'
+            Reading Verilog file './rtl/mult_r22sdf.v'
+            Reading Verilog file './rtl/noise_floor_tracker.v'
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/noise_floor_tracker.v' on line 166, column 12.
+            Reading Verilog file './rtl/phase_zone_ladder.v'
+        (* use_dsp = "no" *)
+           |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'use_dsp' in file './rtl/phase_zone_ladder.v' on line 56, column 12.
+            Reading Verilog file './rtl/polar_converter.v'
+            Reading Verilog file './rtl/psd_energy.v'
+            Reading Verilog file './rtl/pu_detection_unit.v'
+            Reading Verilog file './rtl/r22sdf_4096pt.v'
+            Reading Verilog file './rtl/r22sdf_4pt.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/r22sdf_8192pt.v'
+            Reading Verilog file './rtl/r22sdf_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+            Reading Verilog file './rtl/recip_rom.v'
+            Reading Verilog file './rtl/reporting_channel.v'
+    (* ram_style = "distributed" *) reg [FREQ_W-1:0]  mem_f [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 44, column 8.
+    (* ram_style = "distributed" *) reg [WB_W-1:0]    mem_w [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 45, column 8.
+    (* ram_style = "distributed" *) reg [CWSS_NB-1:0] mem_p [0:DEPTH-1];
+       |
+Warning : Unused attribute. [VLOGPT-506]
+        : Attribute 'ram_style' in file './rtl/reporting_channel.v' on line 46, column 8.
+    initial begin
+          |
+Warning : Ignoring unsynthesizable construct. [VLOGPT-37]
+        : Initial in file './rtl/reporting_channel.v' on line 49, column 11.
+            Reading Verilog file './rtl/twiddle_mod.v'
+            Reading Verilog file './rtl/logfunc.vh'
+@file(run_genus_simple.tcl) 88: elaborate $DESIGN
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+        : The 'timing_sense' attribute will be respected.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX1'.
+        : Setting the 'timing_sense' to non_unate.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX2'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX2'.
+Info    : Setting the maximum print count of this message to 10 if information_level is less than 9. [LBR-161]
+        : To print all the warning messages, set the information_level to 9.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX4'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-162'.
+  Library has 324 usable logic and 128 usable sequential lib-cells.
+Info    : Elaborating Design. [ELAB-1]
+        : Elaborating top-level block 'cwss_m2_asic_top' from file './asic/rtl/cwss_m2_asic_top.v'.
+Warning : Using default parameter value for module elaboration. [CDFG-818]
+        : Elaborating block 'cwss_m2_asic_top' with default parameters value.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'reset_sync_STAGES3' from file './asic/rtl/reset_sync.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_m2_system_top_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' from file './rtl/cwss_m2_system_top.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' from file './rtl/cwss_node_top.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'lag_pipe' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 318.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'phi_k_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mag_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 632.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bin_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 633.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'val_d' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 634.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cwss_frontend_ADC_RES8_GUARD_BITS13_FFT_RES21_CWSS_NB24_PHASE_RES16_CONJ_TRICK0_TW_ITER12_POLAR_ITER12_FRONT_PIPE3_TW_ROM0_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1' from file './rtl/cwss_frontend.v'.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'fft_in_i' and signed right hand side in file './rtl/cwss_frontend.v' on line 147.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_8192pt_data_resolution21_bram_thresh128_cmult31_cmult3_front1_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_FRONT_PIPE3_TW_ROM0' from file './rtl/r22sdf_8192pt.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2i_data_resolution21_bram_thresh128_delay_num4096_ff_in_en0_ff_out_en0' from file './rtl/bf2i.v'.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 81.
+        : Review and make sure the mismatch is unintentional. Genus can possibly issue bitwidth mismatch warning for explicit assignments present in RTL as-well-as for implicit assignments inferred by the tool. For example, in case of enum declaration without value, the tool will implicitly assign value to the enum variables. It also issues the warning for any bitwidth mismatch that appears in this implicit assignment.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 82.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 85.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_in' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 87.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 90.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'delay_bram_tick_out' [12] doesn't match the width of right hand side [32] in assignment in file './rtl/bf2i.v' on line 92.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH4095_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+        : Genus removes the flip-flop or latch inferred for an unused signal or variable. To preserve the flip-flop or latch, set the hdl_preserve_unused_registers attribute to true or use a pragma in the RTL.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH4095_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+        : (In port definition within the module, the input port is not used in any assignment statements or conditional expressions for decision statements.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'diff_r' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 136.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'diff_i' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 137.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'sum_r' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 138.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'sum_i' [22] doesn't match the width of right hand side [21] in assignment in file './rtl/bf2i.v' on line 139.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'cordic_pipeline12' from file './asic/patches/cordic.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'rot' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 42.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'x' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 65.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'y' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 66.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'z' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 67.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'quadrant' in module 'cordic_pipeline12' in file './asic/patches/cordic.v' on line 68.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 131.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Info    : Bitwidth mismatch in assignment. [CDFG-372]
+        : Width of left hand side 'quadrant[...]' [2] doesn't match the width of right hand side [32] in assignment in file './asic/patches/cordic.v' on line 144.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-372'.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'sin' and signed right hand side in file './asic/patches/cordic.v' on line 154.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'cos' and signed right hand side in file './asic/patches/cordic.v' on line 155.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'eps' and signed right hand side in file './asic/patches/cordic.v' on line 156.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 66.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression eliminated. [CDFG-738]
+        : Eliminated '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Info    : Common subexpression kept. [CDFG-739]
+        : Kept '%bit-select%' in file './asic/patches/cordic.v' on line 65.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-738'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-739'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_8192' of module 'cordic_pipeline12' inside module 'r22sdf_8192pt_data_resolution21_bram_thresh128_cmult31_cmult3_front1_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_FRONT_PIPE3_TW_ROM0' in file './rtl/r22sdf_8192pt.v' on line 148.
+        : Please check the reported scenario of unconnected instance port to ensure that it matches the design intent.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'mult_r22sdf_data_resolution21_pipeline_num3_CMULT31' from file './rtl/mult_r22sdf.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/r22sdf_4096pt.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bus_r' in module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 23.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'bus_i' in module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 24.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_mod_data_resolution21_bram_thresh128_cmult31_fft_length4096_mod_stage5_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/r22sdf_mod.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'r22sdf_4pt_data_resolution21_bram_thresh128_delay_tick0_delay_stage5_ff_in_en1_ff_out_en1_dsp_ff_num3' from file './rtl/r22sdf_4pt.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2i_data_resolution21_bram_thresh128_delay_num2048_ff_in_en1_ff_out_en1' from file './rtl/bf2i.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH2047_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH2047_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'bf2ii_data_resolution21_bram_thresh128_delay_num1024_ff_in_en1_ff_out_en1' from file './rtl/bf2ii.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH1023_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' from file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v'.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1' from file './asic/rtl/sram_1r1w.v'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH1023_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2ii.v' on line 147.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2ii.v' on line 148.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2ii.v' on line 149.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2ii.v' on line 150.
+Info    : Elaborating Subdesign. [ELAB-2]
+        : Elaborating block 'twiddle_mod_division4096_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' from file './rtl/twiddle_mod.v'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division4096_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'ELAB-2'.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH511_AW9_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH511_AW9_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH511_AW9_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH511_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d0' and signed right hand side in file './rtl/bf2i.v' on line 142.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d0' and signed right hand side in file './rtl/bf2i.v' on line 143.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_r_d1' and signed right hand side in file './rtl/bf2i.v' on line 144.
+Info    : Sign mismatch in assignment. [CDFG-373]
+        : Assignment has unsigned left hand side 'buff_i_d1' and signed right hand side in file './rtl/bf2i.v' on line 145.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH255_AW8_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH255_AW8_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH255_AW8_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH255_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-373'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division1024_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'mem' in module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 195.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH21_RAM_DEPTH127_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_r' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num64_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 54.
+Info    : Processing multi-dimensional arrays. [CDFG-250]
+        : Variable 'delay_i' in module 'bf2ii_data_resolution21_bram_thresh128_delay_num64_ff_in_en1_ff_out_en1' in file './rtl/bf2ii.v' on line 55.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division256_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'CDFG-250'.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division64_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'eps' of instance 'G_TW_CORDIC.cordic_s0' of module 'cordic_pipeline12' inside module 'twiddle_mod_division16_fft_length4096_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/twiddle_mod.v' on line 116.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'sys_en' is not used in module 'r22sdf_mod_data_resolution21_bram_thresh128_cmult31_fft_length4096_mod_stage0_ff_in_en1_ff_out_en1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_mod.v' on line 17.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'r22sdf_4096pt_data_resolution21_bram_thresh128_cmult31_inter_input_ff1_inter_output_ff1_dsp_ff_num3_tw_iter12_front_pipe3_TW_ROM0' in file './rtl/r22sdf_4096pt.v' on line 57.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'psd_energy_IN_WIDTH21_OUT_WIDTH24_TRUNC_SHIFT6' in file './rtl/psd_energy.v' on line 62.
+Info    : Replaced logic with a constant value. [CDFG-771]
+        : Constant Replacement in Module 'psd_energy_IN_WIDTH21_OUT_WIDTH24_TRUNC_SHIFT6' in file './rtl/psd_energy.v' on line 58.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'x[11]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 49.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'x[12]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 49.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'y[12]' in module 'cordic_vectoring_IN_WIDTH21_PHASE_WIDTH16_STAGES12' in file './asic/patches/cordic_vectoring.v' on line 50.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'dynamic_coset_fsm_CWSS_NB24_NM_LOG213_PM13_R_MIN5_ETOT_W41_PHASE_W16_THS_W28_ALIGN_SKIP0_DRAIN_CYC64' in file './rtl/dynamic_coset_fsm.v' on line 147.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'recip_rom_RECIP_W17' in file './rtl/recip_rom.v' on line 20.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH28_DEPTH8192_AW13_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH28_DEPTH8192_AW13_OUT_REG1_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'clkb' is not used in module 'xilinx_simple_dual_port_2_clock_ram_RAM_WIDTH28_RAM_DEPTH8192_RAM_PERFORMANCE128h484947485f504552464f524d414e4345_INIT_FILE8h00' in file './asic/rtl/xilinx_simple_dual_port_2_clock_ram.v' on line 42.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'ro_v_p0' in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 163.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'ro_v_p1' in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 163.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'ro_valid' is not used in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 129.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'ro_addr' is not used in module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' in file './asic/patches/psd_accumulator.v' on line 130.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_valid' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_bin' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'psd_out' of instance 'accum_inst' of module 'psd_accumulator_CWSS_NB24_ACCUM_W28_NM_LOG213_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_PSD_BRAM1' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 259.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'clr_d' in module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 104.
+Info    : Skip related conditional write and read sequence. [CDFG-773]
+        : For variable 're_i' in Module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 218.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'oreg_en' is not used in module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' in file './asic/rtl/sram_1r1w.v' on line 76.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 95.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 101.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_L3' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'phase_diff_engine_PHASE_RES16_NM_LOG213_LMAX3' in file './asic/patches/phase_diff_engine.v' on line 107.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'z[11]' in module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' in file './rtl/cordic_rotation.v' on line 56.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 294, column 58.
+        : The prefix expression of a replication generally must evaluate to a positive constant.  The value of a replication with a non-positive prefix depends on the setting of the attribute 'hdl_zero_replicate_is_null'.  If true, the replication is treated as a zero-width expression.  If false, the replication evaluates to 1'b0.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 301, column 58.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'valid_out' of instance 'cordic_L2' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 299.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'bin_idx_out' of instance 'cordic_L2' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 299.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 308, column 58.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'valid_out' of instance 'cordic_L3' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 306.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'bin_idx_out' of instance 'cordic_L3' of module 'cordic_rotation_DATA_W12_PHASE_W16_ITER11' inside module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 306.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_x1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 153.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_y1' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 159.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_x2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 165.
+Info    : Unused instance port. [ELABUTL-132]
+        : Unused Port 'clr_busy' of instance 'u_ram_y2' of module 'sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1' inside module 'vector_accumulator_DATA_W12_ACCUM_W16_NM_LOG213_LMAX3' in file './asic/patches/vector_accumulator.v' on line 171.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'ELABUTL-132'.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'y[11]' in module 'cordic_vectoring_two_DATA_W16_PHASE_W16_ITER11' in file './rtl/cordic_vectoring_two.v' on line 60.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 394, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 401, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 407, column 61.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'noise_floor_tracker_CWSS_NB24_ETOT_W41_SIGMA_W24_NM_LOG213_ALPHA_SH4_SIGMA_INIT24h001000_UPDATE_DELAY64_NOISE_SERIAL1' in file './rtl/noise_floor_tracker.v' on line 261.
+Warning : Unreachable statements for case item. [CDFG-472]
+        : Case item 'default' in module 'von_mises_rom_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578' in file './asic/rtl/von_mises_rom.v' on line 48.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'von_mises_rom_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578' in file './asic/rtl/von_mises_rom.v' on line 48.
+Warning : Unreachable statements for case item. [CDFG-472]
+        : Case item 'default' in module 'pu_detection_unit_NM_LOG213_MAG_W18_PHASE_W16_MAG_THRESHOLD16h0000_PM13_LMAX3_GAMMA_SERIAL1' in file './rtl/pu_detection_unit.v' on line 86.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'pu_detection_unit_NM_LOG213_MAG_W18_PHASE_W16_MAG_THRESHOLD16h0000_PM13_LMAX3_GAMMA_SERIAL1' in file './rtl/pu_detection_unit.v' on line 86.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'crt_k_true' is not used in module 'final_decision_unit_CWSS_NB24_NM_LOG213_PHASE_W16_LM21_WB_W18_PSD_THRESHOLD0_MERGE_TOL16h0010_LU_LAT5' in file './rtl/final_decision_unit.v' on line 53.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[4]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[3]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM21_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'r' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'div_3_uns' for the call to synthetic operator 'DIV_UNS_IEEE_OP' (pin widths: A=9 B=9 QUOTIENT=9) at line 598 in the file './rtl/cwss_node_top.v' is unused.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'm' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'div_3_uns' for the call to synthetic operator 'DIV_UNS_IEEE_OP' (pin widths: A=9 B=9 QUOTIENT=9) at line 598 in the file './rtl/cwss_node_top.v' is unused.
+            Reading Verilog file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v'
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=9, rWidth=0, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'q' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'rem_3_uns' for the call to synthetic operator 'REM_UNS_IEEE_OP' (pin widths: A=9 B=9 REMAINDER=9) at line 599 in the file './rtl/cwss_node_top.v' is unused.
+Info    : The output pin is unused. [CWD-26]
+        : The output pin 'm' of the component 'hdl_component:CW/CW_div_k' inferred through the binding 'rem_3_uns' for the call to synthetic operator 'REM_UNS_IEEE_OP' (pin widths: A=9 B=9 REMAINDER=9) at line 599 in the file './rtl/cwss_node_top.v' is unused.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=0, rWidth=9, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 294, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 301, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 308, column 58.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 394, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 401, column 61.
+Warning : Detected non-positive value for replication prefix. [CDFG-236]
+        : Prefix value = 0; replication evaluates to null in file './rtl/cwss_node_top.v' on line 407, column 61.
+Info    : Unused module input port. [CDFG-500]
+        : Input port 'crt_k_true' is not used in module 'final_decision_unit_CWSS_NB24_NM_LOG213_PHASE_W16_LM23_WB_W18_PSD_THRESHOLD0_MERGE_TOL16h0010_LU_LAT5' in file './rtl/final_decision_unit.v' on line 53.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[4]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM23_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Warning : Removing unused register. [CDFG-508]
+        : Removing unused flip-flop register 'phi_k_d[3]' in module 'cwss_node_top_ADC_RES8_GUARD_BITS13_CWSS_NB24_PHASE_RES16_NM_LOG213_PM13_R_MIN5_LMAX3_LM23_ZONE_W5_WB_W18_SIGMA_W24_THS_W28_ALPHA_SH4_SIGMA_INIT24h001000_LIST_LOG26_ALIGN_SKIP0_DRAIN_CYC64_MAG_THRESHOLD16h0000_PSD_THRESHOLD0_PSD_GATE_SH5_PHI_REFINE1_MERGE_TOL16h0010_CONJ_TRICK0_LADDER_MODE0_LAG_COMBINE1_VM_INIT_FILE160h766f6e5f6d697365735f7468726573682e686578_BRAM_THRESH128_CMULT31_CMULT3_FRONT1_IN_REG1_NOISE_SERIAL1_LU_PIPE1_PSD_STREAM0_SAT_TRIM1_RAM_PIPE1_GAMMA_SERIAL1_ROT_ITER11_VEC2_ITER11_POLAR_ITER12_TW_ITER12_FRONT_PIPE3_PSD_BRAM1_DIV3_OPT1_MIN3_FLAT1_TW_ROM0_MAG_EXT2' in file './rtl/cwss_node_top.v' on line 631.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=9, rWidth=0, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The netlist for implementation was already built. [CWD-29]
+        : The implementation 'hdl_implementation:CW/CW_div_k/arch_3' for the specified parameter set '{xWidth 9} {qWidth 9} {rWidth 0} {mWidth 0} {TC 0} {k 3} ' will not be built.
+        : The netlist for the implementation was previously built from its synthesis model for the specified set of parameter values.
+Info    : Building ChipWare component. [CDFG-359]
+        : Design 'CW__CW_div_k__arch_3' from library 'CW' (instantiated from 'dummy dfg') with the parameter(s) k=3, xWidth=9, qWidth=0, rWidth=9, mWidth=0, TC=0 in file '/home/install/GENUS211/tools.lnx86/lib/chipware/syn/CW/CW_div_k_arch_3.v' on line 1.
+Info    : The netlist for implementation was already built. [CWD-29]
+        : The implementation 'hdl_implementation:CW/CW_div_k/arch_3' for the specified parameter set '{xWidth 9} {qWidth 0} {rWidth 9} {mWidth 0} {TC 0} {k 3} ' will not be built.
+Info    : Identified sum-of-products logic to be optimized during syn_generic. [CDFG-769]
+        : Sum-of-products logic in module 'median_estimator_m2_FREQ_W16_WB_W18_CWSS_NB24_LIST_LOG26_MATCH_TOL16h0018' in file './rtl/median_estimator_m2.v' on line 147.
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'cwss_m2_asic_top'.
+Checking for analog nets...
+Check completed for analog nets.
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+--------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (ms) | 
+--------------------------------------------------------
+| ume_constant_bmux |       0 |       0 |        70.00 | 
+--------------------------------------------------------
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: cwss_m2_asic_top, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.063s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: cwss_m2_asic_top, recur: true)
+Completed clip the non-user hierarchies (accepts: 1, rejects: 0, runtime: 0.060s)
+
+Stage: post_elab
+---------------------------------------------------------
+| Transform          | Accepts | Rejects | Runtime (ms) | 
+---------------------------------------------------------
+| hlo_clip_mux_input |       0 |       0 |        63.00 | 
+| hlo_clip           |       1 |       0 |        60.00 | 
+---------------------------------------------------------
+        Applying wireload models.
+        Computing net loads.
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(run_genus_simple.tcl) 97: check_design -unresolved > asic/syn/rpt/simple_00_check.rpt
+
+@file(run_genus_simple.tcl) 98: puts "  check_design -> asic/syn/rpt/simple_00_check.rpt"
+  check_design -> asic/syn/rpt/simple_00_check.rpt
+@file(run_genus_simple.tcl) 101: source asic/scripts/report_mem_manifest.tcl
+Sourcing './asic/scripts/report_mem_manifest.tcl' (Fri Sep 11 22:29:55 IST 2026)...
+#@ Begin verbose source ./asic/scripts/report_mem_manifest.tcl
+@file(report_mem_manifest.tcl) 15: set mem_insts [get_db insts -if {.module.name == sram_1r1w}]
+@file(report_mem_manifest.tcl) 17: if {[llength $mem_insts] == 0} {
+    puts "\n  report_mem_manifest: no sram_1r1w instances found."
+    puts "  Either the ASIC memory layer was not read, or IMPL is already MACRO."
+    return
+}
+
+  report_mem_manifest: no sram_1r1w instances found.
+  Either the ASIC memory layer was not read, or IMPL is already MACRO.
+#@ End verbose source ./asic/scripts/report_mem_manifest.tcl
+@file(run_genus_simple.tcl) 104: create_clock -name $CLK_NAME -period $CLK_PERIOD [get_ports $CLK_PORT]
+@file(run_genus_simple.tcl) 105: set_clock_uncertainty $CLK_UNC_PRE_CTS [get_clocks $CLK_NAME]
+@file(run_genus_simple.tcl) 106: set_false_path -from [get_ports arst_n]
+@file(run_genus_simple.tcl) 107: set_input_delay  -clock $CLK_NAME [expr {0.30 * $CLK_PERIOD}] \
+    [get_ports {din_r_1[*] din_i_1[*] din_r_2[*] din_i_2[*]}]
+@file(run_genus_simple.tcl) 109: set_output_delay -clock $CLK_NAME [expr {0.50 * $CLK_PERIOD}] [all_outputs]
+@file(run_genus_simple.tcl) 110: set_max_transition $MAX_TRAN [current_design]
+@file(run_genus_simple.tcl) 112: gx_set lp_insert_clock_gating true
+Warning : The 'lp_insert_clock_gating' attribute should be set before elaboration. [POPT-104]
+        : The design 'design:cwss_m2_asic_top' is already read. The attribute will not be set.
+        : Setting the 'lp_insert_clock_gating' attribute before elaboration will result in an optimal clock-gated design.
+  Setting attribute of root '/': 'lp_insert_clock_gating' = true
+@file(run_genus_simple.tcl) 113: gx_set lp_clock_gating_style latch
+Error   : <Start> word is not recognized. [TUI-182] [set_db]
+        : 'lp_clock_gating_style' is not a recognized object/attribute. Type 'help root:' to get a list of all supported objects and attributes.
+        : Check if the given <Start> word is a valid object_type, object or attribute.
+  (gx_set: set_db lp_clock_gating_style failed -- 1)
+@file(run_genus_simple.tcl) 114: gx_set lp_clock_gating_min_flops 4
+Error   : <Start> word is not recognized. [TUI-182] [set_db]
+        : 'lp_clock_gating_min_flops' is not a recognized object/attribute. Type 'help root:' to get a list of all supported objects and attributes.
+  (gx_set: set_db lp_clock_gating_min_flops failed -- 1)
+@file(run_genus_simple.tcl) 115: gx_set syn_generic_effort medium
+  Setting attribute of root '/': 'syn_generic_effort' = medium
+@file(run_genus_simple.tcl) 116: gx_set syn_map_effort medium
+  Setting attribute of root '/': 'syn_map_effort' = medium
+@file(run_genus_simple.tcl) 118: syn_generic
+      Running additional step before syn_gen...
+
+
+Stage: pre_early_cg
+------------------------------------------------
+| Transform | Accepts | Rejects | Runtime (ms) | 
+------------------------------------------------
+------------------------------------------------
+##Generic Timing Info for library domain: _default_ typical gate delay: 127.6 ps std_slew: 17.9 ps std_load: 1.0 fF
+Starting mux data reorder optimization [v1.0] (stage: pre_to_gen_setup, startdef: cwss_m2_asic_top, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.120s)
+
+Stage: pre_to_gen_setup
+------------------------------------------------------
+| Transform       | Accepts | Rejects | Runtime (ms) | 
+------------------------------------------------------
+| hlo_mux_reorder |       0 |       0 |       120.00 | 
+------------------------------------------------------
+Warning : Message truncated because it exceeds the maximum length of 4096 characters. [MESG-6]
+        : Info portion of message 'GLO-32' truncated to length 4096 from 244845
+        : By default messages are limited to 4096 characters. All characters after the 4096 character limit are truncated. To remove this limit, set the message attribute 'truncate' to 'false'. However, this may dramatically increase the size of the log file.
+Info    : Deleting sequential instances not driving any primary outputs. [GLO-32]
+        : Deleting 4015 sequential instances. 
+Following instances are deleted as they do not drive any primary output:
+'u_core/median_inst/busy_reg', 'u_core/median_inst/coop_fk_out_reg[0]', 
+'u_core/median_inst/coop_fk_out_reg[1]', 
+'u_core/median_inst/coop_fk_out_reg[2]', 
+'u_core/median_inst/coop_fk_out_reg[3]', 
+'u_core/median_inst/coop_fk_out_reg[4]', 
+'u_core/median_inst/coop_fk_out_reg[5]', 
+'u_core/median_inst/coop_fk_out_reg[6]', 
+'u_core/median_inst/coop_fk_out_reg[7]', 
+'u_core/median_inst/coop_fk_out_reg[8]', 
+'u_core/median_inst/coop_fk_out_reg[9]', 
+'u_core/median_inst/coop_fk_out_reg[10]', 
+'u_core/median_inst/coop_fk_out_reg[11]', 
+'u_core/median_inst/coop_fk_out_reg[12]', 
+'u_core/median_inst/coop_fk_out_reg[13]', 
+'u_core/median_inst/coop_fk_out_reg[14]', 
+'u_core/median_inst/coop_fk_out_reg[15]', 
+'u_core/median_inst/coop_fk_out_reg[16]', 
+'u_core/median_inst/coop_fk_out_reg[17]', 
+'u_core/median_inst/coop_psd_out_reg[0]', 
+'u_core/median_inst/coop_psd_out_reg[1]', 
+'u_core/median_inst/coop_psd_out_reg[2]', 
+'u_core/median_inst/coop_psd_out_reg[3]', 
+'u_core/median_inst/coop_psd_out_reg[4]', 
+'u_core/median_inst/coop_psd_out_reg[5]', 
+'u_core/median_inst/coop_psd_out_reg[6]', 
+'u_core/median_inst/coop_psd_out_reg[7]', 
+'u_core/median_inst/coop_psd_out_reg[8]', 
+'u_core/median_inst/coop_psd_out_reg[9]', 
+'u_core/median_inst/coop_psd_out_reg[10]', 
+'u_core/median_inst/coop_psd_out_reg[11]', 
+'u_core/median_inst/coop_psd_out_reg[12]', 
+'u_core/median_inst/coop_psd_out_reg[13]', 
+'u_core/median_inst/coop_psd_out_reg[14]', 
+'u_core/median_inst/coop_psd_out_reg[15]', 
+'u_core/median_inst/coop_psd_out_reg[16]', 
+'u_core/median_inst/coop_psd_out_reg[17]', 
+'u_core/median_inst/coop_psd_out_reg[18]', 
+'u_core/median_inst/coop_psd_out_reg[19]', 
+'u_core/median_inst/coop_psd_out_reg[20]', 
+'u_core/median_inst/coop_psd_out_reg[21]', 
+'u_core/median_inst/coop_psd_out_reg[22]', 
+'u_core/median_inst/coop_psd_out_reg[23]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[0]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[1]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[2]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[3]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[4]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[5]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[6]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[7]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[8]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[9]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[10]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[11]', 
+'u_core/node_1/crt_engine_inst/crt_k_true_out_reg[12]', 
+'u_core/node_1/crt_engine_inst/crt_zone_out_reg[0]', 
+'u_core/node_1/crt_engine_inst/crt_zone_out_reg[1]', 
+'u_core/node_1/crt_engine_inst/crt_zone_out_reg[2]', 
+'u_core/node_1/crt_engine_inst/crt_zone_out_reg[3]', 
+'u_core/node_1/crt_engine_inst/crt_zone_out_reg[4]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[0]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[1]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[2]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[3]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[4]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[5]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[6]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[7]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[8]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[9]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[10]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[11]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[12]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[13]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[14]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[15]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[16]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[17]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[18]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[19]', 
+'u_core/node_1/final_decision_inst/det_psd_reg[20]', 
+'u_core/node_1/fina
+        : Optimizations such as constant propagation or redundancy removal could change the connections so an instance does not drive any primary outputs anymore. To see the list of deleted sequential, set the 'information_level' attribute to 2 or above. If the message is truncated set the message attribute 'truncate' to false to see the complete list.
+Warning : Message truncated because it exceeds the maximum length of 4096 characters. [MESG-6]
+        : Info portion of message 'GLO-34' truncated to length 4096 from 6763
+Info    : Deleting instances not driving any primary outputs. [GLO-34]
+        : Deleting 62 hierarchical instances. 
+Following instances are deleted as they do not drive any primary output:
+'u_core/median_inst/mux_busy_147_19', 'u_core/median_inst/mux_busy_150_25', 
+'u_core/node_1/final_decision_inst/mux_final_pu_present_181_31', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/sub_121_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/sub_121_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/eq_140_19', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[2].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[2].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[2].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/sub_121_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[2].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/eq_140_19', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[3].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[3].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[3].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/sub_121_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[3].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/eq_140_19', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[4].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[4].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[4].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/sub_121_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[4].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/eq_140_19', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[5].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[5].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_1/frontend_inst/fft_inst/core_4096/STAGE[5].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/sub_121_23_I11', 
+'u_core/node_1/g53', 'u_core/node_1/gt_821_45', 'u_core/node_1/mux_824_28', 
+'u_core/node_1/mux_peak_mag_r_820_17', 
+'u_core/node_1/report_inst/ctl_count_78_13', 
+'u_core/node_1/report_inst/mux_mem_p[rd_addr]_86_24', 
+'u_core/node_1/report_inst/mux_overflow_64_17', 
+'u_core/node_2/final_decision_inst/mux_final_pu_present_181_31', 
+'u_core/node_2/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/add_117_23_I11', 
+'u_core/node_2/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/mux_z[12]_114_10', 
+'u_core/node_2/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/sub_121_23_I11', 
+'u_core/node_2/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/add_117_23_I11', 
+'u_core/node_2/frontend_inst/fft_inst/core_4096/STAGE[1].r22sdf_mod_s/intermediate_stages.twiddle_mod_inst0/G_TW_CORDIC.cordic_s0/mux_z[12]_114_10', 
+'u_core/node_
+        : Optimizations such as constant propagation or redundancy removal could change the connections so a hierarchical instance does not drive any primary outputs anymore. To see the list of deleted hierarchical instances, set the 'information_level' attribute to 2 or above. If the message is truncated set the message attribute 'truncate' to false to see the complete list. To prevent this optimization, set the 'delete_unloaded_insts' root/subdesign attribute to 'false' or 'preserve' instance attribute to 'true'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][0]'.
+        : To prevent this optimization, set the 'optimize_constant_0_flops' root attribute to 'false' or 'optimize_constant_0_seq' instance attribute to 'false'. You can also see the complete list of deleted sequential with command "report sequential -deleted" (on Reason "constant0").
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][0]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][1]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][1]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][2]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][2]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][3]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][3]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][4]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][4]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][5]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][5]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][6]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][6]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][7]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][7]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][8]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][8]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_2/frontend_inst/polar_inst/cordic_inst/z_reg[0][9]'.
+Info    : Replacing a flip-flop with a logic constant 0. [GLO-12]
+        : The instance is 'u_core/node_1/frontend_inst/polar_inst/cordic_inst/z_reg[0][9]'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'GLO-12'.
+Warning : Message truncated because it exceeds the maximum length of 4096 characters. [MESG-6]
+        : Info portion of message 'GLO-32' truncated to length 4096 from 64253
+Info    : Deleting sequential instances not driving any primary outputs. [GLO-32]
+        : Deleting 574 sequential instances. 
+Following instances are deleted as they do not drive any primary output:
+'u_core/node_1/cordic3_lag1/z_reg[0][0]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][1]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][2]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][3]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][4]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][5]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][6]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][7]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][8]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][9]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][10]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][11]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][12]', 
+'u_core/node_1/cordic3_lag1/z_reg[0][13]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][0]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][1]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][2]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][3]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][4]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][5]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][6]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][7]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][8]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][9]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][10]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][11]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][12]', 
+'u_core/node_1/cordic3_lag2/z_reg[0][13]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][0]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][1]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][2]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][3]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][4]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][5]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][6]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][7]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][8]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][9]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][10]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][11]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][12]', 
+'u_core/node_1/cordic3_lag3/z_reg[0][13]', 
+'u_core/node_1/cordic_L1/x_reg[0][0]', 
+'u_core/node_1/cordic_L1/x_reg[0][4]', 
+'u_core/node_1/cordic_L1/x_reg[0][7]', 
+'u_core/node_1/cordic_L1/x_reg[0][8]', 
+'u_core/node_1/cordic_L1/x_reg[0][10]', 
+'u_core/node_1/cordic_L1/x_reg[0][11]', 
+'u_core/node_1/cordic_L1/y_reg[0][0]', 
+'u_core/node_1/cordic_L2/x_reg[0][0]', 
+'u_core/node_1/cordic_L2/x_reg[0][4]', 
+'u_core/node_1/cordic_L2/x_reg[0][7]', 
+'u_core/node_1/cordic_L2/x_reg[0][8]', 
+'u_core/node_1/cordic_L2/x_reg[0][10]', 
+'u_core/node_1/cordic_L2/x_reg[0][11]', 
+'u_core/node_1/cordic_L2/y_reg[0][0]', 
+'u_core/node_1/cordic_L3/x_reg[0][0]', 
+'u_core/node_1/cordic_L3/x_reg[0][4]', 
+'u_core/node_1/cordic_L3/x_reg[0][7]', 
+'u_core/node_1/cordic_L3/x_reg[0][8]', 
+'u_core/node_1/cordic_L3/x_reg[0][10]', 
+'u_core/node_1/cordic_L3/x_reg[0][11]', 
+'u_core/node_1/cordic_L3/y_reg[0][0]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][0]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][1]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][3]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][7]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][10]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][13]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][14]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/x_reg[0][16]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][0]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][1]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][2]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][3]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][4]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][5]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][6]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][7]', 
+'u_core/node_1/frontend_inst/fft_inst/G_TW_CORDIC.cordic_8192/y_reg[0][8]', 
+'u_core/n
+Info    : Deleting instances not driving any primary outputs. [GLO-34]
+        : Deleting 3 hierarchical instances. 
+Following instances are deleted as they do not drive any primary output:
+'u_core/mux_seen_2_227_17', 
+'u_core/node_1/final_decision_inst/mux_have_last_181_31', 
+'u_core/node_2/final_decision_inst/mux_have_last_181_31'.
+Info    : Multimode clock gating check is disabled. [TIM-1000]
+Info    : Synthesizing. [SYNTH-1]
+        : Synthesizing 'cwss_m2_asic_top' to generic gates using 'medium' effort.
+PBS_Generic-Start - Elapsed_Time 0, CPU_Time 0.0
+stamp 'PBS_Generic-Start' being created for table 'pbs_debug'
+
+  Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
+--------------------+---------------------+--------------+--------------------+-----------+----------------------
+ 00:12:21(00:15:51) |  00:00:00(00:00:00) |   0.0(  0.0) |   22:34:35 (Sep11) |  12.94 GB | PBS_Generic-Start
+--------------------+---------------------+--------------+--------------------+-----------+----------------------
+Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
+Info: (*N*) indicates data that was populated from previously saved time_info database
+Info: CPU time includes time of parent + longest thread
+        Applying wireload models.
+        Computing net loads.
+TNS Restructuring config: no_value at stage: generic applied.
+Info    : Enabling Partition Based Synthesis. [PBS-1]
+        : Starting distributed generic optimization.
+Info    : Attempting to launch a super-threading server. [ST-120]
+        : Attempting to Launch server 1 of 8.
+        : The tool is entering super-threading mode and is launching a CPU server process.  This is enabled by the root attribute 'super_thread_servers' or 'auto_super_thread'.
+            : The server is process '39006' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_0' is process '39006' on this host.
+        : The tool is entering super-threading mode and has established a connection with a CPU server process.  This is enabled by the root attributes 'super_thread_servers' or 'auto_super_thread'.
+Info    : Super thread servers are launched successfully. [ST-128]
+        : 8 out of 8 super thread servers are launched. Minimum 1 active super thread server is required.
+     Generating lib_script file: /home/vlsi11/524EC0014/.pbs_cad11_37566/lib_script
+Start partitioning.  Summary: MEM {curr: 13.9G, peak: 15.0G, phys curr: 12.5G, phys peak: 13.3G}
+Start partitioning design cwss_m2_asic_top for generic optimization.
+Total generic instances for partitioning: 4756184
+	Generic partition 0: size 220
+	Generic partition 1: size 1750
+	Generic partition 2: size 92997
+	Generic partition 3: size 92997
+	Generic partition 4: size 3529
+	Generic partition 5: size 1434
+	Generic partition 6: size 689
+	Generic partition 7: size 25967
+	Generic partition 8: size 3529
+	Generic partition 9: size 1434
+	Generic partition 10: size 689
+	Generic partition 11: size 25967
+	Generic partition 12: size 1
+	Generic partition 13: size 158608
+	Generic partition 14: size 158608
+	Generic partition 15: size 158608
+	Generic partition 16: size 158608
+	Generic partition 17: size 158608
+	Generic partition 18: size 158608
+	Generic partition 19: size 158608
+	Generic partition 20: size 158608
+	Generic partition 21: size 158608
+	Generic partition 22: size 24111
+	Generic partition 23: size 1
+	Generic partition 24: size 158608
+	Generic partition 25: size 158608
+	Generic partition 26: size 158608
+	Generic partition 27: size 158608
+	Generic partition 28: size 158608
+	Generic partition 29: size 158608
+	Generic partition 30: size 158608
+	Generic partition 31: size 158608
+	Generic partition 32: size 158608
+	Generic partition 33: size 24111
+	Generic partition 34: size 256976
+	Generic partition 35: size 99903
+	Generic partition 36: size 101198
+	Generic partition 37: size 102988
+	Generic partition 38: size 61442
+	Generic partition 39: size 256976
+	Generic partition 40: size 99903
+	Generic partition 41: size 101198
+	Generic partition 42: size 102988
+	Generic partition 43: size 61442
+	Generic partition 44: size 24148
+	Generic partition 45: size 24148
+	Generic partition 46: size 52792
+	Generic partition 47: size 52792
+	Generic partition 48: size 50049
+	Generic partition 49: size 51411
+	Generic partition 50: size 50049
+	Generic partition 51: size 51411
+Done partitioning.  Summary: RT {elapsed: 4s, ST: 4s}, MEM {curr: 13.9G, peak: 15.0G, phys curr: 12.5G, phys peak: 13.3G}
+Start creating partition netlists.  Summary: MEM {curr: 13.9G, peak: 15.0G, phys curr: 12.5G, phys peak: 13.3G}
+
+[22:51:28.084184] periodic Lic check successful
+[22:51:28.057264] Feature usage summary:
+[22:51:28.316154]   Genus_Synthesis

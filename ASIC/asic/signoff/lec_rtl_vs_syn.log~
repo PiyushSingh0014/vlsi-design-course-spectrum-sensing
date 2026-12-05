@@ -1,0 +1,19 @@
+                          CONFORMAL (R)
+                   Version 22.20-s200 (27-Feb-2023) (64 bit executable)
+   Copyright (c) Cadence Design Systems, Inc., 1997-2022. All Rights Reserved
+
+
+This program is proprietary and confidential information belonging to
+Cadence Design Systems, Inc., and may be used and disclosed only as authorized
+in a license agreement controlling such use and disclosure.
+
+// Warning: This version is 1293 days old. You can download the latest version from http://downloads.cadence.com.
+
+CPU time     : 0.10    seconds
+Elapse time  : 0       seconds
+Memory usage : 79.82   M bytes
+// Command: set system mode setup
+// Command: set naming rule -type net
+// Error: Naming type is not defined.
+// 'dofile /home/vlsi11/524EC0014/asic/signoff/lec_rtl_vs_syn.do' is aborted at line 38
+// Command: exit

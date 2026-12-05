@@ -1,0 +1,99 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 21.15-s110_1 (64bit) 09/23/2022 13:08 (Linux 3.10.0-693.el7.x86_64)
+*	
+*
+* 	Date & Time:	2026-Sep-16 23:36:11 (2026-Sep-16 18:06:11 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: cwss_m2_asic_top
+*
+*	Liberty Libraries used: 
+*	        AV_slow: /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib
+*	        AV_slow: /home/vlsi11/524EC0014/sram_macros/lib/sram_macros_slow.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        0.9 
+*
+*       Power View : AV_slow
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile asic/pnr/rpt/route_31_leakage_slow.rpt -leakage -view AV_slow
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Leakage Power:         5.24129281 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+Sequential                      0.005497      0.1049 
+Macro                              5.227       99.73 
+IO                                     0           0 
+Combinational                   0.008196      0.1564 
+Clock (Combinational)          0.0003215    0.006133 
+Clock (Sequential)             0.0002709    0.005168 
+-----------------------------------------------------------------------------------------
+Total                              5.241         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+VDD                       0.9      5.241         100 
+
+
+Clock                           Leakage       Percentage 
+                                Power         (%)        
+-----------------------------------------------------------------------------------------
+sys_clk                        0.0005923      0.0113 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)   0.0005923       9.509 
+-----------------------------------------------------------------------------------------
+Clock: sys_clk
+Clock Period: 0.003200 usec 
+Clock Toggle Rate:   625.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power: u_core_node_1/accum_inst_G_PSD_BRAM.u_psd_ram_u_mem_G_MACRO.M_8192X28.u_mem (SRAM2P_8192X28):           0.3976 
+*                Highest Leakage Power: u_core_node_1/accum_inst_G_PSD_BRAM.u_psd_ram_u_mem_G_MACRO.M_8192X28.u_mem (SRAM2P_8192X28):           0.3441 
+*          Total Cap:      5.10182e-10 F
+*          Total instances in design: 265265
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+
+Total leakage power = 5.24129 mW
+Cell usage statistics:  
+Library sram_macros_slow , 40 cells ( 0.015079%) , 5.22701 mW ( 99.727458%  ) 
+Library slow_vdd1v0 , 265225 cells ( 99.984917%) , 0.0142847 mW ( 0.272542%  ) 

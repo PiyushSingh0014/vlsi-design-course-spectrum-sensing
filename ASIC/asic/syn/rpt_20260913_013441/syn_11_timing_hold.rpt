@@ -1,0 +1,13 @@
+NOT PRODUCED -- timing hold
+
+reason:
+    1
+
+spellings tried, in order:
+    report_timing -early -max_paths 20 -nworst 5
+    report_timing -early -max_paths 20
+    report_timing -check_type hold -max_paths 20 -nworst 5
+    report_timing -view AV_fast -early -max_paths 20 -nworst 5
+
+This file is deliberately not empty.  An empty report is
+indistinguishable from a measurement of zero.

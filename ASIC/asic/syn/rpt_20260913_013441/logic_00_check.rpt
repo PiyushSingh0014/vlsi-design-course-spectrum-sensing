@@ -1,0 +1,20 @@
+
+ 	 Check Design Report (c)
+	 ------------------- 
+
+  Unresolved References & Empty Modules
+  ------------------------------------- 
+No unresolved references in design 'cwss_m2_asic_top'
+
+design 'cwss_m2_asic_top' has the following empty module(s)
+sram_1r1w_WIDTH21_DEPTH4095_AW12_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH21_DEPTH2047_AW11_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH21_DEPTH1023_AW10_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH21_DEPTH511_AW9_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH21_DEPTH255_AW8_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH21_DEPTH127_AW7_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH28_DEPTH8192_AW13_OUT_REG1_SELF_CLR1
+sram_1r1w_WIDTH16_DEPTH8192_AW13_OUT_REG0_SELF_CLR1
+Total number of empty modules in design 'cwss_m2_asic_top' : 8
+
+  Done Checking the design.

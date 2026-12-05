@@ -1,0 +1,1069 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Jun 23 23:53:10 2026
+# Process ID         : 24748
+# Current directory  : D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.runs/synth_1
+# Command line       : vivado.exe -log cwss_m2_system_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source cwss_m2_system_top.tcl
+# Log file           : D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.runs/synth_1/cwss_m2_system_top.vds
+# Journal file       : D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.runs/synth_1\vivado.jou
+# Running On         : Arrehnius11425
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26200
+# Processor Detail   : AMD Ryzen 7 7435HS                             
+# CPU Frequency      : 3094 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 25439 MB
+# Swap memory        : 8454 MB
+# Total Virtual      : 33893 MB
+# Available Virtual  : 7581 MB
+#-----------------------------------------------------------
+source cwss_m2_system_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 548.344 ; gain = 223.473
+Command: read_checkpoint -auto_incremental -incremental D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/utils_1/imports/synth_1/nexys_cwss_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/utils_1/imports/synth_1/nexys_cwss_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top cwss_m2_system_top -part xczu7ev-ffvc1156-2-e -flatten_hierarchy none -directive PerformanceOptimized -global_retiming on -fsm_extraction off
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu7ev'
+INFO: [Device 21-403] Loading part xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 37464
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1984.766 ; gain = 216.906
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'cwss_m2_system_top' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:3]
+INFO: [Synth 8-6157] synthesizing module 'cwss_node_top' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_node_top.v:3]
+	Parameter DATA_RES bound to: 8 - type: integer 
+	Parameter CWSS_NB bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'cwss_frontend' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_frontend.v:1]
+	Parameter DATA_RES bound to: 8 - type: integer 
+	Parameter CWSS_NB bound to: 16 - type: integer 
+	Parameter PHASE_RES bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_8192pt' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_8192pt.v:3]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter inter_input_ff bound to: 1 - type: integer 
+	Parameter inter_output_ff bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 0 - type: integer 
+	Parameter ff_out_en bound to: 0 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'xilinx_simple_dual_port_2_clock_ram' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/xilinx_simple_dual_port_2_clock_ram.v:1]
+	Parameter RAM_WIDTH bound to: 8 - type: integer 
+	Parameter RAM_DEPTH bound to: 4095 - type: integer 
+	Parameter RAM_PERFORMANCE bound to: HIGH_PERFORMANCE - type: string 
+	Parameter INIT_FILE bound to: (null) - type: string 
+INFO: [Synth 8-6155] done synthesizing module 'xilinx_simple_dual_port_2_clock_ram' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/xilinx_simple_dual_port_2_clock_ram.v:1]
+INFO: [Synth 8-6155] done synthesizing module 'bf2i' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'cordic' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic.v:6]
+	Parameter pipeline bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'cordic' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic.v:6]
+INFO: [Synth 8-6157] synthesizing module 'mult_r22sdf' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/mult_r22sdf.v:3]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter pipeline_num bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mult_r22sdf' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/mult_r22sdf.v:3]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4096pt' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4096pt.v:5]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter inter_input_ff bound to: 1 - type: integer 
+	Parameter inter_output_ff bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 5 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'twiddle_mod' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+	Parameter division bound to: 4096 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'twiddle_mod' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'mult_r22sdf__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/mult_r22sdf.v:3]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter pipeline_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'mult_r22sdf__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/mult_r22sdf.v:3]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 0 - type: integer 
+	Parameter delay_stage bound to: 5 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 2048 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 1024 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 4 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'twiddle_mod__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+	Parameter division bound to: 1024 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'twiddle_mod__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 1 - type: integer 
+	Parameter delay_stage bound to: 4 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 512 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized1' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii__parameterized0' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 256 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod__parameterized0' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod__parameterized1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 3 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'twiddle_mod__parameterized1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+	Parameter division bound to: 256 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'twiddle_mod__parameterized1' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt__parameterized1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 2 - type: integer 
+	Parameter delay_stage bound to: 3 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 128 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii__parameterized1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 64 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii__parameterized1' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt__parameterized1' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod__parameterized1' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod__parameterized2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 2 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'twiddle_mod__parameterized2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+	Parameter division bound to: 64 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'twiddle_mod__parameterized2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt__parameterized2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 3 - type: integer 
+	Parameter delay_stage bound to: 2 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized3' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 32 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized3' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii__parameterized2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 16 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii__parameterized2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt__parameterized2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod__parameterized2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod__parameterized3' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 1 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'twiddle_mod__parameterized3' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+	Parameter division bound to: 16 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'twiddle_mod__parameterized3' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/twiddle_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt__parameterized3' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 4 - type: integer 
+	Parameter delay_stage bound to: 1 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized4' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 8 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized4' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii__parameterized3' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 4 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii__parameterized3' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt__parameterized3' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod__parameterized3' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_mod__parameterized4' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter fft_length bound to: 4096 - type: integer 
+	Parameter mod_stage bound to: 0 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'r22sdf_4pt__parameterized4' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_tick bound to: 5 - type: integer 
+	Parameter delay_stage bound to: 0 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+	Parameter dsp_ff_num bound to: 3 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'bf2i__parameterized5' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 2 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2i__parameterized5' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2i.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bf2ii__parameterized4' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+	Parameter data_resolution bound to: 8 - type: integer 
+	Parameter delay_num bound to: 1 - type: integer 
+	Parameter ff_in_en bound to: 1 - type: integer 
+	Parameter ff_out_en bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'bf2ii__parameterized4' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/bf2ii.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4pt__parameterized4' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4pt.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_mod__parameterized4' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_mod.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_4096pt' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_4096pt.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'r22sdf_8192pt' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/r22sdf_8192pt.v:3]
+INFO: [Synth 8-6157] synthesizing module 'polar_converter' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/polar_converter.v:3]
+	Parameter FFT_RES bound to: 8 - type: integer 
+	Parameter CWSS_NB bound to: 16 - type: integer 
+	Parameter PHASE_RES bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'psd_energy' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/psd_energy.v:3]
+	Parameter IN_WIDTH bound to: 8 - type: integer 
+	Parameter OUT_WIDTH bound to: 16 - type: integer 
+	Parameter TRUNC_SHIFT bound to: 0 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'psd_energy' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/psd_energy.v:3]
+INFO: [Synth 8-6157] synthesizing module 'cordic_vectoring' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring.v:3]
+	Parameter IN_WIDTH bound to: 8 - type: integer 
+	Parameter PHASE_WIDTH bound to: 16 - type: integer 
+	Parameter STAGES bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'cordic_vectoring' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'polar_converter' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/polar_converter.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'cwss_frontend' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_frontend.v:1]
+INFO: [Synth 8-6157] synthesizing module 'psd_accumulator' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/psd_accumulator.v:3]
+	Parameter CWSS_NB bound to: 16 - type: integer 
+	Parameter ACCUM_W bound to: 28 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'psd_accumulator' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/psd_accumulator.v:3]
+INFO: [Synth 8-6157] synthesizing module 'phase_diff_engine' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/phase_diff_engine.v:3]
+	Parameter PHASE_RES bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'phase_diff_engine' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/phase_diff_engine.v:3]
+INFO: [Synth 8-6157] synthesizing module 'crt_disambiguation_unit' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/crt_disambiguation_unit.v:3]
+	Parameter PHASE_RES bound to: 16 - type: integer 
+	Parameter WIDEBAND_RES bound to: 20 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'crt_disambiguation_unit' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/crt_disambiguation_unit.v:3]
+INFO: [Synth 8-6157] synthesizing module 'cordic_rotation' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_rotation.v:3]
+	Parameter DATA_W bound to: 16 - type: integer 
+	Parameter PHASE_W bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'cordic_rotation' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_rotation.v:3]
+INFO: [Synth 8-6157] synthesizing module 'vector_accumulator' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/vector_accumulator.v:3]
+	Parameter DATA_W bound to: 16 - type: integer 
+	Parameter ACCUM_W bound to: 20 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'vector_accumulator' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/vector_accumulator.v:3]
+INFO: [Synth 8-6157] synthesizing module 'cordic_vectoring_two' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring_two.v:3]
+	Parameter DATA_W bound to: 16 - type: integer 
+	Parameter PHASE_W bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'cordic_vectoring_two' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring_two.v:3]
+INFO: [Synth 8-6157] synthesizing module 'pu_detection_unit' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/pu_detection_unit.v:3]
+	Parameter PHASE_W bound to: 16 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'von_mises_rom' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/von_mises_rom.v:3]
+INFO: [Synth 8-3876] $readmem data file 'von_mises_thresh.hex' is read successfully [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/von_mises_rom.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'von_mises_rom' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/von_mises_rom.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'pu_detection_unit' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/pu_detection_unit.v:3]
+INFO: [Synth 8-6157] synthesizing module 'final_decision_unit' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/final_decision_unit.v:3]
+	Parameter PSD_THRESHOLD bound to: 16'b0000000001010000 
+	Parameter CWSS_NB bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'final_decision_unit' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/final_decision_unit.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'cwss_node_top' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_node_top.v:3]
+WARNING: [Synth 8-7071] port 'valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'energy_avg_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'inst_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'inst_phase_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'diff_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'diff_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'phase_diff_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'vec_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'vec_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'vector_x_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'vector_y_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'accum_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'accum_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'accum_x_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'accum_y_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'mag_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'mag_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'magnitude_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'angle_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'pu_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'fk_address_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'final_wideband_fk_out' of module 'cwss_node_top' is unconnected for instance 'node_1' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7023] instance 'node_1' of module 'cwss_node_top' has 32 connections declared, but only 9 given [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:43]
+WARNING: [Synth 8-7071] port 'valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'energy_avg_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'inst_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'inst_phase_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'diff_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'diff_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'phase_diff_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'vec_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'vec_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'vector_x_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'vector_y_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'accum_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'accum_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'accum_x_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'accum_y_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'mag_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'mag_bin_idx_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'magnitude_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'angle_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'pu_valid_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'fk_address_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7071] port 'final_wideband_fk_out' of module 'cwss_node_top' is unconnected for instance 'node_2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+WARNING: [Synth 8-7023] instance 'node_2' of module 'cwss_node_top' has 32 connections declared, but only 9 given [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:58]
+INFO: [Synth 8-6157] synthesizing module 'median_estimator_m2' [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/median_estimator_m2.v:3]
+	Parameter CWSS_NB bound to: 16 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'median_estimator_m2' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/median_estimator_m2.v:3]
+INFO: [Synth 8-6155] done synthesizing module 'cwss_m2_system_top' (0#1) [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cwss_m2_system_top.v:3]
+WARNING: [Synth 8-6014] Unused sequential element cordic_stages[14].x_reg[15] was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring.v:70]
+WARNING: [Synth 8-6014] Unused sequential element cordic_stages[15].x_reg[16] was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring.v:70]
+WARNING: [Synth 8-6014] Unused sequential element cordic_stages[15].y_reg[16] was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring.v:70]
+WARNING: [Synth 8-6014] Unused sequential element coset_cnt_reg was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/phase_diff_engine.v:52]
+WARNING: [Synth 8-6014] Unused sequential element cordic_stages[15].z_reg[16] was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_rotation.v:85]
+WARNING: [Synth 8-6014] Unused sequential element cordic_vectoring_stages[15].y_reg[16] was removed.  [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/sources_1/new/cordic_vectoring_two.v:84]
+WARNING: [Synth 8-7129] Port angle_in[15] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[14] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[13] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[12] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[11] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[10] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[9] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[8] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[7] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[6] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[5] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[4] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[3] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[2] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[1] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port angle_in[0] in module pu_detection_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[15] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[14] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[13] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[12] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[11] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[10] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[9] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[8] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[7] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[6] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[5] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[4] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[3] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[2] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[1] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L2[0] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[15] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[14] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[13] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[12] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[11] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[10] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[9] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[8] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[7] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[6] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[5] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[4] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[3] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[2] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[1] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port phase_L3[0] in module crt_disambiguation_unit is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sys_en in module r22sdf_mod__parameterized4 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sys_clk in module mult_r22sdf is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sys_nrst in module mult_r22sdf is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sys_en in module mult_r22sdf is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2505.844 ; gain = 737.984
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2505.844 ; gain = 737.984
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:40 ; elapsed = 00:00:41 . Memory (MB): peak = 2505.844 ; gain = 737.984
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2505.844 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/constrs_1/new/nexys_cwss.xdc]
+create_clock: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2740.770 ; gain = 3.371
+Finished Parsing XDC File [D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/constrs_1/new/nexys_cwss.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.165 . Memory (MB): peak = 2740.770 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2740.770 ; gain = 0.000
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:01:37 ; elapsed = 00:01:36 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu7ev-ffvc1156-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:37 ; elapsed = 00:01:36 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:37 ; elapsed = 00:01:36 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Preparing Guide Design
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Doing Graph Differ : Time (s): cpu = 00:01:42 ; elapsed = 00:01:41 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+cwss_node_top__GCM0twiddle_mod__parameterized1__GC0bf2i__parameterized0__GB0r22sdf_mod__parameterized2__GC0r22sdf_4096pt__GC0bf2i__parameterized0__GB1twiddle_mod__GC0r22sdf_mod__parameterized0__GC0cwss_frontend__GC0twiddle_mod__parameterized3__GC0cordiccwss_m2_system_top__GC0twiddle_mod__parameterized0__GC0r22sdf_mod__parameterized1__GC0r22sdf_8192pt__GC0mult_r22sdf__parameterized0__1__GUr22sdf_mod__parameterized3__GC0r22sdf_4pt__GC0twiddle_mod__parameterized2__GC0---------------------------------------------------------------------------------
+Finished Preparing Guide Design : Time (s): cpu = 00:01:44 ; elapsed = 00:01:44 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:46 ; elapsed = 00:01:45 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Mimic Skeleton from Reference
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Mimic Skeleton from Reference : Time (s): cpu = 00:01:47 ; elapsed = 00:01:47 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+
+
+Incremental Synthesis Report Summary:
+
+1. Incremental synthesis run: yes
+
+   Stitch points used : changed
+
+
+2. Change Summary
+
+Report Incremental Modules: 
++-+----------------+------------+----------+----------+
+| |Changed Modules |Replication |Instances |Changed % |
++-+----------------+------------+----------+----------+
++-+----------------+------------+----------+----------+
+
+
+   Full Design Size (number of cells) : 276819
+   Resynthesis Design Size (number of cells) : 0
+   Resynth % : 0.0000,  Reuse % : 100.0000
+
+3. Reference Checkpoint Information
+
++----------------------------------------------------------------------------------------------------------------------------------+
+| DCP Location:  | D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.srcs/utils_1/imports/synth_1/nexys_cwss_top.dcp |
++----------------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------+------------------------------+
+|         DCP Information        |             Value            |
++--------------------------------+------------------------------+
+| Vivado Version                 |                    v2025.2 |
+| DCP State                      |                              |
++--------------------------------+------------------------------+
+
+
+
+Report RTL Partitions: 
++------+-------------------------------------------+------------+----------+
+|      |RTL Partition                              |Replication |Instances |
++------+-------------------------------------------+------------+----------+
+|1     |cordic_#REUSE#                             |           6|         0|
+|2     |twiddle_mod__GC0_#REUSE#                   |           1|         0|
+|3     |mult_r22sdf__parameterized0__1__GU_#REUSE# |           1|         0|
+|4     |bf2i__parameterized0__GB0_#REUSE#          |           1|         0|
+|5     |bf2i__parameterized0__GB1_#REUSE#          |           1|         0|
+|6     |r22sdf_4pt__GC0_#REUSE#                    |           1|         0|
+|7     |twiddle_mod__parameterized0__GC0_#REUSE#   |           1|         0|
+|8     |r22sdf_mod__parameterized0__GC0_#REUSE#    |           1|         0|
+|9     |twiddle_mod__parameterized1__GC0_#REUSE#   |           1|         0|
+|10    |r22sdf_mod__parameterized1__GC0_#REUSE#    |           1|         0|
+|11    |twiddle_mod__parameterized2__GC0_#REUSE#   |           1|         0|
+|12    |r22sdf_mod__parameterized2__GC0_#REUSE#    |           1|         0|
+|13    |twiddle_mod__parameterized3__GC0_#REUSE#   |           1|         0|
+|14    |r22sdf_mod__parameterized3__GC0_#REUSE#    |           1|         0|
+|15    |r22sdf_4096pt__GC0_#REUSE#                 |           1|         0|
+|16    |r22sdf_8192pt__GC0_#REUSE#                 |           1|         0|
+|17    |cwss_frontend__GC0_#REUSE#                 |           1|         0|
+|18    |cwss_node_top__GCM0_#REUSE#                |           1|         0|
+|19    |cwss_m2_system_top__GC0_#REUSE#            |           1|         0|
++------+-------------------------------------------+------------+----------+
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1728 (col length:144)
+BRAMs: 624 (col length: RAMB18 144 RAMB36 72)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7077] IncrSyn: subsequent runs will still be incremental as the reference run was parallel and that data is reused
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:53 ; elapsed = 00:01:53 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged AreaOpt Partitions
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged AreaOpt Partitions : Time (s): cpu = 00:01:54 ; elapsed = 00:01:54 . Memory (MB): peak = 2740.770 ; gain = 972.910
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:11 ; elapsed = 00:02:11 . Memory (MB): peak = 3151.168 ; gain = 1383.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:11 ; elapsed = 00:02:12 . Memory (MB): peak = 3151.574 ; gain = 1383.715
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7077] IncrSyn: subsequent runs will still be incremental as the reference run was parallel and that data is reused
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `bf2i__parameterized0__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bf2i__parameterized0__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4pt__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4pt__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized0__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized0__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized0__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized0__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized1__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized1__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized1__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized1__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized2__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized2__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized2__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized2__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized3__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized3__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized3__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized3__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4096pt__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4096pt__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_8192pt__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_8192pt__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_frontend__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_frontend__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_node_top__1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_node_top__1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod' done
+
+
+INFO: [Synth 8-5816] Retiming module `bf2i__parameterized0`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `bf2i__parameterized0' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4pt`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4pt' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized0`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized0' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized0`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized0' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized1' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized1`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized1' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized2`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized2' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized2`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized2' done
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized3`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `twiddle_mod__parameterized3' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized3`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_mod__parameterized3' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4096pt`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_4096pt' done
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_8192pt`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `r22sdf_8192pt' done
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_frontend`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_frontend' done
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_node_top`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_node_top' done
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_m2_system_top`
+	Numbers of forward move = 0, and backward move = 0
+
+
+INFO: [Synth 8-5816] Retiming module `cwss_m2_system_top' done
+
+
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:11 ; elapsed = 00:02:12 . Memory (MB): peak = 3161.160 ; gain = 1393.301
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Stitch Unchanged Partitions
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Stitch Unchanged Partitions : Time (s): cpu = 00:02:12 ; elapsed = 00:02:13 . Memory (MB): peak = 3209.656 ; gain = 1441.797
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_1_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_1_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_1_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_2_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_2_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_inst/ram_reg_2_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L1_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L1_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L1_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L2_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L2_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L2_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L3_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L3_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/diff_engine_inst/ram_L3_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_vec_inst/ram_x_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/accum_vec_inst/ram_y_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_1/pu_detect_inst/vm_rom_inst/threshold_out_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_1_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_1_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_1_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_2_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_2_bram_5 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_inst/ram_reg_2_bram_6 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L1_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L1_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L1_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L2_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L2_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L2_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L3_reg_bram_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L3_reg_bram_2 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/diff_engine_inst/ram_L3_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_vec_inst/ram_x_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/accum_vec_inst/ram_y_reg_bram_3 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance node_2/pu_detect_inst/vm_rom_inst/threshold_out_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:34 ; elapsed = 00:02:35 . Memory (MB): peak = 3506.625 ; gain = 1738.766
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:34 ; elapsed = 00:02:36 . Memory (MB): peak = 3506.625 ; gain = 1738.766
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:35 ; elapsed = 00:02:37 . Memory (MB): peak = 3506.625 ; gain = 1738.766
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++---------------------+-------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name          | RTL Name                                        | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++---------------------+-------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|cordic               | pipeline_loop0[16].quadrant_reg[16][1]          | 17     | 24    | YES          | NO                 | YES               | 24     | 0       | 
+|bf2i                 | DELAY_FRABIC.genblk1[2047].delay_i_reg[2047][7] | 2048   | 32    | YES          | NO                 | YES               | 0      | 2048    | 
+|bf2ii                | DELAY_FRABIC.genblk1[1023].delay_r_reg[1023][7] | 1024   | 32    | YES          | NO                 | YES               | 0      | 1024    | 
+|bf2i                 | DELAY_FRABIC.genblk1[511].delay_r_reg[511][6]   | 511    | 12    | YES          | NO                 | YES               | 0      | 192     | 
+|bf2i                 | DELAY_FRABIC.genblk1[511].delay_r_reg[511][3]   | 512    | 20    | YES          | NO                 | YES               | 0      | 320     | 
+|bf2ii                | DELAY_FRABIC.genblk1[254].delay_r_reg[254][5]   | 254    | 8     | YES          | NO                 | YES               | 0      | 64      | 
+|bf2ii                | DELAY_FRABIC.genblk1[254].delay_r_reg[254][1]   | 255    | 24    | YES          | NO                 | YES               | 0      | 192     | 
+|bf2i                 | DELAY_FRABIC.genblk1[127].delay_r_reg[127][7]   | 128    | 32    | YES          | NO                 | YES               | 0      | 128     | 
+|bf2ii                | DELAY_FRABIC.genblk1[63].delay_r_reg[63][7]     | 64     | 32    | YES          | NO                 | YES               | 0      | 64      | 
+|bf2i                 | DELAY_FRABIC.genblk1[31].delay_r_reg[31][7]     | 32     | 32    | YES          | NO                 | YES               | 0      | 32      | 
+|bf2ii                | DELAY_FRABIC.genblk1[15].delay_r_reg[15][7]     | 16     | 32    | YES          | NO                 | YES               | 32     | 0       | 
+|bf2i                 | DELAY_FRABIC.genblk1[7].delay_r_reg[7][7]       | 8      | 32    | YES          | NO                 | YES               | 32     | 0       | 
+|bf2ii                | DELAY_FRABIC.genblk1[3].delay_r_reg[3][7]       | 4      | 32    | YES          | NO                 | YES               | 32     | 0       | 
+|polar_converter      | ready_delay_reg[16]                             | 17     | 2     | YES          | NO                 | YES               | 2      | 0       | 
+|polar_converter      | energy_delay_reg[12][15]                        | 13     | 32    | YES          | NO                 | YES               | 32     | 0       | 
+|cordic_rotation      | cordic_stages[15].valid_pipe_reg[16]            | 16     | 28    | NO           | NO                 | YES               | 28     | 0       | 
+|cordic_vectoring_two | cordic_vectoring_stages[15].valid_pipe_reg[16]  | 16     | 28    | NO           | NO                 | NO                | 28     | 0       | 
++---------------------+-------------------------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping        | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | A*B                | 30     | 18     | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mult_r22sdf | C-(A*B)            | 30     | 18     | 48     | -      | 24     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|mult_r22sdf | A*B                | 30     | 18     | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mult_r22sdf | C+A*B              | 30     | 18     | 48     | -      | 24     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN-((A'*B')'))' | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | (A'*B')'           | 30     | 18     | -      | -      | 0      | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|mult_r22sdf | (PCIN+(A'*B')')'   | 30     | 18     | -      | -      | 26     | 1    | 1    | -    | -    | -     | 1    | 1    | 
+|mult_r22sdf | A*B                | 30     | 18     | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mult_r22sdf | C-(A*B)            | 30     | 18     | 48     | -      | 24     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|mult_r22sdf | A*B                | 30     | 18     | -      | -      | 25     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|mult_r22sdf | C+A*B              | 30     | 18     | 48     | -      | 24     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
++------------+--------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |BUFG            |     1|
+|2     |CARRY8          |  2544|
+|3     |DSP_ALU         |    48|
+|4     |DSP_A_B_DATA    |    48|
+|5     |DSP_C_DATA      |    48|
+|6     |DSP_MULTIPLIER  |    48|
+|7     |DSP_M_DATA      |    48|
+|8     |DSP_OUTPUT      |    48|
+|9     |DSP_PREADD      |    48|
+|10    |DSP_PREADD_DATA |    48|
+|11    |LUT1            |  1461|
+|12    |LUT2            |  6075|
+|13    |LUT3            | 10238|
+|14    |LUT4            |   425|
+|15    |LUT5            |   951|
+|16    |LUT6            |  1935|
+|17    |RAMB18E2        |     6|
+|18    |RAMB36E2        |    68|
+|19    |SRL16E          |   210|
+|20    |SRLC32E         |  4064|
+|21    |FDCE            | 21247|
+|22    |FDPE            |   180|
+|23    |FDRE            |  6730|
+|24    |FDSE            |     2|
+|25    |IBUF            |    35|
+|26    |OBUF            |    31|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:35 ; elapsed = 00:02:37 . Memory (MB): peak = 3506.625 ; gain = 1738.766
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:08 ; elapsed = 00:01:53 . Memory (MB): peak = 3506.625 ; gain = 1503.840
+Synthesis Optimization Complete : Time (s): cpu = 00:02:36 ; elapsed = 00:02:38 . Memory (MB): peak = 3506.625 ; gain = 1738.766
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.910 . Memory (MB): peak = 3506.625 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2628 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 3506.625 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 84 instances were transformed.
+  BUFG => BUFGCE: 1 instance 
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 48 instances
+  IBUF => IBUF (IBUFCTRL, INBUF): 35 instances
+
+Synth Design complete | Checksum: 29439ba
+INFO: [Common 17-83] Releasing license: Synthesis
+224 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:03:05 ; elapsed = 00:03:10 . Memory (MB): peak = 3506.625 ; gain = 2951.633
+Write ShapeDB Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.322 . Memory (MB): peak = 3506.625 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/internship/CWSS_archt/experiment/archt_two_nodes_opt13/archt.runs/synth_1/cwss_m2_system_top.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:10 ; elapsed = 00:00:09 . Memory (MB): peak = 3506.625 ; gain = 0.000
+INFO: [Vivado 12-24828] Executing command : report_utilization -file cwss_m2_system_top_utilization_synth.rpt -pb cwss_m2_system_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Jun 23 23:56:44 2026...

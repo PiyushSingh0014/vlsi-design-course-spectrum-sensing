@@ -1,0 +1,108 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Wed Jun 24 00:03:41 2026
+| Host         : Arrehnius11425 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file cwss_m2_system_top_control_sets_placed.rpt
+| Design       : cwss_m2_system_top
+| Device       : xczu7ev
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    30 |
+|    Minimum number of control sets                        |    30 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    52 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    30 |
+| >= 0 to < 4        |     3 |
+| >= 4 to < 6        |     6 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     4 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    17 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               2 |            2 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |            6682 |         1106 |
+| Yes          | No                    | Yes                    |           21424 |         2995 |
+| Yes          | Yes                   | No                     |              48 |           11 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++--------------------+-----------------------------------------------------+----------------------+------------------+----------------+--------------+
+|    Clock Signal    |                    Enable Signal                    |   Set/Reset Signal   | Slice Load Count | Bel Load Count | Bels / Slice |
++--------------------+-----------------------------------------------------+----------------------+------------------+----------------+--------------+
+|  sys_clk_IBUF_BUFG | node_1/early_stop_reg0                              | sys_nrst_IBUF_inst/O |                1 |              1 |         1.00 |
+|  sys_clk_IBUF_BUFG | node_2/early_stop_reg0                              | sys_nrst_IBUF_inst/O |                1 |              1 |         1.00 |
+|  sys_clk_IBUF_BUFG |                                                     |                      |                2 |              2 |         1.00 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/fft_inst/cordic_8192_i_1_n_0   |                      |                1 |              4 |         4.00 |
+|  sys_clk_IBUF_BUFG | node_1/accum_inst/coset_cnt[3]_i_1_n_0              | sys_nrst_IBUF_inst/O |                1 |              4 |         4.00 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/fft_inst/cordic_8192_i_1_n_0   |                      |                1 |              4 |         4.00 |
+|  sys_clk_IBUF_BUFG | node_2/accum_inst/coset_cnt[3]_i_1_n_0              | sys_nrst_IBUF_inst/O |                1 |              4 |         4.00 |
+|  sys_clk_IBUF_BUFG | node_1/frame_counter[0]                             | sys_nrst_IBUF_inst/O |                1 |              5 |         5.00 |
+|  sys_clk_IBUF_BUFG | node_2/frame_counter[0]                             | sys_nrst_IBUF_inst/O |                1 |              5 |         5.00 |
+|  sys_clk_IBUF_BUFG | node_1/diff_engine_inst/ram_L1_reg_bram_1_i_2_n_0   |                      |                3 |             13 |         4.33 |
+|  sys_clk_IBUF_BUFG | node_1/accum_inst/bin_cnt0                          | sys_nrst_IBUF_inst/O |                3 |             13 |         4.33 |
+|  sys_clk_IBUF_BUFG | node_2/diff_engine_inst/ram_L1_reg_bram_1_i_2_n_0   |                      |                3 |             13 |         4.33 |
+|  sys_clk_IBUF_BUFG | node_2/accum_inst/bin_cnt0                          | sys_nrst_IBUF_inst/O |                3 |             13 |         4.33 |
+|  sys_clk_IBUF_BUFG | median_inst/coop_fk_out[12]_i_1_n_0                 | sys_nrst_IBUF_inst/O |                6 |             25 |         4.17 |
+|  sys_clk_IBUF_BUFG | median_inst/latched_fk_1[0]                         | sys_nrst_IBUF_inst/O |                4 |             25 |         6.25 |
+|  sys_clk_IBUF_BUFG | median_inst/latched_fk_2[0]                         | sys_nrst_IBUF_inst/O |                9 |             25 |         2.78 |
+|  sys_clk_IBUF_BUFG | node_2/accum_vec_inst/global_valid_cnt[0]           |                      |                4 |             32 |         8.00 |
+|  sys_clk_IBUF_BUFG | node_1/accum_vec_inst/global_valid_cnt[0]           |                      |                4 |             32 |         8.00 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/polar_inst/cordic_inst_i_1_n_0 |                      |               28 |            150 |         5.36 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/polar_inst/cordic_inst_i_1_n_0 |                      |               22 |            150 |         6.82 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/polar_inst/cordic_inst_i_1_n_0 | sys_nrst_IBUF_inst/O |              107 |            532 |         4.97 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/polar_inst/cordic_inst_i_1_n_0 | sys_nrst_IBUF_inst/O |               97 |            532 |         5.48 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/fft_inst/cordic_8192_i_1_n_0   | sys_nrst_IBUF_inst/O |              143 |            839 |         5.87 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/fft_inst/cordic_8192_i_1_n_0   | sys_nrst_IBUF_inst/O |              143 |            839 |         5.87 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/fft_inst/core_4096/out_ready   |                      |              263 |           2240 |         8.52 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/fft_inst/core_4096/out_ready   |                      |              262 |           2240 |         8.55 |
+|  sys_clk_IBUF_BUFG | node_1/frontend_inst/fft_inst/core_4096/out_ready   | sys_nrst_IBUF_inst/O |              626 |           4870 |         7.78 |
+|  sys_clk_IBUF_BUFG | node_2/frontend_inst/fft_inst/core_4096/out_ready   | sys_nrst_IBUF_inst/O |              591 |           4870 |         8.24 |
+|  sys_clk_IBUF_BUFG | sys_en_IBUF_inst/O                                  |                      |              875 |           6078 |         6.95 |
+|  sys_clk_IBUF_BUFG | sys_en_IBUF_inst/O                                  | sys_nrst_IBUF_inst/O |             1517 |           8869 |         5.85 |
++--------------------+-----------------------------------------------------+----------------------+------------------+----------------+--------------+
+
+

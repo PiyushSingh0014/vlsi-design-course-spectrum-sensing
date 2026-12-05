@@ -1,0 +1,395 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Tue Jun 23 23:58:48 2026
+| Host         : Arrehnius11425 running 64-bit major release  (build 9200)
+| Command      : report_drc -file cwss_m2_system_top_drc_opted.rpt -pb cwss_m2_system_top_drc_opted.pb -rpx cwss_m2_system_top_drc_opted.rpx
+| Design       : cwss_m2_system_top
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max checks: <unlimited>
+             Checks found: 70
++--------+------------------+----------------------------+--------+
+| Rule   | Severity         | Description                | Checks |
++--------+------------------+----------------------------+--------+
+| NSTD-1 | Critical Warning | Unspecified I/O Standard   | 1      |
+| UCIO-1 | Critical Warning | Unconstrained Logical Port | 1      |
+| DPIP-2 | Warning          | Input pipelining           | 20     |
+| DPOP-3 | Warning          | PREG Output pipelining     | 8      |
+| DPOP-4 | Warning          | MREG Output pipelining     | 8      |
+| DPOR-2 | Warning          | Asynchronous load check    | 32     |
++--------+------------------+----------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+NSTD-1#1 Critical Warning
+Unspecified I/O Standard  
+66 out of 66 logical ports use I/O standard (IOSTANDARD) value 'DEFAULT', instead of a user assigned specific value. This may cause I/O contention or incompatibility with the board power or connectivity affecting performance, signal integrity or in extreme cases cause damage to the device or the components to which it is connected. To correct this violation, specify all I/O standards. This design will fail to generate a bitstream unless all logical ports have a user specified I/O standard value defined. To allow bitstream creation with unspecified I/O standard values (not recommended), use this command: set_property SEVERITY {Warning} [get_drc_checks NSTD-1].  NOTE: When using the Vivado Runs infrastructure (e.g. launch_runs Tcl command), add this command to a .tcl file and add that file as a pre-hook for write_bitstream step for the implementation run. Problem ports: coop_early_stop, coop_fk_out[12:0], coop_psd_out[15:0], coop_pu_present,
+din_i_1[7:0], din_i_2[7:0], din_r_1[7:0], din_r_2[7:0], sys_clk, sys_en
+sys_nrst.
+Related violations: <none>
+
+UCIO-1#1 Critical Warning
+Unconstrained Logical Port  
+66 out of 66 logical ports have no user assigned specific location constraint (LOC). This may cause I/O contention or incompatibility with the board power or connectivity affecting performance, signal integrity or in extreme cases cause damage to the device or the components to which it is connected. To correct this violation, specify all pin locations. This design will fail to generate a bitstream unless all logical ports have a user specified site LOC constraint defined.  To allow bitstream creation with unspecified pin locations (not recommended), use this command: set_property SEVERITY {Warning} [get_drc_checks UCIO-1].  NOTE: When using the Vivado Runs infrastructure (e.g. launch_runs Tcl command), add this command to a .tcl file and add that file as a pre-hook for write_bitstream step for the implementation run.  Problem ports: coop_early_stop, coop_fk_out[12:0], coop_psd_out[15:0], coop_pu_present,
+din_i_1[7:0], din_i_2[7:0], din_r_1[7:0], din_r_2[7:0], sys_clk, sys_en
+sys_nrst.
+Related violations: <none>
+
+DPIP-2#1 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac input node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#2 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac input node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#3 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc input node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#4 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc input node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#5 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#6 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#7 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#8 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#9 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#10 Warning
+Input pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#11 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac input node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#12 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac input node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#13 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc input node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#14 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc input node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#15 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#16 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#17 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#18 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#19 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r/B[17:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPIP-2#20 Warning
+Input pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r input node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+Related violations: <none>
+
+DPOP-3#1 Warning
+PREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac output node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#2 Warning
+PREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc output node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#3 Warning
+PREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#4 Warning
+PREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#5 Warning
+PREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac output node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#6 Warning
+PREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc output node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#7 Warning
+PREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-3#8 Warning
+PREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r/P[47:0] is not pipelined (PREG=0). Pipelining the DSP48 output will improve performance and often saves power so it is suggested whenever possible to fully pipeline this function.  If this DSP48 function was inferred, it is suggested to describe an additional register stage after this function.  If the DSP48 was instantiated in the design, it is suggested to set the PREG attribute to 1.
+Related violations: <none>
+
+DPOP-4#1 Warning
+MREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac multiplier stage node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#2 Warning
+MREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc multiplier stage node_1/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#3 Warning
+MREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i multiplier stage node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#4 Warning
+MREG Output pipelining  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r multiplier stage node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#5 Warning
+MREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac multiplier stage node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_ac/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#6 Warning
+MREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc multiplier stage node_2/frontend_inst/fft_inst/mult_radix2_front/NO_PIPELINE.w_bc/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#7 Warning
+MREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i multiplier stage node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOP-4#8 Warning
+MREG Output pipelining  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r multiplier stage node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+Related violations: <none>
+
+DPOR-2#1 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#2 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#3 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#4 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#5 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#6 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#7 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#8 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#9 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#10 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#11 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#12 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#13 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#14 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#15 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#16 Warning
+Asynchronous load check  
+DSP node_1/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_1/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#17 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#18 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#19 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#20 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#21 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#22 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#23 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#24 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_i output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_i_r_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#25 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[0]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#26 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[1]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#27 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[2]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#28 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[3]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#29 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[4]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#30 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[5]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#31 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[6]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+DPOR-2#32 Warning
+Asynchronous load check  
+DSP node_2/frontend_inst/fft_inst/mult_radix2_front/mul_r output is connected to registers with an asynchronous reset (node_2/frontend_inst/fft_inst/core_4096/r22sdf_mod_s5/r22sdf_4pt_inst0/bf2i_inst_s0/FF_IN_EN.din_r_r_reg[7]). This is preventing the possibility of merging these registers in to the DSP Block since the DSP block registers only possess synchronous reset capability.  It is suggested to recode or change these registers to remove the reset or use a synchronous reset to get the best optimization for performance, power and area.
+Related violations: <none>
+
+

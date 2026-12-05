@@ -1,0 +1,53 @@
+================================================================
+ HE-MCWSS  M = 2   --   cwss_m2_asic_top   --   stage: cts
+ gpdk045 / gsclib045      target period 3.2 ns
+================================================================
+
+ TIMING
+   WNS setup            0.0 ns   (from cts_10_timing_setup.rpt)
+   TNS setup            n/a ns
+   WNS hold             -0.0 ns
+   achieved period      3.200 ns      <- T - WNS
+   Fmax                 312.5 MHz      <- 1/(T - WNS)
+
+ THE HEADLINE CLAIM
+   sensing period       397.1 us       <- 124,100 cycles
+   baseline (Lopez-Parrado & Velasco-Medina 2016)   545.92 us
+   speed-up             1.37x
+
+   CAVEAT, and state it in the chapter: the 2016 baseline is a
+   different technology and a different N0.  This number is a
+   sensing-time comparison at equal N0 = 8192, not a like-for-
+   like silicon comparison.  Quote it with that sentence
+   attached or a reviewer will attach it for you.
+
+ AREA
+   total area           3794071 um^2   (cells + net estimate)
+                        3.794 mm^2
+   instances            265265
+   core utilisation     n/a (Innovus only)
+   (the cell-only figure and the macro share are in
+    cts_21_gates.rpt, bottom table)
+
+ CORNERS
+   setup   slow_vdd1v0   0.9 V  125 C
+   hold    fast_vdd1v0   1.1 V    0 C
+   power   reported at BOTH -- there is no typical library
+
+ *** 4 REPORT(S) IN THIS SET WERE NOT PRODUCED ***
+   signoff timing (-postCTS) invalid command name "timeDesign"
+   summary                  invalid command name "summaryReport"
+   power (slow)             
+   power (fast)             
+   Their files say so rather than being empty.  Do not read a
+   missing report as a zero.
+
+ WHERE THE REST IS
+   cts_10_timing_setup.rpt   50 worst setup paths, 5 per endpoint
+   cts_11_timing_hold.rpt    hold, at the FAST corner
+   cts_20_area_hier.rpt      area by module -- node_1 / node_2 / FFT
+   cts_30_power_slow*.rpt    power, 0.9 V 125 C
+   cts_31_power_fast*.rpt    power, 1.1 V 0 C
+   cts_40_clock_gating.rpt   Novelty 2, as inserted ICG cells
+   cts_50_memories.rpt       every compiled SRAM instance
+================================================================

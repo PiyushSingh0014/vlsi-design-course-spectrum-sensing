@@ -1,0 +1,35 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "C:/AMDDesignTools/2025.2/Vivado/data/rsb/busdef" --include "../../../../archt.srcs/sources_1/new" --include "../../../../archt.ip_user_files/ipstatic" \
+"../../../../archt.srcs/sources_1/new/bf2i.v" \
+"../../../../archt.srcs/sources_1/new/bf2ii.v" \
+"../../../../archt.srcs/sources_1/new/cordic.v" \
+"../../../../archt.srcs/sources_1/new/cordic_rotation.v" \
+"../../../../archt.srcs/sources_1/new/cordic_vectoring.v" \
+"../../../../archt.srcs/sources_1/new/cordic_vectoring_two.v" \
+"../../../../archt.srcs/sources_1/new/crt_disambiguation_unit.v" \
+"../../../../archt.srcs/sources_1/new/cwss_frontend.v" \
+"../../../../archt.srcs/sources_1/new/cwss_m2_system_top.v" \
+"../../../../archt.srcs/sources_1/new/cwss_node_top.v" \
+"../../../../archt.srcs/sources_1/new/final_decision_unit.v" \
+"../../../../archt.srcs/sources_1/new/median_estimator_m2.v" \
+"../../../../archt.srcs/sources_1/new/mult_r22sdf.v" \
+"../../../../archt.srcs/sources_1/new/phase_diff_engine.v" \
+"../../../../archt.srcs/sources_1/new/polar_converter.v" \
+"../../../../archt.srcs/sources_1/new/psd_accumulator.v" \
+"../../../../archt.srcs/sources_1/new/psd_energy.v" \
+"../../../../archt.srcs/sources_1/new/pu_detection_unit.v" \
+"../../../../archt.srcs/sources_1/new/r22sdf_4096pt.v" \
+"../../../../archt.srcs/sources_1/new/r22sdf_4pt.v" \
+"../../../../archt.srcs/sources_1/new/r22sdf_8192pt.v" \
+"../../../../archt.srcs/sources_1/new/r22sdf_mod.v" \
+"../../../../archt.srcs/sources_1/new/twiddle_mod.v" \
+"../../../../archt.srcs/sources_1/new/vector_accumulator.v" \
+"../../../../archt.srcs/sources_1/new/von_mises_rom.v" \
+"../../../../archt.srcs/sources_1/new/xilinx_simple_dual_port_2_clock_ram.v" \
+"../../../../archt.srcs/sim_1/new/tb_cwss_m2_system.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

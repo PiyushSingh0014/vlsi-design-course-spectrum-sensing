@@ -1,0 +1,26 @@
+MEMORY MANIFEST -- Sun Sep 13 10:21:39 IST 2026
+design : cwss_m2_asic_top
+source : elaborated netlist, 44 sram_1r1w instances
+
+DEPTHxWIDTH     count   bits_each    bits_total  kind
+127x21              4        2667         10668  flops
+255x21              4        5355         21420  flops
+511x21              4       10731         42924  flops
+1023x21             4       21483         85932  MACRO
+2047x21             4       42987        171948  MACRO
+4095x21             4       85995        343980  MACRO
+8192x16            18      131072       2359296  MACRO
+8192x28             2      229376        458752  MACRO
+------------------------------------------------------------
+compiled macros :   3419908 bits =  3.42 Mbit
+left as flops   :     75012 bits = 75012 flip-flops
+total           :   3494920 bits =  3.49 Mbit
+
+Every macro: single clock, 1 write port, 1 read port, synchronous
+read, READ-OLD on collision.  Depths round UP to a power of two --
+the FFT delay lines are 4095/2047/1023 deep, one word short by design,
+so the top address of the macro is simply never used.
+
+'flops' rows are below MIN_MACRO_BITS in asic/rtl/sram_1r1w.v and stay
+behavioural even under IMPL = MACRO: a 127x21 compiled SRAM is nearly
+all periphery and costs more area than the flip-flops it replaces.

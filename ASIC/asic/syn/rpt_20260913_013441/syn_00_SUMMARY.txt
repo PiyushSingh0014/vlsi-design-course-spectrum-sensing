@@ -1,0 +1,58 @@
+================================================================
+ HE-MCWSS  M = 2   --   cwss_m2_asic_top   --   stage: syn
+ gpdk045 / gsclib045      target period 3.2 ns
+================================================================
+
+ TIMING
+   WNS setup            -1.262 ns   (from syn_10_timing_setup.rpt)
+   TNS setup            1092416.0 ns
+   WNS hold             n/a ns
+   achieved period      4.462 ns      <- T - WNS
+   Fmax                 224.1 MHz      <- 1/(T - WNS)
+
+   *** SETUP IS NOT MET AT 3.2 ns. ***
+   Fmax above is what this netlist actually runs at.  It is a
+   real number and it is the one to quote -- but quote it as
+   Fmax, never as 'we closed timing at 3.2 ns'.
+
+ THE HEADLINE CLAIM
+   sensing period       553.7 us       <- 124,100 cycles
+   baseline (Lopez-Parrado & Velasco-Medina 2016)   545.92 us
+   speed-up             0.99x
+
+   CAVEAT, and state it in the chapter: the 2016 baseline is a
+   different technology and a different N0.  This number is a
+   sensing-time comparison at equal N0 = 8192, not a like-for-
+   like silicon comparison.  Quote it with that sentence
+   attached or a reviewer will attach it for you.
+
+ AREA
+   total cell area      4279651.0123475 um^2
+   instances            256785
+   core utilisation     n/a
+
+ CORNERS
+   setup   slow_vdd1v0   0.9 V  125 C
+   hold    fast_vdd1v0   1.1 V    0 C
+   power   reported at BOTH -- there is no typical library
+
+ *** RC EXTRACTION UNQUALIFIED ***
+   No valid 45 nm cap table / QRC file.  The supplied
+   cln28hpl capTbl is TSMC 28 nm and was NOT used.
+   Area and the layout are real; post-route TIMING is an
+   estimate.  Do not present it as signoff.
+
+ *** 1 REPORT(S) IN THIS SET WERE NOT PRODUCED ***
+   timing hold              1
+   Their files say so rather than being empty.  Do not read a
+   missing report as a zero.
+
+ WHERE THE REST IS
+   syn_10_timing_setup.rpt   50 worst setup paths, 5 per endpoint
+   syn_11_timing_hold.rpt    hold, at the FAST corner
+   syn_20_area_hier.rpt      area by module -- node_1 / node_2 / FFT
+   syn_30_power_slow*.rpt    power, 0.9 V 125 C
+   syn_31_power_fast*.rpt    power, 1.1 V 0 C
+   syn_40_clock_gating.rpt   Novelty 2, as inserted ICG cells
+   syn_50_memories.rpt       every compiled SRAM instance
+================================================================

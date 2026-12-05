@@ -1,0 +1,14 @@
+NOT APPLICABLE AT THIS STAGE -- hold, in Genus
+
+Genus 21.14 report_timing has no -early / -late / -check_type.
+It reports maximum-delay (setup) paths only.
+
+This is the right behaviour, not a missing feature: before CTS
+the clock is ideal, so any hold number here would describe a
+clock tree that has not been built.  Hold is analysed and fixed
+in Innovus AFTER CTS:
+    report_timing -early -max_paths 50 -nworst 5
+and that report lands in the pnr stage as <stage>_11_timing_hold.rpt.
+
+The fast corner (AV_fast, 1.1 V / 0 C) IS built and loaded --
+see mmmc_syn.tcl -- so nothing needs adding for it later.

@@ -1,0 +1,709 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2022 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[16:48:25.411601] Configured Lic search path (21.01-s002): 5280@172.16.16.28
+
+Version: 21.14-s082_1, built Thu Jun 23 02:02:08 PDT 2022
+Options: -files asic/syn/run_genus.tcl -log asic/syn/log/genus 
+Date:    Sat Sep 12 16:48:25 2026
+Host:    cad11 (x86_64 w/Linux 4.18.0-425.3.1.el8.x86_64) (6cores*12cpus*1physical cpu*Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz 12288KB) (15976316KB)
+PID:     75611
+OS:      Red Hat Enterprise Linux release 8.7 (Ootpa)
+
+
+[16:48:25.465633] Periodic Lic check successful
+[16:48:25.465648] Feature usage summary:
+[16:48:25.465649] Genus_Synthesis
+Checking out license: Genus_Synthesis
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Loading tool scripts...
+Finished loading tool scripts (7 seconds elapsed).
+
+#@ Processing -files option
+@genus 1> source asic/syn/run_genus.tcl
+#@ Begin verbose source ./asic/syn/run_genus.tcl
+@file(run_genus.tcl) 18: source asic/setup/lib_setup.tcl
+Sourcing './asic/setup/lib_setup.tcl' (Sat Sep 12 16:48:32 IST 2026)...
+#@ Begin verbose source ./asic/setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/setup/lib_setup.tcl
+@file(run_genus.tcl) 19: source asic/scripts/genus_compat.tcl
+Sourcing './asic/scripts/genus_compat.tcl' (Sat Sep 12 16:48:32 IST 2026)...
+#@ Begin verbose source ./asic/scripts/genus_compat.tcl
+@file(genus_compat.tcl) 17: proc gx_stylus ...
+@file(genus_compat.tcl) 19: proc gx_mode ...
+@file(genus_compat.tcl) 22: proc gx_set ...
+@file(genus_compat.tcl) 35: proc gx_search_paths ...
+@file(genus_compat.tcl) 46: proc gx_read_libs ...
+@file(genus_compat.tcl) 74: proc gx_read_hdl ...
+@file(genus_compat.tcl) 141: proc gx_preserve ...
+@file(genus_compat.tcl) 164: puts "  genus_compat: [gx_mode]"
+  genus_compat: Stylus (set_db)
+#@ End verbose source ./asic/scripts/genus_compat.tcl
+@file(run_genus.tcl) 21: file mkdir asic/syn/out
+@file(run_genus.tcl) 22: file mkdir asic/syn/rpt
+@file(run_genus.tcl) 23: file mkdir asic/syn/log
+@file(run_genus.tcl) 25: set_db information_level 7
+  Setting attribute of root '/': 'information_level' = 7
+@file(run_genus.tcl) 32: set_db max_cpus_per_server 4
+  Setting attribute of root '/': 'max_cpus_per_server' = 4
+@file(run_genus.tcl) 33: set_db super_thread_servers "localhost"
+  Setting attribute of root '/': 'super_thread_servers' = localhost
+@file(run_genus.tcl) 38: read_mmmc asic/syn/mmmc_syn.tcl
+  Setting attribute of root '/': 'is_read_mmmc_flow' = true
+Sourcing './asic/syn/mmmc_syn.tcl' (Sat Sep 12 16:48:32 IST 2026)...
+#@ Begin verbose source ./asic/syn/mmmc_syn.tcl
+@file(mmmc_syn.tcl) 23: source [file join [file dirname [info script]] .. setup lib_setup.tcl]
+Sourcing './asic/syn/../setup/lib_setup.tcl' (Sat Sep 12 16:48:32 IST 2026)...
+#@ Begin verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(lib_setup.tcl) 40: set DESIGN      cwss_m2_asic_top
+@file(lib_setup.tcl) 41: set ASIC        [file normalize [file dirname [file dirname [info script]]]]
+@file(lib_setup.tcl) 42: set REPO        [file dirname $ASIC]
+@file(lib_setup.tcl) 44: set PDK_HOME    $REPO/cadence_files
+@file(lib_setup.tcl) 45: set GSCLIB      $PDK_HOME
+@file(lib_setup.tcl) 52: set SRAM_HOME   $REPO/sram_macros
+@file(lib_setup.tcl) 60: set LIB_SLOW    $GSCLIB/slow_vdd1v0_basicCells.lib   ;# 0.9 V 125 C  -> SETUP
+@file(lib_setup.tcl) 61: set LIB_FAST    $GSCLIB/fast_vdd1v0_basicCells.lib   ;# 1.1 V   0 C  -> HOLD
+@file(lib_setup.tcl) 62: set LIB_TYP     ""                                   ;# not supplied
+@file(lib_setup.tcl) 65: set VLOG_SLOW   $GSCLIB/slow_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 66: set VLOG_FAST   $GSCLIB/fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 69: set SRAM_LIB_SLOW [glob -nocomplain $SRAM_HOME/lib/*slow*.lib]
+@file(lib_setup.tcl) 70: set SRAM_LIB_FAST [glob -nocomplain $SRAM_HOME/lib/*fast*.lib]
+@file(lib_setup.tcl) 71: set SRAM_LEF      [glob -nocomplain $SRAM_HOME/lef/*.lef]
+@file(lib_setup.tcl) 72: set SRAM_GDS      [glob -nocomplain $SRAM_HOME/gds/*.gds]
+@file(lib_setup.tcl) 75: set TECH_LEF    $GSCLIB/gsclib045_tech.lef
+@file(lib_setup.tcl) 76: set STD_LEF     $GSCLIB/gsclib045_macro.lef
+@file(lib_setup.tcl) 103: set CAP_TABLE   ""                    ;# <-- put gpdk045.capTbl here when found
+@file(lib_setup.tcl) 104: set QRC_TECH    ""                    ;# <-- preferred over CAP_TABLE if present
+@file(lib_setup.tcl) 118: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    set _fh [open $CAP_TABLE r] ; set _head [read $_fh 4000] ; close $_fh
+    if {![regexp {LAYER\s+Metal1\M} $_head] && [regexp {LAYER\s+M1\M} $_head]} {
+        puts ""
+        puts "  ============================================================"
+        puts "   REFUSING CAP TABLE: $CAP_TABLE"
+        puts "   Its layers are named M1.. , gsclib045's are Metal1.. ."
+        puts "   This is a different process.  Falling back to LEF-geometry"
+        puts "   extraction, which at least uses gsclib045's own RPERSQ and"
+        puts "   CPERSQDIST.  See asic/docs/PDK_FINDINGS.md."
+        puts "  ============================================================"
+        puts ""
+        set CAP_TABLE ""
+    }
+    unset -nocomplain _fh _head
+}
+@file(lib_setup.tcl) 139: set FILLER_CELLS   {FILL64 FILL32 FILL16 FILL8 FILL4 FILL2 FILL1}
+@file(lib_setup.tcl) 140: set TIEHI_CELL     TIEHI                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 141: set TIELO_CELL     TIELO                 ;# pins Y VDD VSS
+@file(lib_setup.tcl) 142: set ANTENNA_CELL   ANTENNA               ;# pins A VDD VSS -- antenna diode
+@file(lib_setup.tcl) 152: set CLKGATE_CELLS  {TLATNTSCAX2 TLATNTSCAX3 TLATNTSCAX4 TLATNTSCAX6
+                    TLATNTSCAX8 TLATNTSCAX12 TLATNTSCAX16 TLATNTSCAX20}
+@file(lib_setup.tcl) 154: set CLKGATE_NOTEST {TLATNCAX2 TLATNCAX3 TLATNCAX4 TLATNCAX6
+                    TLATNCAX8 TLATNCAX12 TLATNCAX16 TLATNCAX20}
+@file(lib_setup.tcl) 159: set HOLD_FIX_CELLS {DLY1X1 DLY1X4 DLY2X1 DLY2X4 DLY3X1 DLY3X4 DLY4X1 DLY4X4
+                    BUFX2 BUFX3 BUFX4}
+@file(lib_setup.tcl) 164: set WELLTAP_CELL   ""
+@file(lib_setup.tcl) 165: set ENDCAP_CELL    ""
+@file(lib_setup.tcl) 166: set DONT_USE_CELLS {}
+@file(lib_setup.tcl) 169: set SITE_NAME   CoreSite            ;# NOT "core" -- create_floorplan will fail
+@file(lib_setup.tcl) 170: set ROW_HEIGHT  1.71
+@file(lib_setup.tcl) 171: set SITE_WIDTH  0.2
+@file(lib_setup.tcl) 173: set M_MIN       Metal1
+@file(lib_setup.tcl) 174: set M_MAX       Metal9              ;# signal routing stops here ...
+@file(lib_setup.tcl) 175: set PG_LAYER_V  Metal10             ;# ... so the thick pair is free for power
+@file(lib_setup.tcl) 176: set PG_LAYER_H  Metal11
+@file(lib_setup.tcl) 201: set CLK_PERIOD  2.5
+@file(lib_setup.tcl) 202: set _sdc [file join $REPO asic syn constraints.sdc]
+@file(lib_setup.tcl) 203: if {[file exists $_sdc]} {
+    set _fh [open $_sdc r] ; set _txt [read $_fh] ; close $_fh
+    if {[regexp {(?:^|\n)\s*set\s+CLK_PERIOD\s+([0-9.]+)} $_txt -> _p]} {
+        set CLK_PERIOD $_p
+    } else {
+        puts "  *** lib_setup: could not find CLK_PERIOD in constraints.sdc;"
+        puts "  *** falling back to $CLK_PERIOD ns.  Check the SDC."
+    }
+} else {
+    puts "  *** lib_setup: $_sdc not found; using $CLK_PERIOD ns."
+}
+@file(lib_setup.tcl) 214: unset -nocomplain _sdc _fh _txt _p
+@file(lib_setup.tcl) 216: set PERIOD_SWEEP {3.0 2.5 2.0}
+@file(lib_setup.tcl) 217: set CLK_NAME    sys_clk
+@file(lib_setup.tcl) 218: set CLK_PORT    clk
+@file(lib_setup.tcl) 220: set CLK_UNC_PRE_CTS   0.15
+@file(lib_setup.tcl) 221: set CLK_UNC_POST_CTS  0.05
+@file(lib_setup.tcl) 222: set CLK_LATENCY       0.30
+@file(lib_setup.tcl) 225: set MAX_TRAN    0.25
+@file(lib_setup.tcl) 226: set MAX_CAP     0.15
+@file(lib_setup.tcl) 227: set MAX_FANOUT  32
+@file(lib_setup.tcl) 236: puts ""
+
+@file(lib_setup.tcl) 237: puts "  lib_setup.tcl"
+  lib_setup.tcl
+@file(lib_setup.tcl) 238: puts "    design      : $DESIGN"
+    design      : cwss_m2_asic_top
+@file(lib_setup.tcl) 239: puts "    repo        : $REPO"
+    repo        : /home/vlsi11/524EC0014
+@file(lib_setup.tcl) 240: puts "    pdk         : $GSCLIB"
+    pdk         : /home/vlsi11/524EC0014/cadence_files
+@file(lib_setup.tcl) 241: puts "    target      : $CLK_PERIOD ns ([format %.0f [expr {1000.0/$CLK_PERIOD}]] MHz)   site $SITE_NAME"
+    target      : 3.2 ns (312 MHz)   site CoreSite
+@file(lib_setup.tcl) 242: puts ""
+
+@file(lib_setup.tcl) 244: set _missing {}
+@file(lib_setup.tcl) 245: foreach {_what _path} [list \
+        "slow .lib (setup corner)" $LIB_SLOW \
+        "fast .lib (hold corner)"  $LIB_FAST \
+        "tech LEF"                 $TECH_LEF \
+        "macro LEF"                $STD_LEF] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    MISS %-24s %s" $_what $_path]
+        lappend _missing $_path
+    }
+}
+    ok   slow .lib (setup corner) slow_vdd1v0_basicCells.lib
+    ok   fast .lib (hold corner)  fast_vdd1v0_basicCells.lib
+    ok   tech LEF                 gsclib045_tech.lef
+    ok   macro LEF                gsclib045_macro.lef
+@file(lib_setup.tcl) 257: foreach {_what _path} [list \
+        "slow Verilog models" $VLOG_SLOW \
+        "fast Verilog models" $VLOG_FAST] {
+    if {[file exists $_path]} {
+        puts [format "    ok   %-24s %s" $_what [file tail $_path]]
+    } else {
+        puts [format "    --   %-24s absent (only needed for gate-level sim)" $_what]
+    }
+}
+    ok   slow Verilog models      slow_vdd1v0_basicCells.v
+    ok   fast Verilog models      fast_vdd1v0_basicCells.v
+@file(lib_setup.tcl) 267: if {[llength $SRAM_LEF]} {
+    puts [format "    ok   %-24s %d macro LEF(s)" "SRAM macros" [llength $SRAM_LEF]]
+} else {
+    puts "    --   SRAM macros            none yet -- run the memory manifest first"
+}
+    ok   SRAM macros              1 macro LEF(s)
+@file(lib_setup.tcl) 273: if {[llength $_missing]} {
+    puts ""
+    puts "  *** [llength $_missing] LIBRARY FILE(S) NOT FOUND.  Fix GSCLIB above before"
+    puts "  *** running Genus -- an empty library set does not stop the tool,"
+    puts "  *** it just maps your design to nothing."
+    puts ""
+}
+@file(lib_setup.tcl) 281: if {$CAP_TABLE eq "" && $QRC_TECH eq ""} {
+    puts "    --   RC extraction         NONE.  Post-route timing UNQUALIFIED."
+    puts "         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is"
+    puts "         deliberately not used.  Find gpdk045.capTbl or a QRC file."
+}
+    --   RC extraction         NONE.  Post-route timing UNQUALIFIED.
+         The cln28hpl capTbl in cadence_files/ is TSMC 28 nm and is
+         deliberately not used.  Find gpdk045.capTbl or a QRC file.
+@file(lib_setup.tcl) 286: puts ""
+
+#@ End verbose source ./asic/syn/../setup/lib_setup.tcl
+@file(mmmc_syn.tcl) 25: create_library_set -name LS_slow -timing [concat [list $LIB_SLOW] $SRAM_LIB_SLOW]
+@file(mmmc_syn.tcl) 26: create_library_set -name LS_fast -timing [concat [list $LIB_FAST] $SRAM_LIB_FAST]
+@file(mmmc_syn.tcl) 44: proc gx_try ...
+@file(mmmc_syn.tcl) 61: proc gx_rc_corner ...
+@file(mmmc_syn.tcl) 82: proc gx_delay_corner ...
+@file(mmmc_syn.tcl) 112: if {$CAP_TABLE ne "" && [file exists $CAP_TABLE]} {
+    puts "  RC: cap table $CAP_TABLE"
+    gx_rc_corner RC_worst 125 $CAP_TABLE
+    gx_rc_corner RC_best    0 $CAP_TABLE
+    set ::RC_QUALIFIED 1
+} elseif {$QRC_TECH ne "" && [file exists $QRC_TECH]} {
+    puts "  RC: QRC tech file $QRC_TECH"
+    gx_rc_corner RC_worst 125 "" $QRC_TECH
+    gx_rc_corner RC_best    0 "" $QRC_TECH
+    set ::RC_QUALIFIED 1
+} else {
+    puts "  *** RC: NO extraction file.  LEF-geometry estimation only."
+    puts "  *** Post-route timing from this run is UNQUALIFIED -- see"
+    puts "  *** asic/docs/PDK_FINDINGS.md before quoting any of it."
+    gx_rc_corner RC_worst 125
+    gx_rc_corner RC_best    0
+    set ::RC_QUALIFIED 0
+}
+  *** RC: NO extraction file.  LEF-geometry estimation only.
+  *** Post-route timing from this run is UNQUALIFIED -- see
+  *** asic/docs/PDK_FINDINGS.md before quoting any of it.
+@file(mmmc_syn.tcl) 133: foreach _rc {RC_worst RC_best} {
+    if {[catch {set _o [get_db rc_corners -if ".name == $_rc"]}] || ![llength $_o]} {
+        error "rc_corner $_rc was not created -- the RC block above did not run"
+    }
+}
+@file(mmmc_syn.tcl) 138: unset -nocomplain _rc _o
+@file(mmmc_syn.tcl) 139: puts "  rc corners: RC_worst, RC_best"
+  rc corners: RC_worst, RC_best
+@file(mmmc_syn.tcl) 141: gx_delay_corner DC_slow LS_slow RC_worst
+@file(mmmc_syn.tcl) 142: gx_delay_corner DC_fast LS_fast RC_best
+@file(mmmc_syn.tcl) 144: create_constraint_mode -name CM_func -sdc_files [list $ASIC/syn/constraints.sdc]
+            Reading file '/home/vlsi11/524EC0014/asic/syn/constraints.sdc'
+@file(mmmc_syn.tcl) 146: create_analysis_view -name AV_slow -constraint_mode CM_func -delay_corner DC_slow
+@file(mmmc_syn.tcl) 147: create_analysis_view -name AV_fast -constraint_mode CM_func -delay_corner DC_fast
+@file(mmmc_syn.tcl) 149: set_analysis_view -setup {AV_slow} -hold {AV_fast}
+
+Threads Configured:4
+
+  Message Summary for Library both libraries:
+  *******************************************
+Info    : Missing a function attribute in the output pin definition. [LBR-518]
+        : Functionality is missing at pin 'Y' for the cell 'HOLDX1'. (File /home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib, Line 67517)
+  Missing a function attribute in the output pin definition. [LBR-518]: 1
+  *******************************************
+ 
+            Reading file '/home/vlsi11/524EC0014/cadence_files/slow_vdd1v0_basicCells.lib'
+            Reading file '/home/vlsi11/524EC0014/sram_macros/lib/sram_macros_slow.lib'
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'slow_vdd1v0_basicCells.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 0.900000, 125.000000) in library 'sram_macros_slow.lib'.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[0]' has no function.
+        : If the remainder of this library cell's semantic checks are successful, it will be considered as a timing-model (because one of its outputs does not have a valid function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[1]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[2]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[3]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[4]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[5]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[6]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[7]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[8]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[9]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[10]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[11]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[12]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[13]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[14]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[15]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[16]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[17]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[18]' has no function.
+Info    : An output library pin lacks a function attribute. [LBR-41]
+        : Output pin 'SRAM2P_8192X28/RDATA[19]' has no function.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-41'.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+        : Add the missing output pin(s), then reload the library. Else the library cell will be marked as timing model i.e. unusable. Timing_model means that the cell does not have any defined function. If there is no output pin, Genus will mark library cell as unusable i.e. the attribute 'usable' will be marked to 'false' on the libcell. Therefore, the cell is not used for mapping and it will not be picked up from the library for synthesis. If you query the attribute 'unusable_reason' on the libcell; result will be: 'Library cell has no output pins.'Note: The message LBR-9 is only for the logical pins and not for the power_ground pins. Genus will depend upon the output function defined in the pin group (output pin) of the cell, to use it for mapping. The pg_pin will not have any function defined.
+Warning : Library cell has no output pins defined. [LBR-9]
+        : Library cell 'ANTENNA' must have an output pin.
+Info    : Set default library domain. [LBR-109]
+        : The default library domain is 'library_domain:TC_DC_slow'.
+#@ End verbose source ./asic/syn/mmmc_syn.tcl
+@file(run_genus.tcl) 39: read_physical -lef [concat [list $TECH_LEF $STD_LEF] $SRAM_LEF]
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HV' has no resistance value.
+        : If this is the expected behavior, this message can be ignored.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_2x1_HV_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M2_M1_1x2_HV_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_VV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_NH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_M_SH' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_E' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_2x1_VH_W' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_N' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M3_M2_1x2_VH_S' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_HV' has no resistance value.
+Info    : Via with no resistance will have a value of '0.0' assigned for resistance value. [PHYS-129]
+        : Via 'M4_M3_VV' has no resistance value.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-129'.
+
+  According to lef_library, there are total 11 routing layers [ V(5) / H(6) ]
+
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+        : The 'timing_sense' attribute will be respected.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX1'.
+        : Setting the 'timing_sense' to non_unate.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'A' and 'S' in libcell 'ADDFHX1' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX1'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'CI' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX2'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'pos_unate', but unateness determined from function is 'non_unate'.
+Info    : Mismatch in unateness between 'timing_sense' attribute and the function. [LBR-155]
+        : 'timing_sense' attribute between pin 'B' and 'S' in libcell 'ADDFHX2' is 'neg_unate', but unateness determined from function is 'non_unate'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX2'.
+Info    : Setting the maximum print count of this message to 10 if information_level is less than 9. [LBR-161]
+        : To print all the warning messages, set the information_level to 9.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFHXL'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX1'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'A' and 'S' in libcell 'ADDFX2'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'CI' and 'S' in libcell 'ADDFX4'.
+Info    : Both 'pos_unate' and 'neg_unate' timing_sense arcs have been processed. [LBR-162]
+        : Non_unate 'timing_sense' inferred between pin 'B' and 'S' in libcell 'ADDFX4'.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'LBR-162'.
+  Libraries have 324 usable logic and 128 usable sequential lib-cells.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX1 cannot be found in library.
+        : Ensure that the proper library files are available and have been imported.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF2X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4RX2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell DFF4X2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL16 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL2 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL32 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL4 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL64 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FILL8 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell FSWX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDNX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWDX1 cannot be found in library.
+Warning : Physical cell not defined in library. [PHYS-279]
+        : The physical (LEF) cell HSWNX1 cannot be found in library.
+Warning : Maximum message print count reached. [MESG-11]
+        : Maximum print count of '20' reached for message 'PHYS-279'.
+@file(run_genus.tcl) 51: gx_set interconnect_mode ple
+  Setting attribute of root '/': 'interconnect_mode' = ple
+@file(run_genus.tcl) 52: set _im ""
+@file(run_genus.tcl) 53: catch {set _im [get_db interconnect_mode]}
+@file(run_genus.tcl) 54: if {$_im ne "ple"} {
+    puts ""
+    puts "  *** interconnect_mode is '$_im', not 'ple'."
+    puts "  *** Genus would estimate wire delay from a wireload model instead of"
+    puts "  *** from the LEF.  For a ~4 mm2 die with 40 SRAM macros in it that is"
+    puts "  *** not a small error, and the WNS this run reports would not mean"
+    puts "  *** what the report says it means.  Stopping."
+    puts ""
+    error "interconnect_mode did not take"
+}
+@file(run_genus.tcl) 64: puts "  interconnect_mode: ple (LEF-based estimation)"
+  interconnect_mode: ple (LEF-based estimation)
+@file(run_genus.tcl) 65: unset -nocomplain _im
+@file(run_genus.tcl) 83: gx_search_paths [list $GSCLIB] {./rtl ./asic/rtl ./asic/patches}
+  Setting attribute of root '/': 'init_lib_search_path' = /home/vlsi11/524EC0014/cadence_files
+  Setting attribute of root '/': 'init_hdl_search_path' = ./rtl ./asic/rtl ./asic/patches
+@file(run_genus.tcl) 84: gx_set hdl_error_on_blackbox      true
+  Setting attribute of root '/': 'hdl_error_on_blackbox' = true
+@file(run_genus.tcl) 85: gx_set hdl_track_filename_row_col true
+Info   : Enabled hdl_track_filename_row_col attribute.
+       : Setting this attribute to 'true' can have an impact on the run time. Use this attribute only when filename, line number, and column information are needed in reports.
+  Setting attribute of root '/': 'hdl_track_filename_row_col' = true
+@file(run_genus.tcl) 87: set ASIC_FILES {
+    asic/rtl/sram_1r1w.v
+    asic/rtl/xilinx_simple_dual_port_2_clock_ram.v
+    asic/rtl/von_mises_rom.v
+    asic/rtl/reset_sync.v
+    asic/patches/vector_accumulator.v
+    asic/patches/phase_diff_engine.v
+    asic/patches/psd_accumulator.v
+    asic/patches/cordic.v
+    asic/patches/cordic_vectoring.v
+    asic/patches/twiddle_rom.v
+    asic/rtl/cwss_m2_asic_top.v
+}
+@file(run_genus.tcl) 105: set SHADOWED {xilinx_simple_dual_port_2_clock_ram.v von_mises_rom.v
+              vector_accumulator.v phase_diff_engine.v psd_accumulator.v
+              cordic.v cordic_vectoring.v twiddle_rom.v
+              adc_replay.v}
+@file(run_genus.tcl) 110: set CORE_FILES {}
+@file(run_genus.tcl) 111: foreach f [lsort [glob rtl/*.v]] {
+    if {[lsearch -exact $SHADOWED [file tail $f]] < 0} { lappend CORE_FILES $f }
+}
+@file(run_genus.tcl) 115: puts "\n  reading [llength $ASIC_FILES] ASIC files + [llength $CORE_FILES] core files"
+
+  reading 11 ASIC files + 25 core files
+@file(run_genus.tcl) 129: set SRAM_OK 1
+@file(run_genus.tcl) 130: foreach {_what _list} [list "slow .lib" $SRAM_LIB_SLOW \
+                            "fast .lib" $SRAM_LIB_FAST \
+                            "LEF"       $SRAM_LEF] {
+    if {![llength $_list]} {
+        puts "  *** missing SRAM $_what under $SRAM_HOME"
+        set SRAM_OK 0
+    }
+}
+@file(run_genus.tcl) 138: if {!$SRAM_OK} {
+    puts ""
+    puts "  ============================================================"
+    puts "   NO SRAM MACROS.  Stopping before synthesis, not after it."
+    puts ""
+    puts "   Generate them:"
+    puts "     python3 asic/scripts/gen_sram_macros.py \\"
+    puts "             --out sram_macros --min-bits 4096 --period $CLK_PERIOD"
+    puts ""
+    puts "   Or, to measure the LOGIC only with the memories black-boxed:"
+    puts "     genus -f asic/syn/run_genus_logic.tcl"
+    puts "  ============================================================"
+    puts ""
+    exit 1
+}
+@file(run_genus.tcl) 160: set_db lp_insert_clock_gating true
+Warning : The 'lp_insert_clock_gating' attribute should be set before elaboration. [POPT-104]
+        : The design 'design:__default_mmmc_spec' is already read. The attribute will not be set.
+        : Setting the 'lp_insert_clock_gating' attribute before elaboration will result in an optimal clock-gated design.
+  Setting attribute of root '/': 'lp_insert_clock_gating' = true
+@file(run_genus.tcl) 161: set_db lp_clock_gating_prefix CG_
+  Setting attribute of root '/': 'lp_clock_gating_prefix' = CG_
+@file(run_genus.tcl) 162: if {[llength $CLKGATE_CELLS]} {
+    set_db lp_clock_gating_cell $CLKGATE_CELLS
+}
+Error   : <Start> word is not recognized. [TUI-182] [set_db]
+        : 'lp_clock_gating_cell' is not a recognized object/attribute. Type 'help root:' to get a list of all supported objects and attributes.
+        : Check if the given <Start> word is a valid object_type, object or attribute.
+#@ End verbose source ./asic/syn/run_genus.tcl
+1
+Encountered problems processing file: asic/syn/run_genus.tcl
+WARNING: This version of the tool is 1542 days old.
